@@ -18,20 +18,23 @@ served from a Hostinger VPS.
 | Validate the sitemap | `xmllint --noout sitemap.xml` |
 | Validate the Caddy configuration (on the VPS) | `sudo caddy validate --config /etc/caddy/Caddyfile` |
 | Build the site / preview with live reload (run in `site/`) | `npm run build` / `npm run dev` |
-| Run the pre-publish checks | see [docs/testing.md](docs/testing.md) |
-| Publish to production (after approval) | see [docs/deployment.md](docs/deployment.md) |
+| Scan tracked files for private data (before every commit) | `bash ops/check-private-data.sh --tracked` |
+| Run the pre-publish checks (in `site/`, after the build) | `npm run check:all`; see [docs/testing.md](docs/testing.md) |
+| Publish to production (after approval) | GitHub Actions `deploy` workflow, `production` environment approval; see [docs/deployment.md](docs/deployment.md) |
 
 ## Repository map
 
 | Path | What it is |
 |---|---|
+| `.github/` | Workflows `ci.yml` and `deploy.yml`, Dependabot (change only through a PR the maintainer reads) |
+| `ops/` | Private-data scan, `deploy/` (server wrapper and post-deploy checks), `caddy/` (preview block, placeholders only) |
 | `docs/` | Process, roles, architecture, checks, deployment, SEO/GEO playbook |
 | `.claude/agents/` | Agent definitions: orchestrator, planner, implementer, tester, seo-expert, geo-expert, reviewer, release-ops |
 | `tasks/` | One file per task (`NNN-slug.md`): goal, criteria, reports, approvals |
-| `site/` | Astro project: `src/` (pages, layouts, content), `dist/` = build output to deploy |
+| `site/` | Astro project: `src/` (pages, layouts, content), `scripts/` (checks), `dist/` = build output to deploy |
 | `build/` | Private, generated: `facts.md` (public facts extract). Never commit |
 | `Profile.pdf`, `Basic_LinkedInDataExport*` | LinkedIn exports: **personal data, never commit or publish them** |
-| live placeholder | `/var/www/massimobergi.io/index.html` on the VPS, until the first task is published |
+| live placeholder | `/var/www/massimobergi.io/current` on the VPS points to a placeholder release until the first real publish (R-FINAL) |
 
 ## Hard rules for agents
 
