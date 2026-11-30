@@ -506,11 +506,11 @@ preview.massimobergi.io {
 Gates run in this order; nothing outward happens before its gate. The orchestrator does not wait for these: 020a runs now; 020b and 020c are `blocked` (D-040) until their gates, and the review session lists them.
 | Gate | Question for the maintainer | Needed before | Date, answer |
 |---|---|---|---|
-| G1 | Identity (Q4), inventory table, `.gitignore`, one first commit | the first commit (020a); provisional if only the table is open; **blocked if the identity is unset** | |
+| G1 | Identity (Q4), inventory table, `.gitignore`, one first commit | the first commit (020a); provisional if only the table is open; **blocked if the identity is unset** | 2026-11-30: keep the current global identity, no amend; email never printed |
 | G2 | Reviews the candidate list and the scan report | J1 push | |
-| G3 | Creates the private repository (J1 steps 1 to 2); gives owner/name and URL; confirms the plan (Q3) | J1 | |
-| G4 | Chooses and sets up push authentication (J1 step 3) | J1 push | |
-| G5 | "Push `main` now" (explicit) | the first push | |
+| G3 | Creates the private repository (J1 steps 1 to 2); gives owner/name and URL; confirms the plan (Q3) | J1 | 2026-11-30: private repo `bergimax/massimobergi-io` created by the orchestrator via `gh` (approved); Q3 plan not verifiable via API, to be checked by the maintainer before 020b merge |
+| G4 | Chooses and sets up push authentication (J1 step 3) | J1 push | 2026-11-30: `gh` over HTTPS (Q5) |
+| G5 | "Push `main` now" (explicit) | the first push | 2026-11-30: approved; `main` (9398e5a) pushed, only `main`, no tags, no force. `--tracked` scan before the push: 108 files, 0 hits |
 | G6 | Does the J2 settings, environments first | 020b merge | |
 | G7 | Approves pushing `task/020b-workflows`; reads and merges the pull request personally (workflows and `ops/`) | 020b merge | |
 | G8 | Approves the read-only VPS inspection C0 (or runs it) | 020c | |
@@ -609,3 +609,5 @@ one commit on main; git remote -v empty; no hooks; git status --short empty
 - Facts found by the orchestrator: `gh` 2.106 is installed and logged in to the GitHub account `bergimax` (HTTPS git protocol); a global git identity is already configured (name "Bergi massimo", email set: do not print it, do not change it); git 2.47.3; the project has no `.git` and a minimal `.gitignore` (private files, `.claude/settings.local.json`, Astro output); `~/.ssh` holds keys of other projects: never touched.
 - Still open for 020b/020c: repository name (suggested `massimobergi-io`), GitHub plan (Q3), push authentication choice (gh over HTTPS is available), Q7 (preview from `task/**` branches), Q8 (release directories and `current` symlink), Q10 (`engines`, Dependabot).
 - Part 020a is authorised now (local only: no remote, no push, no repository creation).
+- Chat 2026-11-30 (decisions recorded by the orchestrator): G1 keep global identity, no amend. G3/Q1-Q2 private repo `bergimax/massimobergi-io`. G4/Q5 `gh` over HTTPS. G5 first push of `main` only. Q7 preview also from `task/**`; Q8 Caddy on `<base>/current` with atomic releases; Q10 `engines` in `package.json` as a small separate change, plus Dependabot for actions. 020b may start on local branch `task/020b-workflows`; the maintainer merges the PR himself. NOT approved: J2 (GitHub settings), anything on the VPS, DNS, firewall, SSH, secrets, Caddy, publishing: 020c and those steps stay `blocked` (D-040).
+- Q3 (plan): `gh api user` does not expose the plan (`plan: null`); the orchestrator cannot verify it. The maintainer must check on GitHub (Settings -> Billing, and whether Rulesets/Environments with required reviewers are offered for this private repo) before the 020b merge (P11).
