@@ -1,0 +1,20 @@
+# Production site block, as live on the VPS (task 020, D-001, AD-005). No secrets.
+# `current` is a symlink to releases/<commit SHA>/ (see docs/deployment.md).
+# The index.html redirect keeps one URL per page (docs/seo-geo.md); the post-deploy
+# check ops/deploy/post-deploy-checks.sh fails the publish without it.
+massimobergi.io {
+	root * /var/www/massimobergi.io/current
+	encode zstd gzip
+	@indexhtml path_regexp idx ^(.*/)index\.html$
+	redir @indexhtml {re.idx.1} 301
+	file_server
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+www.massimobergi.io {
+	redir https://massimobergi.io{uri} permanent
+}

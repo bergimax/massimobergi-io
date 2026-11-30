@@ -12,6 +12,7 @@ automatically and compresses responses. Configuration: `/etc/caddy/Caddyfile`.
 
 - `massimobergi.io` serves `/var/www/massimobergi.io/current` (`file_server`, zstd/gzip). `current` is a symlink to a release directory `releases/<commit SHA>/`; switching it is atomic.
 - `preview.massimobergi.io` serves `/var/www/preview/current` the same way, behind HTTP basic auth (only the bcrypt hash is in the server's Caddyfile, never in the repository), with `X-Robots-Tag: noindex, nofollow`. `/robots.txt` is answered by Caddy itself (disallow-all). Source of the block with placeholders: `ops/caddy/preview.caddy`.
+- `massimobergi.io/**/index.html` redirects (301) to the directory URL, so every page has one URL; the post-deploy check fails the publish without this rule. Source of the production blocks: `ops/caddy/production.caddy`.
 - `www.massimobergi.io` redirects permanently to the apex domain.
 - Response headers: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`.
