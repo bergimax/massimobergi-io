@@ -1,0 +1,31 @@
+---
+import type { ServiceCards } from '../content/types';
+
+interface Props {
+  content: ServiceCards;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <ul class="cards">
+      {
+        content.items.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="card-link" href={item.link.href}>
+              {item.link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

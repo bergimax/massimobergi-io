@@ -83,7 +83,10 @@ address — maintainer decision.
 
 | Page | Schema types | Notes |
 |---|---|---|
-| Home | `Person` + `ProfessionalService`, `WebSite` | `jobTitle` "Consulente IT e AI", `areaServed` Brescia, `knowsAbout`, `alumniOf`, `sameAs` LinkedIn/GitHub, `inLanguage`; no `priceRange` |
+| Home | `Person` + `ProfessionalService`, `WebSite` | `jobTitle` "Consulente IT e AI", `areaServed` Brescia, `description` = short bio, `sameAs` LinkedIn/GitHub, `inLanguage`, one `Service` per visible card; no `priceRange`; `knowsAbout`, `alumniOf`, `knowsLanguage` are on Chi sono (not visible on the Home) |
+| Servizi | minimal `Person` + one `Service` per service | same `Person` `@id`; `Service` `provider` = that `@id`, `areaServed`; name and description from the visible text; no FAQ unless a visible FAQ exists |
+| Chi sono | `AboutPage` + `Person` | `description` = approved short bio, `alumniOf`, `knowsAbout` (the visible skills), `knowsLanguage`, `sameAs` |
+| Contatti | `ContactPage` + minimal `Person` | no email, phone or address in the markup |
 | Each training programme | `Course` | `provider` = the entity, `inLanguage` it, `audience` aziende/scuole; **no `offers`** |
 | Each service | `Service` | `provider`, `areaServed`; no prices |
 | FAQ (visible on page) | optional `FAQPage` | Will not earn Google rich results, but the Q&A text itself is what assistants quote |

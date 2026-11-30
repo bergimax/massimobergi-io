@@ -1,0 +1,47 @@
+---
+import type { ChiSonoContent } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: ChiSonoContent;
+  /** Absolute canonical URL of the page. */
+  url: string;
+  /** Path of the Home of this language, with trailing slash. */
+  homePath: string;
+}
+
+// Structured data of the Chi sono page: `AboutPage` and the full Person (same @id as the other
+// pages). Every value is also visible on the page: bio, skills, languages (as codes), university.
+const { content, url, homePath } = Astro.props;
+const { about, structured, lang } = content;
+const personId = `${site.origin}/#person`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: about.title,
+      inLanguage: lang,
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      jobTitle: structured.jobTitle,
+      description: about.bio,
+      url: `${site.origin}${homePath}`,
+      sameAs: [site.linkedin, site.github],
+      alumniOf: { '@type': 'CollegeOrUniversity', name: structured.alumniOf },
+      knowsAbout: about.skills,
+      knowsLanguage: structured.knowsLanguage,
+    },
+  ],
+};
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

@@ -1,0 +1,140 @@
+import type { Cases, HowIWork, ServiziContent, Services } from '../types';
+import { chrome } from './chrome';
+
+// English copy of the Servizi page (D-046). The blocks `services`, `howIWork` and `cases` are moved
+// unchanged from the former Home (src/content/it/home.ts); every fact comes from the public facts extract.
+// Strings marked `provisional` are new (D-040) and wait for the review R-010.
+
+const services: Services = {
+  id: 'services',
+  title: 'Services for companies',
+  intro:
+    "I work with companies in three areas: AI, IT support and consulting, and custom software development. For each service I tell you up front what's included and what you receive at the end.",
+  items: [
+    {
+      name: 'AI implementation',
+      includeLabel: "What's included",
+      include:
+        'Internal AI assistants, automations (repetitive tasks that the computer does on its own) and integrations with the systems the company already uses (getting different programs to talk to each other).',
+      deliveryLabel: 'What you receive',
+      delivery: 'A working, documented assistant or automation, with training on how to use it.',
+      forLabel: 'For',
+      forWho: 'Companies',
+      note: 'Free quote.',
+    },
+    {
+      name: 'IT support and consulting',
+      includeLabel: "What's included",
+      include: 'Management of systems, networks and IT security.',
+      deliveryLabel: 'What you receive',
+      delivery: 'A solved issue or a configured system, with a report and documentation.',
+      forLabel: 'For',
+      forWho: 'Companies',
+      note: 'Free quote.',
+    },
+    {
+      name: 'Custom software development',
+      includeLabel: "What's included",
+      include: 'Four types of project:',
+      includeList: [
+        'Automations and integrations: getting the computer to do repetitive tasks and getting programs to talk to each other (Python, n8n or Make, API: the connections that let different programs exchange data).',
+        'AI applications and agents: programs that use AI to complete a task (Claude, Claude Agent SDK).',
+        'Web apps and APIs: applications you use from the browser and the connections with other systems (Python, JavaScript, SQL databases: data stores organised in tables).',
+        "Data analysis and dashboards: the company's data read and summarised in clear pages (Python, SQL).",
+      ],
+      deliveryLabel: 'What you receive',
+      delivery: 'The software delivered with its code, documentation and initial support.',
+      forLabel: 'For',
+      forWho: 'Companies',
+      note: 'Free quote.',
+    },
+  ],
+};
+
+const howIWork: HowIWork = {
+  id: 'how-i-work',
+  title: 'How I work',
+  intro: 'Four steps, from the first call to support after delivery.',
+  steps: [
+    { title: 'Free initial call', text: 'We talk so that I can understand what you need.' },
+    {
+      title: 'Proposal with scope, timing and cost',
+      text: "I write up what I'll do, how long it will take and what it will cost.",
+    },
+    { title: 'Delivery', text: 'I do the work we agreed on.' },
+    {
+      title: 'Support after delivery',
+      text: 'After delivery I stay available for support.',
+    },
+  ],
+};
+
+const cases: Cases = {
+  id: 'cases',
+  title: 'Projects',
+  intro: 'Two projects, told without names: in both cases the client is a company.',
+  items: [
+    {
+      title: 'Internal AI assistant with Open WebUI, Ollama and Qdrant',
+      meta: 'Two-month collaboration as an AI Engineer, October-November 2026',
+      problemLabel: 'Problem',
+      problem:
+        'A company wanted an internal AI assistant, with all components self-hosted (no external AI service), and had to decide whether to install it on-premises, that is on its own servers, or in the cloud.',
+      solutionLabel: 'Solution',
+      solution:
+        'I did a cost-benefit analysis of on-premises versus cloud, then developed the assistant with Open WebUI, with the language models running locally with Ollama and with the Qdrant vector database (a store that lets you search documents by meaning). It is installed in the cloud, with all components self-hosted, and is designed to scale.',
+      statusLabel: 'Status',
+      status: 'In production in the cloud, sized to scale up to about 40 employee users.',
+    },
+    {
+      title: 'Management software for staff shift rotation',
+      problemLabel: 'Problem',
+      problem:
+        "A company needed to organise the rotation of its staff's working hours according to people's availability and the company's needs.",
+      solutionLabel: 'Solution',
+      solution:
+        'I built management software that creates the rotation starting from availability and needs.',
+      statusLabel: 'Status',
+      status: 'In testing.',
+    },
+  ],
+};
+
+export const servizi: ServiziContent = {
+  lang: 'en',
+
+  // provisional: title and description of the page (search target "assistenza IT aziende Brescia", D-037).
+  meta: {
+    title:
+      'AI, IT support and custom software services in Brescia',
+    description:
+      'AI implementation, IT support and consulting and custom software development for companies in Brescia and its province. Free quote.',
+    ogLocale: 'en_GB',
+  },
+
+  chrome,
+
+  structured: {
+    jobTitle: 'IT and AI Consultant',
+  },
+
+  // provisional: h1 and one-sentence lead, built from the existing words "Servizi", "Come lavoro" and the Casi intro.
+  intro: {
+    id: 'intro',
+    title: 'Services',
+    text: 'What I do for companies, how I work and two projects told without names.',
+  },
+
+  services,
+  howIWork,
+  cases,
+
+  // provisional: lead sentence of the call to action, from the existing contact intro and "first call is free".
+  // The button label is the existing "Let's talk".
+  request: {
+    id: 'lets-talk',
+    title: "Let's talk",
+    intro: 'Send me a couple of lines about what you need: the first call is free.',
+    cta: { label: "Let's talk", href: '/en/contact/' },
+  },
+};

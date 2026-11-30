@@ -20,7 +20,7 @@ build output (`site/dist/`, after `npm run build`) and, after publishing, on the
 grep -rniE 'ingegnere|\bing\.' site/dist/        # forbidden title: expect no output
 grep -rniE '€|\beuros?\b|prezz|\bprice' site/dist/ # prices are not public: expect no output (word boundary so that "europea"/"European" does not match)
 grep -rniE 'DA COMPILARE|ipotesi' site/dist/ # placeholders from the facts sheet: expect no output
-grep -rniE 'attestat|certificat' site/dist/ # D-041: expect only the Home certifications label (the maintainer's own third-party certifications)
+grep -rniE 'attestat|certificat' site/dist/ # D-041: expect only the Chi sono certifications label ("Certificazioni principali" / "Main certifications": the maintainer's own third-party certifications)
 grep -rnoiE '.{0,20}engineer.{0,20}' site/dist/ # expect only "Computer Engineering" and the case role "AI Engineer", never a title for the person
 ```
 
@@ -35,7 +35,7 @@ npm run build
 npm run check:all
 ```
 
-`check:all` runs, in order and stopping at the first failure: `astro check` (types, 0 errors), `check:seo` (sitemap, robots, `llms.txt`, favicons, Open Graph card, the Home WebSite JSON-LD node, page-level content rules), `check:hreflang` (hreflang `it`/`en`/`x-default` reciprocal on all six pages, exactly the six pages and three pairs of D-012, the language-switcher link and the footer Privacy link), `check:parity` (Italian and English pages have the same structure and the same numbers, plus extra checks on the Privacy pair; it compares structure and numbers, not wording, so the Reviewer still reads the copy diff) and `check:keyfacts` (21 key facts of the Privacy policy are present in both languages; when the approved Privacy copy changes, the matching phrase in `site/scripts/check-keyfacts.mjs` changes in the same task). It reads `dist/`, so build first. It does **not** replace the other rows of the table (links and anchors, HTML validity, full structured-data validation, Lighthouse, the content greps below, `xmllint`, the live checks): run those as before.
+`check:all` runs, in order and stopping at the first failure: `astro check` (types, 0 errors), `check:seo` (sitemap with twelve entries, robots, `llms.txt` with its per-page clauses, favicons, Open Graph card, the Home WebSite JSON-LD node, page-level content rules, and the groups added by task 022: header menu on every page, title and description length and uniqueness, one `h1` different from every `h2`, light Home without the moved sections and without links to removed anchors, JSON-LD node types and visible values per page), `check:hreflang` (hreflang `it`/`en`/`x-default` reciprocal on all twelve pages, exactly the twelve pages and six pairs of D-012/D-047, the language-switcher link and the footer Privacy link), `check:parity` (Italian and English pages have the same structure and the same numbers on the six pairs, plus extra checks on the Privacy pair; it compares structure and numbers, not wording, so the Reviewer still reads the copy diff) and `check:keyfacts` (21 key facts of the Privacy policy are present in both languages; when the approved Privacy copy changes, the matching phrase in `site/scripts/check-keyfacts.mjs` changes in the same task). It reads `dist/`, so build first. It does **not** replace the other rows of the table (links and anchors, HTML validity, full structured-data validation, Lighthouse, the content greps below, `xmllint`, the live checks): run those as before.
 
 ## In CI (GitHub Actions)
 

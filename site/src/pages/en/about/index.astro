@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import About from '../../../components/About.astro';
+import ChiSonoJsonLd from '../../../components/ChiSonoJsonLd.astro';
+import { chiSono as c } from '../../../content/en/chi-sono';
+import { site } from '../../../content/site';
+
+// English page /en/about/; its alternate is /chi-sono/ (D-047). Italian is the x-default (D-012).
+const path = '/en/about/';
+---
+
+<BaseLayout
+  lang={c.lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  ogLocale={c.meta.ogLocale}
+  chrome={c.chrome}
+  alternates={[{ lang: 'it', path: '/chi-sono/' }]}
+  xDefaultPath="/chi-sono/"
+  homePath="/en/"
+>
+  <ChiSonoJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/en/" />
+  <About content={c.about} asPageTitle />
+</BaseLayout>

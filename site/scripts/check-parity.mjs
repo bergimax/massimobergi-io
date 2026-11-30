@@ -1,4 +1,4 @@
-// Structure parity and digit multiset of the three Italian/English page pairs, on the text of <main> (task 010; Node port of
+// Structure parity and digit multiset of the six Italian/English page pairs, on the text of <main> (task 010; Node port of
 // the reviewed scripts of tasks 008 and 011). Node built-ins only; no dependency; read-only.
 // Run after `npm run build`:  npm run check:parity   (or: node scripts/check-parity.mjs [site-root] [--dist <dir>])
 // Per pair: counts of h1 h2 h3 section ol ul li p a dl dt dd time; the element-and-class skeleton; the heading levels; the
@@ -10,10 +10,14 @@ import { join } from 'node:path';
 
 const PAIRS = [
   ['index.html', 'en/index.html'],
+  ['servizi/index.html', 'en/services/index.html'],
   ['formazione/index.html', 'en/training/index.html'],
+  ['chi-sono/index.html', 'en/about/index.html'],
+  ['contatti/index.html', 'en/contact/index.html'],
   ['privacy/index.html', 'en/privacy/index.html'],
 ];
-const PRIVACY_PAIR = 2;
+// The Privacy extras are keyed by the pair itself, never by its position in the list.
+const PRIVACY_PAIR = 'privacy/index.html';
 const TAGS = ['h1', 'h2', 'h3', 'section', 'ol', 'ul', 'li', 'p', 'a', 'dl', 'dt', 'dd', 'time'];
 const SECTION_TAGS = ['p', 'ul', 'li', 'h3', 'a', 'time'];
 const GARANTE = /<a href="https:\/\/www.garanteprivacy.it" rel="noopener">/g;
@@ -35,7 +39,7 @@ run('check:parity', () => {
     return mainOf(readText(path), path);
   };
   let total = 0;
-  const mains = PAIRS.map(([A, B]) => [load(A), load(B)]); // read all six pages first: a page that cannot be read stops the script before any output
+  const mains = PAIRS.map(([A, B]) => [load(A), load(B)]); // read all twelve pages first: a page that cannot be read stops the script before any output
   PAIRS.forEach(([A, B], idx) => {
     const [a, b] = mains[idx];
     let bad = 0;
@@ -53,7 +57,7 @@ run('check:parity', () => {
     if (ma.length !== mb.length) { bad++; console.log('   mailto count DIFF'); }
     const digits = `{${[...da].sort((x, y) => pyCompare(x[0], y[0])).map(([k, n]) => `${pyStr(k)}: ${n}`).join(', ')}}`;
 
-    if (idx === PRIVACY_PAIR) {
+    if (A === PRIVACY_PAIR) {
       // Extra checks of the Privacy pair (task 008).
       const mla = [...a.matchAll(/href="(mailto:[^"]+)"/g)].map((m) => m[1]);
       const mlb = [...b.matchAll(/href="(mailto:[^"]+)"/g)].map((m) => m[1]);

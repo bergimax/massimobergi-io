@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Services from '../../components/Services.astro';
+import HowIWork from '../../components/HowIWork.astro';
+import Cases from '../../components/Cases.astro';
+import RequestCta from '../../components/RequestCta.astro';
+import ServiziJsonLd from '../../components/ServiziJsonLd.astro';
+import { servizi as c } from '../../content/it/servizi';
+import { site } from '../../content/site';
+
+// Italian page /servizi/; its alternate is /en/services/ (D-047). Italian is the x-default (D-012).
+const path = '/servizi/';
+---
+
+<BaseLayout
+  lang={c.lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  ogLocale={c.meta.ogLocale}
+  chrome={c.chrome}
+  alternates={[{ lang: 'en', path: '/en/services/' }]}
+>
+  <ServiziJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/" />
+  <PageIntro content={c.intro} />
+  <Services content={c.services} />
+  <HowIWork content={c.howIWork} />
+  <Cases content={c.cases} />
+  <RequestCta content={c.request} />
+</BaseLayout>

@@ -172,7 +172,7 @@ export const formazione: FormazioneContent = {
     title: 'Request the programme and a quote',
     intro:
       'Tell me which programme you are interested in and whether you are a school or a company. The first call is free and I reply within 24 working hours.',
-    cta: { label: 'Request the programme and a quote', href: '/en/#contact' },
+    cta: { label: 'Request the programme and a quote', href: '/en/contact/' },
     emailLead: 'Or write to me here:',
   },
 

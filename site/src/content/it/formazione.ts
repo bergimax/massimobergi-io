@@ -166,7 +166,7 @@ export const formazione: FormazioneContent = {
     title: 'Richiedi il programma e il preventivo',
     intro:
       "Scrivimi quale programma ti interessa e se sei una scuola o un'azienda. La prima chiamata è gratuita e ti rispondo entro 24 ore lavorative.",
-    cta: { label: 'Richiedi il programma e il preventivo', href: '/#contatti' },
+    cta: { label: 'Richiedi il programma e il preventivo', href: '/contatti/' },
     emailLead: 'Oppure scrivimi qui:',
   },
 

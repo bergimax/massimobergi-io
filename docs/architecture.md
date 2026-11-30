@@ -34,10 +34,18 @@ verification, and `MX` records if a professional mailbox is activated.
 
 ## Site structure
 
-Three pages, each in Italian and English (specs.md D-011, D-012): Home (hero, services,
-training preview, how I work, cases, about, contact), Formazione (four programmes, formats
-and packages, call to action, FAQ) and Privacy. Italian at the root, English under `/en/`.
-Pages per programme or per service are a later step ([seo-geo.md](seo-geo.md)).
+Six pages, each in Italian and English, twelve URLs in all (specs.md D-046, D-047; D-012 for the scheme): Italian at the root, English under `/en/`, trailing slash.
+
+| Page | it | en | Content |
+|---|---|---|---|
+| Home | `/` | `/en/` | hero, three service cards, short note about Massimo |
+| Servizi | `/servizi/` | `/en/services/` | the three services, how I work, two anonymous cases, call to action |
+| Formazione | `/formazione/` | `/en/training/` | four programmes, formats and packages, call to action, FAQ |
+| Chi sono | `/chi-sono/` | `/en/about/` | bio, skills, certifications, languages |
+| Contatti | `/contatti/` | `/en/contact/` | public email, reply time, area, profiles (the form comes with task 021) |
+| Privacy | `/privacy/` | `/en/privacy/` | privacy policy |
+
+The top menu has four page links (Servizi, Formazione, Chi sono, Contatti), no JavaScript. The page list lives in `site/src/content/pages.ts` (sitemap) and is written out again, independently, in the check scripts. Pages per programme or per service are a later step ([seo-geo.md](seo-geo.md)).
 
 ## Pipeline (built, task 020)
 
@@ -62,7 +70,7 @@ Uptime Kuma (Docker, 127.0.0.1, SSH tunnel only) watches all of the above
 | Build | Astro, static output, `site/` → `site/dist/` (AD-001). **Built** |
 | Source control | Git, **public** GitHub repo (AD-009, replaces the private repo of AD-002), tasks stay as files in `tasks/`. **Built** |
 | Form | FastAPI + SQLite + systemd, 12-month retention, email via Gmail app password (AD-003, D-027, D-029). Follow-up 021 |
-| Analytics | Umami in Docker bound to localhost, subdomain `stats.` (AD-004, D-019). Follow-up 022 |
+| Analytics | Umami in Docker bound to localhost, subdomain `stats.` (AD-004, D-019). Follow-up 025 |
 | Deploy | GitHub Actions, `production` environment approval, restricted deploy keys (AD-005). **Built** |
 | Preview | `preview.` subdomain, basic auth, noindex (AD-006). **Built** |
 | Backups | Hostinger snapshots; site rebuilt from git; rollback = redeploy a previous commit (AD-007). Rollback proven on the preview |
@@ -70,4 +78,4 @@ Uptime Kuma (Docker, 127.0.0.1, SSH tunnel only) watches all of the above
 
 Still to come, when Release/Ops asks the maintainer: `A` record for `stats`, plus the Google and Bing verification `TXT` records (D-026, follow-up 024). No `MX`/SPF/DKIM (D-024).
 
-Order of the remaining work (each an `ops` or site task): form service (021) → Umami (022) → Uptime Kuma (023) → Search Console and Bing (024); the first production publish is a separate approval.
+Order of the remaining work (each an `ops` or site task): form service (021) → Umami (025) → Uptime Kuma (023) → Search Console and Bing (024); the first production publish is a separate approval.

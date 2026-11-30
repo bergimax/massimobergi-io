@@ -1,16 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import TrainingPreview from '../components/TrainingPreview.astro';
-import HowIWork from '../components/HowIWork.astro';
-import Cases from '../components/Cases.astro';
-import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import AboutNote from '../components/AboutNote.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { home } from '../content/it/home';
 import { site } from '../content/site';
 
+// Italian Home (D-046): hero, three cards, short note. Italian is the x-default (D-012).
 const path = '/';
 ---
 
@@ -25,10 +22,6 @@ const path = '/';
 >
   <JsonLd slot="jsonld" content={home} url={new URL(path, site.origin).href} homePath={path} />
   <Hero content={home.hero} />
-  <Services content={home.services} />
-  <TrainingPreview content={home.training} />
-  <HowIWork content={home.howIWork} />
-  <Cases content={home.cases} />
-  <About content={home.about} />
-  <Contact content={home.contact} />
+  <ServiceCards content={home.serviceCards} />
+  <AboutNote content={home.aboutNote} />
 </BaseLayout>
