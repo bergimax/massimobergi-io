@@ -7,8 +7,7 @@ import { chrome } from './chrome';
 
 const contact: Contact = {
   id: 'contatti',
-  title: 'Contatti',
-  intro: 'Parliamone: scrivimi due righe su cosa ti serve.',
+  title: '',
   emailLabel: 'Email',
   replyTime: 'Ti rispondo entro 24 ore lavorative.',
   freeCall: 'La prima chiamata è gratuita.',

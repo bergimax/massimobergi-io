@@ -29,7 +29,7 @@ session at the end of the queue; nothing is published before it.
 | 020c | VPS deploy user, directories, Caddy `<base>/current`, DNS preview, keys, smoke deploy, rollback test, production dry run | ops | done (2026-11-30) | preview deploy and rollback proven; dry run green; no real publish |
 | 020d | Close-out: preview.caddy aligned, AD-009, docs and task 020 closed (`task/020d-closeout`) | ops | ready-for-review | PR to `main`, the maintainer merges |
 | 022 | Multi-page structure: light Home + Servizi, Chi sono, Contatti (D-046, D-047; `tasks/022-multipage-structure.md`) | build | ready-for-review | PR task/022-multipage; Tester PASS, SEO, GEO, Reviewer (only blocker was the missing Tester report, now recorded); provisional copy in R-010; the Umami task was renumbered 025 |
-| R-010 | Review: multipage provisional copy and decisions (`tasks/R-010-review-multipage.md`) | review | waiting-maintainer | |
+| R-010 | Review: multipage provisional copy and decisions (`tasks/R-010-review-multipage.md`) | review | answered | maintainer answered 7/7 in chat; Q7 applied in PR #4; Q6 opens a new task (two search pages), not started |
 | 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | planned, not started | needs the maintainer (VPS, secrets, Gmail app password) |
 | 025 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | planned, not started | needs the maintainer (DNS, secrets) |
 | 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | planned, not started | needs the maintainer (VPS, secrets) |

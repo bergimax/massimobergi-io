@@ -1,6 +1,6 @@
 # R-010 Review: multi-page structure, provisional copy
 Type: review
-Status: waiting-maintainer
+Status: answered (maintainer, in chat)
 Task: tasks/022-multipage-structure.md (branch `task/022-multipage`, PR to `main`; nothing published)
 
 The moved copy (services, how I work, cases, about, contact) is unchanged from the approved Home. Everything below is new and `provisional` (D-040). Ask one question at a time, grouped by page.
@@ -21,6 +21,11 @@ The moved copy (services, how I work, cases, about, contact) is unchanged from t
 5. Servizi has no `areaServed` in the markup (no visible territory text there).
 6. "AI aziendale on-premise o cloud" and "sviluppo software su misura Brescia" get no page of their own yet; decide after Search Console data.
 7. Contatti h1 "Contattami" sits over the h2 "Contatti" and a "Parliamone" intro: acceptable or reword.
+
+## Maintainer answers (chat)
+1. Copy: approved as is. 2. Formazione buttons: keep `mailto:`. 3. Sitemap priorities: approved. 4. Territory: only "Brescia e provincia". 5. Servizi without `areaServed`: approved.
+6. Pages for "AI aziendale on-premise o cloud" and "sviluppo software su misura Brescia": **create now**, as a separate task (not in PR #4; copy to be approved by the maintainer).
+7. Contatti: **reworded**: single title "Contattami" / "Get in touch"; the h2 "Contatti" and the "Parliamone" intro are removed (done in PR #4; the section keeps an accessible name via aria-label).
 
 ## Publishing
 Not part of this review: merge and the single production approval stay with the maintainer.
