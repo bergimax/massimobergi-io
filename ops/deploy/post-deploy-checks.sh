@@ -32,6 +32,8 @@ trap 'rm -rf "$tmp"' EXIT
 CURL=(curl -sS --max-time 20 --retry 3 --retry-delay 2 --retry-connrefused)
 
 ok() { echo "ok: $1"; }
+# noxrt <label>: production responses must carry no X-Robots-Tag (checked on every fetched URL).
+noxrt() { [ -z "$(header x-robots-tag)" ] || fail "$1 carries an X-Robots-Tag on production"; }
 fail() { echo "FAIL: $1" >&2; exit 1; }
 
 # get <url> [curl args...]: body in $tmp/body, headers in $tmp/head, status code in $code.
@@ -67,6 +69,7 @@ if [ "$mode" = "--preview" ]; then
 
   get "$origin/robots.txt"
   [ "$code" = 200 ] || fail "preview /robots.txt answered $code, expected 200"
+  # Strict byte match on purpose: the exact newline form is verified live in 020c C8.
   printf 'User-agent: *\nDisallow: /\n' | cmp -s - "$tmp/body" || fail "preview /robots.txt is not exactly the disallow-all body"
   ok "preview /robots.txt is exactly 'User-agent: *' / 'Disallow: /'"
 
@@ -94,6 +97,7 @@ for p in "${pages[@]}"; do
   [ -f "$file" ] || fail "built page for $p missing"
   get "$origin$p"
   [ "$code" = 200 ] || fail "$p answered $code, expected 200 with no redirect"
+  noxrt "$p"
   cmp -s "$tmp/body" "$file" || fail "$p differs from the built page"
   ok "page $p is 200 and byte-identical to the build"
 done
@@ -101,18 +105,22 @@ done
 # sitemap.xml and robots.txt: right type or body, identical to the build.
 get "$origin/sitemap.xml"
 [ "$code" = 200 ] || fail "/sitemap.xml answered $code"
+noxrt /sitemap.xml
 header content-type | grep -qi 'xml' || fail "/sitemap.xml content type is not XML"
 cmp -s "$tmp/body" "$dist/sitemap.xml" || fail "/sitemap.xml differs from the build"
 ok "/sitemap.xml is XML and identical to the build"
 
 get "$origin/robots.txt"
 [ "$code" = 200 ] || fail "/robots.txt answered $code"
+noxrt /robots.txt
+header content-type | tr '[:upper:]' '[:lower:]' | grep -q '^text/plain' || fail "/robots.txt content type does not start with text/plain"
 cmp -s "$tmp/body" "$dist/robots.txt" || fail "/robots.txt differs from the build"
 ok "/robots.txt is identical to the build"
 
 # llms.txt: hard gate on the exact content type.
 get "$origin/llms.txt"
 [ "$code" = 200 ] || fail "/llms.txt answered $code"
+noxrt /llms.txt
 [ "$(header content-type | tr '[:upper:]' '[:lower:]')" = "text/plain; charset=utf-8" ] || fail "/llms.txt content type is not 'text/plain; charset=utf-8'"
 cmp -s "$tmp/body" "$dist/llms.txt" || fail "/llms.txt differs from the build"
 ok "/llms.txt is text/plain; charset=utf-8 and identical to the build"
@@ -124,6 +132,7 @@ while IFS= read -r f; do
   case "$rel" in index.html | */index.html | sitemap.xml | robots.txt | llms.txt) continue ;; esac
   get "$origin/$rel"
   [ "$code" = 200 ] || fail "/$rel answered $code"
+  noxrt "/$rel"
   cmp -s "$tmp/body" "$f" || fail "/$rel differs from the build"
   n=$((n + 1))
 done < <(find "$dist" -type f | sort)
@@ -141,7 +150,7 @@ redirect_to "http://$host/" "$origin/"
 
 # Headers on the home page.
 get "$origin/" -H 'Accept-Encoding: identity'
-[ -z "$(header x-robots-tag)" ] || fail "/ carries an X-Robots-Tag on production"
+noxrt /
 [ -n "$(header strict-transport-security)" ] || fail "/ lacks Strict-Transport-Security"
 [ "$(header x-content-type-options | tr '[:upper:]' '[:lower:]')" = "nosniff" ] || fail "/ lacks X-Content-Type-Options: nosniff"
 [ -n "$(header referrer-policy)" ] || fail "/ lacks Referrer-Policy"
