@@ -1,0 +1,32 @@
+# Preview site block (task 020, AD-006). PLACEHOLDERS ONLY: the real bcrypt hash is
+# created and pasted on the VPS by the maintainer (caddy hash-password) and is never
+# committed. Needs Caddy >= 2.8 (older versions call the directive basicauth).
+# DNS: an A record for "preview" must exist before this block is loaded.
+preview.massimobergi.io {
+	encode zstd gzip
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Second layer on purpose: the deploy workflow also removes robots.txt from the
+	# payload, so a deploy can never replace this answer. No login needed for it.
+	@robots path /robots.txt
+	handle @robots {
+		respond <<TXT
+			User-agent: *
+			Disallow: /
+			TXT 200
+	}
+
+	handle {
+		basic_auth {
+			preview <BCRYPT_HASH>
+		}
+		root * /var/www/preview/current
+		file_server
+	}
+}

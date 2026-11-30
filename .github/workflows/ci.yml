@@ -1,0 +1,80 @@
+name: ci
+# Checks only: no secrets, no deploy. deploy.yml calls this file for main and task/** pushes.
+on:
+  pull_request: # never pull_request_target
+  push:
+    branches-ignore: ['main', 'task/**'] # those are checked through deploy.yml
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit SHA to check (empty: the event commit)'
+        type: string
+        required: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ci-${{ inputs.ref || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: The ref input, when given, is a full commit SHA
+        env:
+          REF_INPUT: ${{ inputs.ref }}
+        run: '[ -z "$REF_INPUT" ] || [[ $REF_INPUT =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - name: Private-data scan of the tracked tree
+        run: bash ops/check-private-data.sh --tracked
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5' # equal to site/.nvmrc, compared in the next step
+          package-manager-cache: false
+      - name: node -v must equal site/.nvmrc
+        run: test "$(node -v)" = "v$(cat site/.nvmrc)"
+      - name: Install (no lifecycle scripts, P17)
+        working-directory: site
+        run: npm ci --ignore-scripts
+      - name: Build without PUBLIC_VAT_NUMBER (on purpose)
+        working-directory: site
+        run: |
+          test -z "${PUBLIC_VAT_NUMBER-}"
+          npm run build
+      - name: Pre-publish checks (astro check, seo, hreflang, parity, keyfacts)
+        working-directory: site
+        run: npm run check:all
+      - name: Content checks of docs/testing.md
+        working-directory: site
+        run: |
+          if grep -rniE 'ingegnere|\bing\.' dist/; then echo 'forbidden title'; exit 1; fi
+          if grep -rniE '€|\beuros?\b|prezz|\bprice' dist/; then echo 'price'; exit 1; fi
+          if grep -rniE 'DA COMPILARE|ipotesi' dist/; then echo 'placeholder'; exit 1; fi
+          # the certificate and "engineer" greps need a human reading: they stay Tester checks
+      - name: Sitemap is well-formed XML
+        working-directory: site
+        run: |
+          if ! command -v xmllint >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libxml2-utils
+          fi
+          xmllint --noout dist/sitemap.xml
+      - name: HTML validity (version pinned, P8; rules in site/.htmlvalidate.json)
+        working-directory: site
+        run: npx --yes html-validate@11.24.0 'dist/**/*.html'
+      - name: Links and anchors of the built site (version pinned, P8)
+        working-directory: site
+        # linkinator serves dist/ on localhost; external URLs are skipped, localhost is checked
+        run: npx --yes linkinator@8.1.0 dist --recurse --check-fragments --skip '^https?://(?!(localhost|127\.0\.0\.1)[:/])'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist
+          path: site/dist
+          retention-days: 7
+          if-no-files-found: error

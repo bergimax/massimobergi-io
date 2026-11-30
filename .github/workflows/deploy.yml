@@ -1,0 +1,159 @@
+name: deploy
+# main and task/** pushes: checks, then preview. Production only from main, after the maintainer
+# approves the "production" environment. Every deploy job is skipped unless the repository
+# variable DEPLOY_ENABLED is 'true' (set last, after all secrets exist).
+on:
+  push:
+    branches: ['main', 'task/**'] # P4
+  workflow_dispatch: # rollback: redeploy an earlier commit of main
+    inputs:
+      ref:
+        description: 'Full commit SHA on main to (re)deploy to production'
+        required: true
+      dry_run:
+        description: 'Upload nothing live: list the files only'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ inputs.ref }}
+
+  preview:
+    needs: ci
+    if: ${{ github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: preview
+    concurrency:
+      group: preview
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+      - name: Do not ship the allow-all robots.txt to the preview (AD-006)
+        run: rm -f dist/robots.txt # Caddy also answers /robots.txt itself: both layers on purpose
+      - name: Install the key and the pinned host key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          install -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Upload to a new release directory and switch
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          rsync -rlt --delete --chmod=D755,F644 -e "$SSH" dist/ "$DEPLOY_USER@$DEPLOY_HOST:$GITHUB_SHA/"
+          $SSH "$DEPLOY_USER@$DEPLOY_HOST" "activate $GITHUB_SHA"
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts
+      - name: Unauthenticated preview checks (P10; curl only, key already removed)
+        env:
+          PREVIEW_URL: ${{ vars.DEPLOY_BASE_URL }}
+        run: bash ops/deploy/post-deploy-checks.sh --preview "$PREVIEW_URL"
+
+  production:
+    needs: [ci, preview]
+    if: >-
+      ${{ !cancelled() && vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+      && needs.ci.result == 'success'
+      && (needs.preview.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production # required reviewer = the maintainer: his approval is the publish gate
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The commit must be on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5' # equal to site/.nvmrc, compared in the next step
+          package-manager-cache: false
+      - name: node -v must equal site/.nvmrc
+        run: test "$(node -v)" = "v$(cat site/.nvmrc)"
+      - name: Install (no lifecycle scripts, P17)
+        working-directory: site
+        run: npm ci --ignore-scripts
+      - name: Build with the footer number (secret; no key on this runner yet; never echoed)
+        working-directory: site
+        env:
+          PUBLIC_VAT_NUMBER: ${{ secrets.PUBLIC_VAT_NUMBER }}
+        run: |
+          set +x
+          test -n "$PUBLIC_VAT_NUMBER" || { echo 'the footer-number secret is empty: refusing to publish without the legal footer'; exit 1; }
+          printf '::add-mask::%s\n' "$PUBLIC_VAT_NUMBER"
+          npm run build
+      - name: Same checks as CI on the production build
+        working-directory: site
+        run: |
+          npm run check:all
+          # the footer carries an 11-digit number on exactly the six pages: counts only, never the value
+          n=$(grep -rlE '[0-9]{11}' dist --include=index.html | wc -l || true)
+          echo "pages with the footer number: $n"
+          test "$n" = 6
+      - name: Install the key and the pinned host key (after every npm step)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          install -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Upload (dry run lists the files only) and switch
+        id: release
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          SHA=$(git rev-parse HEAD)
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          if [ "$DRY" = true ]; then
+            rsync -rltn -i --delete --chmod=D755,F644 -e "$SSH" site/dist/ "$DEPLOY_USER@$DEPLOY_HOST:$SHA/"
+            echo 'dry run: nothing activated'
+            exit 0
+          fi
+          rsync -rlt --delete --chmod=D755,F644 -e "$SSH" site/dist/ "$DEPLOY_USER@$DEPLOY_HOST:$SHA/"
+          out=$($SSH "$DEPLOY_USER@$DEPLOY_HOST" "activate $SHA")
+          echo "$out"
+          echo "previous=$(printf '%s\n' "$out" | sed -n 's/^previous=//p')" >> "$GITHUB_OUTPUT"
+      - name: Post-deploy checks (R-005 section D) on the live site
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          bash ops/deploy/post-deploy-checks.sh --production https://massimobergi.io site/dist
+          (cd site && node scripts/check-seo.mjs --base https://massimobergi.io)
+      - name: Switch back to the previous release if a check failed (P9)
+        if: ${{ failure() && steps.release.outputs.previous != '' && steps.release.outputs.previous != 'none' }}
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          PREV: ${{ steps.release.outputs.previous }}
+        run: ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$DEPLOY_USER@$DEPLOY_HOST" "activate $PREV"
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts
