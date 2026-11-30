@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import type { Alternate } from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Chrome, Lang } from '../content/types';
+import { site, languages } from '../content/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Canonical path of this page, with trailing slash (e.g. "/"). */
+  path: string;
+  ogLocale: string;
+  chrome: Chrome;
+  /** Same page in the other languages. Enables the switcher and the extra hreflang. */
+  alternates?: Alternate[];
+  /** Path of the x-default version; defaults to this page. */
+  xDefaultPath?: string;
+  /** Home of this language (brand link, base of the header anchors). */
+  homePath?: string;
+}
+
+const { lang, title, description, path, ogLocale, chrome, alternates = [], xDefaultPath = path, homePath = '/' } = Astro.props;
+const canonical = new URL(path, site.origin).href;
+const abs = (p: string) => new URL(p, site.origin).href;
+const ogImage = abs(site.ogImage.path);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1413" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={abs(alt.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(xDefaultPath)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Fallbacks generated once from favicon.svg: .ico for old browsers and crawlers, a 48 px PNG (a multiple of 48, as Google asks for search results), the iOS home-screen icon. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    {alternates.map((alt) => <meta property="og:locale:alternate" content={languages[alt.lang].ogLocale} />)}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content={site.ogImage.type} />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={chrome.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={chrome.ogImageAlt} />
+    <slot name="jsonld" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{chrome.skipLink}</a>
+    <Header chrome={chrome} lang={lang} currentPath={path} homePath={homePath} alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer chrome={chrome} />
+  </body>
+</html>

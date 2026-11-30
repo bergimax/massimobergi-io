@@ -1,0 +1,17 @@
+---
+import type { PageIntro } from '../content/types';
+
+interface Props {
+  content: PageIntro;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="page-intro" aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <h1 id={`${content.id}-title`}>{content.title}</h1>
+    <p class="lead">{content.text}</p>
+    {content.credibility && <p class="lead-note">{content.credibility}</p>}
+  </div>
+</section>

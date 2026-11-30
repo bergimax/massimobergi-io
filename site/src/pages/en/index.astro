@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Services from '../../components/Services.astro';
+import TrainingPreview from '../../components/TrainingPreview.astro';
+import HowIWork from '../../components/HowIWork.astro';
+import Cases from '../../components/Cases.astro';
+import About from '../../components/About.astro';
+import Contact from '../../components/Contact.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { home } from '../../content/en/home';
+import { site } from '../../content/site';
+
+// English Home. The Italian Home is the x-default (D-012); the pair is reciprocal.
+const path = '/en/';
+---
+
+<BaseLayout
+  lang={home.lang}
+  title={home.meta.title}
+  description={home.meta.description}
+  path={path}
+  ogLocale={home.meta.ogLocale}
+  chrome={home.chrome}
+  alternates={[{ lang: 'it', path: '/' }]}
+  xDefaultPath="/"
+  homePath={path}
+>
+  <JsonLd slot="jsonld" content={home} url={new URL(path, site.origin).href} homePath={path} />
+  <Hero content={home.hero} />
+  <Services content={home.services} />
+  <TrainingPreview content={home.training} />
+  <HowIWork content={home.howIWork} />
+  <Cases content={home.cases} />
+  <About content={home.about} />
+  <Contact content={home.contact} />
+</BaseLayout>

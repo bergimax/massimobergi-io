@@ -1,0 +1,24 @@
+---
+import type { Chrome } from '../content/types';
+import { site, vatNumber } from '../content/site';
+
+interface Props {
+  chrome: Chrome;
+}
+
+const { chrome } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{site.name}</strong> · {chrome.footerLocation}{vatNumber && ` · ${chrome.vatLabel} ${vatNumber}`}</p>
+    <nav aria-label={chrome.footerLabel}>
+      <ul class="inline-links">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {chrome.privacyLink && <li><a href={chrome.privacyLink.href}>{chrome.privacyLink.label}</a></li>}
+        <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+        <li><a href={site.github} rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>

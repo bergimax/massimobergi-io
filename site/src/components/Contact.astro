@@ -1,0 +1,48 @@
+---
+import type { Contact } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: Contact;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <dl class="contact-list">
+      <div>
+        <dt class="label">{content.emailLabel}</dt>
+        <dd>
+          <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+          <p class="meta">{content.replyTime} {content.freeCall}</p>
+          {
+            content.privacyLink && (
+              <p class="meta">
+                <a href={content.privacyLink.href}>{content.privacyLink.label}</a>
+              </p>
+            )
+          }
+        </dd>
+      </div>
+      <div>
+        <dt class="label">{content.areaLabel}</dt>
+        <dd>{content.area}</dd>
+      </div>
+      <div>
+        <dt class="label">{content.profilesLabel}</dt>
+        <dd>
+          <ul class="inline-links">
+            <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+            <li><a href={site.github} rel="noopener">GitHub</a></li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import type { ProgrammesSection } from '../content/types';
+
+interface Props {
+  content: ProgrammesSection;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <ul class="cards cards-wide">
+      {
+        content.programmes.map((programme) => (
+          <li class="card programme" id={programme.id}>
+            <h3>{programme.name}</h3>
+            <dl>
+              {
+                programme.audience.map((item) => (
+                  <div>
+                    <dt>{item.label}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))
+              }
+              <div>
+                <dt>{programme.contentsLabel}</dt>
+                <dd>
+                  <ul>
+                    {programme.contents.map((item) => <li>{item}</li>)}
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>{programme.durationLabel}</dt>
+                <dd class="duration">{programme.duration}</dd>
+              </div>
+              <div>
+                <dt>{programme.startLabel}</dt>
+                <dd>{programme.start}</dd>
+              </div>
+            </dl>
+            <a class="card-link" href={programme.request.href} aria-label={programme.requestAriaLabel}>
+              {programme.request.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

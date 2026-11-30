@@ -1,0 +1,22 @@
+---
+import type { Hero } from '../content/types';
+
+interface Props {
+  content: Hero;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow">{content.eyebrow}</p>
+    <h1 id="hero-title">{content.title}</h1>
+    <p class="subtitle">{content.subtitle}</p>
+    <p class="value">{content.valueSentence}</p>
+    <div class="actions">
+      <a class="button button-primary" href={content.primaryCta.href}>{content.primaryCta.label}</a>
+      <a class="button button-secondary" href={content.secondaryCta.href}>{content.secondaryCta.label}</a>
+    </div>
+  </div>
+</section>

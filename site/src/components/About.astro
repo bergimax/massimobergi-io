@@ -1,0 +1,68 @@
+---
+import type { About } from '../content/types';
+
+interface Props {
+  content: About;
+  /** Optional portrait (D-022). Nothing is rendered without it. */
+  portrait?: { src: string; width: number; height: number };
+}
+
+const { content, portrait } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+    </div>
+    <div class:list={['about-grid', { 'has-portrait': Boolean(portrait) }]}>
+      {
+        portrait && (
+          <img
+            class="portrait"
+            src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
+            alt={content.portraitAlt ?? ''}
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
+      <div>
+        {content.lead && <p class="bio">{content.lead}</p>}
+        <p class="bio">{content.bio}</p>
+        <div class="about-lists">
+          {
+            content.facts.map((fact) => (
+              <div>
+                <p class="label">{fact.label}</p>
+                <p>{fact.value}</p>
+              </div>
+            ))
+          }
+          <div>
+            <p class="label">{content.skillsLabel}</p>
+            <ul class="chips">
+              {content.skills.map((skill) => <li>{skill}</li>)}
+            </ul>
+            {content.skillsNote && <p class="meta">{content.skillsNote}</p>}
+          </div>
+          <div>
+            <p class="label">{content.certificationsLabel}</p>
+            <ul class="plain-list">
+              {content.certifications.map((entry) => <li>{entry}</li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="label">{content.languagesLabel}</p>
+            <p>{content.languages}</p>
+          </div>
+          <p>
+            <a href={content.profileLink.href} rel="noopener">{content.profileLink.label}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

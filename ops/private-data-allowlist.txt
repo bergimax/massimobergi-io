@@ -1,0 +1,3 @@
+# allow-list for ops/check-private-data.sh: one "path|rule" per line, no values.
+# Each entry must be reviewed by the Reviewer and justified in the task file.
+# (none needed: the scan skips the obviously fake test values itself)

@@ -1,0 +1,80 @@
+---
+import type { FormazioneContent } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: FormazioneContent;
+  /** Absolute canonical URL of the page. */
+  url: string;
+  /** Path of the Home of this language, with trailing slash. */
+  homePath: string;
+}
+
+// Structured data of the Formazione page: one `Course` per programme and one `FAQPage`.
+// Every value is built from the visible content (same strings, no new text). No `offers`,
+// no price, no `hasCourseInstance` (no dates or places in the facts), no ratings.
+const { content, url, homePath } = Astro.props;
+const personId = `${site.origin}/#person`;
+
+// Same @id as the Home node. Minimal on purpose: the full Person node lives on the Home.
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: site.name,
+  jobTitle: content.structured.jobTitle,
+  url: `${site.origin}${homePath}`,
+};
+
+const courses = content.programmes.programmes.map((programme) => {
+  // Every duration is written in hours and starts with the number ("8 ore (...)").
+  const hours = programme.duration.match(/^(\d+)\s/);
+  return {
+    '@type': 'Course',
+    '@id': `${url}#${programme.id}`,
+    url: `${url}#${programme.id}`,
+    name: programme.name,
+    description: programme.contents.join(' '),
+    // Written only when the content sets it: an English course must not claim English delivery.
+    ...(content.structured.courseInLanguage ? { inLanguage: content.structured.courseInLanguage } : {}),
+    provider: { '@id': personId },
+    audience: programme.audience.map((item) => ({
+      '@type': 'Audience',
+      name: item.label,
+      audienceType: item.text,
+    })),
+    // Duration as visible, in ISO 8601 form: "PT8H".
+    ...(hours ? { timeRequired: `PT${hours[1]}H` } : {}),
+    coursePrerequisites: programme.start,
+  };
+});
+
+// D-038/D-041: the words attestato/certificato/certificazione (and their English forms) must not
+// appear in a FAQ item, visible or in the markup. A silent filter would let the markup differ from the
+// visible FAQ, so a returning certificate question fails the build instead.
+const forbiddenInFaq = /attestat|certificat|certificazion|certified/i;
+for (const item of content.faq.items) {
+  if (forbiddenInFaq.test(item.question) || forbiddenInFaq.test(item.answer)) {
+    throw new Error(`FAQ item "${item.question}" (${content.lang}) uses certificate wording (D-038/D-041): remove it from the content file`);
+  }
+}
+
+const faq = {
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  url,
+  inLanguage: content.lang,
+  // The answers are in the first person: tie them to the same Person node as the Courses,
+  // so a reader of the markup alone knows who speaks.
+  author: { '@id': personId },
+  mainEntity: content.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const graph = { '@context': 'https://schema.org', '@graph': [person, ...courses, faq] };
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

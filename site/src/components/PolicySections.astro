@@ -1,0 +1,56 @@
+---
+import type { Inline, Lang, PolicySection } from '../content/types';
+import { languages } from '../content/site';
+
+interface Props {
+  lang: Lang;
+  sections: PolicySection[];
+}
+
+const { lang, sections } = Astro.props;
+// Date in the language's own locale (it-IT: 29 novembre 2026; en-GB: 29 November 2026).
+const locale = languages[lang].ogLocale.replace('_', '-');
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const isText = (part: Inline): part is string => typeof part === 'string';
+---
+
+<section class="policy">
+  <div class="wrap">
+    {
+      sections.map((section) => (
+        <section class="policy-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
+          {section.blocks.map((block) => {
+            if (block.type === 'h3') return <h3>{block.text}</h3>;
+            if (block.type === 'ul') {
+              return (
+                <ul>
+                  {block.items.map((item) => (
+                    <li>
+                      {item.map((part) =>
+                        isText(part) ? part : <a href={part.href} rel={part.external ? 'noopener' : undefined}>{part.text}</a>,
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              );
+            }
+            return (
+              <p>
+                {block.parts.map((part) =>
+                  isText(part) ? part : <a href={part.href} rel={part.external ? 'noopener' : undefined}>{part.text}</a>,
+                )}
+              </p>
+            );
+          })}
+          {section.updated && (
+            <p>
+              {section.updated.label}: <time datetime={section.updated.date}>{formatDate(section.updated.date)}</time>.
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</section>

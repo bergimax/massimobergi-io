@@ -1,0 +1,25 @@
+---
+import type { RequestSection } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: RequestSection;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <div class="actions request-actions">
+      <a class="button button-primary" href={content.cta.href}>{content.cta.label}</a>
+    </div>
+    <p class="request-email">
+      {content.emailLead} <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+</section>

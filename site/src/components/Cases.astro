@@ -1,0 +1,42 @@
+---
+import type { Cases } from '../content/types';
+
+interface Props {
+  content: Cases;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <ul class="cards">
+      {
+        content.items.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            {item.meta && <p class="meta">{item.meta}</p>}
+            <dl>
+              <div>
+                <dt>{item.problemLabel}</dt>
+                <dd>{item.problem}</dd>
+              </div>
+              <div>
+                <dt>{item.solutionLabel}</dt>
+                <dd>{item.solution}</dd>
+              </div>
+              <div>
+                <dt>{item.statusLabel}</dt>
+                <dd>{item.status}</dd>
+              </div>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

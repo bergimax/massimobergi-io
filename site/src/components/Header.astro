@@ -1,0 +1,76 @@
+---
+import type { Chrome, Lang, NavItem } from '../content/types';
+import { languages } from '../content/site';
+
+export interface Alternate {
+  lang: Lang;
+  /** Path of the same page in that language (trailing slash). */
+  path: string;
+}
+
+interface Props {
+  chrome: Chrome;
+  /** Language of the page being rendered (the current item of the switcher). */
+  lang: Lang;
+  /** Path of the page being rendered (trailing slash). */
+  currentPath: string;
+  /** Path of the Home of this language; brand link and base of the section anchors. */
+  homePath?: string;
+  alternates?: Alternate[];
+}
+
+const { chrome, lang, currentPath, homePath = '/', alternates = [] } = Astro.props;
+const onHome = currentPath === homePath;
+const brandLabel = onHome ? chrome.brandLabel : chrome.brandHomeLabel;
+// Switcher items in a fixed order (Italian first), so the two names never swap places.
+const switcherItems = (Object.keys(languages) as Lang[])
+  .filter((code) => code === lang || alternates.some((alt) => alt.lang === code))
+  .map((code) => ({
+    code,
+    name: languages[code].name,
+    path: alternates.find((alt) => alt.lang === code)?.path,
+  }));
+const itemHref = (item: NavItem) => item.page ?? `${onHome ? '' : homePath}#${item.id}`;
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={homePath} aria-label={brandLabel}>Massimo Bergi</a>
+    <div class="header-tools">
+      <nav class="site-nav" aria-label={chrome.navLabel}>
+        <ul>
+          {
+            chrome.nav.map((item) => (
+              <li>
+                <a href={itemHref(item)} aria-current={item.page === currentPath ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      {
+        alternates.length > 0 && (
+          <nav class="lang-switch" aria-label={chrome.languageSwitcherLabel}>
+            <ul>
+              {switcherItems.map((item) => (
+                <li>
+                  {item.code === lang || !item.path ? (
+                    <span aria-current="true" lang={item.code}>
+                      {item.name}
+                    </span>
+                  ) : (
+                    <a href={item.path} hreflang={item.code} lang={item.code}>
+                      {item.name}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</header>

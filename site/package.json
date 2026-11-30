@@ -1,0 +1,24 @@
+{
+  "name": "massimobergi-io",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:hreflang": "node scripts/check-hreflang.mjs",
+    "check:parity": "node scripts/check-parity.mjs",
+    "check:keyfacts": "node scripts/check-keyfacts.mjs",
+    "check:all": "npm run check && npm run check:seo && npm run check:hreflang && npm run check:parity && npm run check:keyfacts"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}

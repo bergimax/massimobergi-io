@@ -1,0 +1,35 @@
+---
+import type { PackagesSection } from '../content/types';
+
+interface Props {
+  content: PackagesSection;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      {content.intro && <p>{content.intro}</p>}
+    </div>
+    <div class="formats">
+      <p class="label">{content.formatsLabel}</p>
+      <ul class="plain-list">
+        {content.formats.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <p class="label packages-label">{content.packagesLabel}</p>
+    <ul class="cards">
+      {
+        content.packages.map((item) => (
+          <li class="card package">
+            <h3>{item.name}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

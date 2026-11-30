@@ -1,0 +1,44 @@
+# Checks before publishing
+
+The site is static, so quality is checked with content and web checks. Run them on the
+build output (`site/dist/`, after `npm run build`) and, after publishing, on the live URL.
+
+| Check | What it covers | How |
+|---|---|---|
+| Links and anchors | No broken internal links or anchors, both languages | A link checker, or `grep` of `href` plus a manual pass |
+| HTML validity | Valid markup, one `<h1>`, `lang` set, alt text on images | W3C validator or equivalent |
+| Sitemap and robots | `sitemap.xml` valid, lists every page, hreflang alternates | `xmllint --noout sitemap.xml`; `npm run check:seo` |
+| hreflang | `it`, `en`, `x-default`, reciprocal | `npm run check:hreflang` on the build (the `curl -s <url> \| grep -io '<link rel="alternate"[^>]*>'` command stays for the live site) |
+| Structured data | JSON-LD parses and matches visible text | Extract the JSON and run `python3 -m json.tool` |
+| Performance and accessibility | Core Web Vitals in the good range, contrast, keyboard use | Lighthouse (when available) |
+| Facts | Only *Confermato*, public values; no prices; no "Ingegnere"/"Ing." | See below |
+| Private data | No tax identifiers, PEC, phone or street address in files | See below |
+
+## Content checks (run on `site/dist/`)
+
+```bash
+grep -rniE 'ingegnere|\bing\.' site/dist/        # forbidden title: expect no output
+grep -rniE '€|\beuros?\b|prezz|\bprice' site/dist/ # prices are not public: expect no output (word boundary so that "europea"/"European" does not match)
+grep -rniE 'DA COMPILARE|ipotesi' site/dist/ # placeholders from the facts sheet: expect no output
+grep -rniE 'attestat|certificat' site/dist/ # D-041: expect only the Home certifications label (the maintainer's own third-party certifications)
+grep -rnoiE '.{0,20}engineer.{0,20}' site/dist/ # expect only "Computer Engineering" and the case role "AI Engineer", never a title for the person
+```
+
+Check the contact details and the legal footer by hand against the facts sheet.
+
+## Pre-publish command
+
+Run in `site/`, after `npm ci` once:
+
+```bash
+npm run build
+npm run check:all
+```
+
+`check:all` runs, in order and stopping at the first failure: `astro check` (types, 0 errors), `check:seo` (sitemap, robots, `llms.txt`, favicons, Open Graph card, the Home WebSite JSON-LD node, page-level content rules), `check:hreflang` (hreflang `it`/`en`/`x-default` reciprocal on all six pages, exactly the six pages and three pairs of D-012, the language-switcher link and the footer Privacy link), `check:parity` (Italian and English pages have the same structure and the same numbers, plus extra checks on the Privacy pair; it compares structure and numbers, not wording, so the Reviewer still reads the copy diff) and `check:keyfacts` (21 key facts of the Privacy policy are present in both languages; when the approved Privacy copy changes, the matching phrase in `site/scripts/check-keyfacts.mjs` changes in the same task). It reads `dist/`, so build first. It does **not** replace the other rows of the table (links and anchors, HTML validity, full structured-data validation, Lighthouse, the content greps below, `xmllint`, the live checks): run those as before.
+
+## Rules
+
+- A fix for a defect found on the live site comes with a check that would have caught it.
+- Do not weaken a check to make it pass.
+- Never commit private files (LinkedIn export, tax data) to run a check.

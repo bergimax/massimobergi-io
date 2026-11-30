@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PolicySections from '../../components/PolicySections.astro';
+import { privacy } from '../../content/it/privacy';
+
+// The English /en/privacy/ is the other half of the pair; the Italian page is the x-default (D-012).
+// No JSON-LD on this page: a legal page does not need it.
+const path = '/privacy/';
+---
+
+<BaseLayout
+  lang={privacy.lang}
+  title={privacy.meta.title}
+  description={privacy.meta.description}
+  path={path}
+  ogLocale={privacy.meta.ogLocale}
+  chrome={privacy.chrome}
+  alternates={[{ lang: 'en', path: '/en/privacy/' }]}
+>
+  <PageIntro content={privacy.intro} />
+  <PolicySections lang={privacy.lang} sections={privacy.sections} />
+</BaseLayout>

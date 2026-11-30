@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import ProgrammeList from '../../../components/ProgrammeList.astro';
+import PackagesSection from '../../../components/PackagesSection.astro';
+import RequestCta from '../../../components/RequestCta.astro';
+import Faq from '../../../components/Faq.astro';
+import FormazioneJsonLd from '../../../components/FormazioneJsonLd.astro';
+import { formazione } from '../../../content/en/formazione';
+import { site } from '../../../content/site';
+
+// English Training page. The Italian /formazione/ is the x-default (D-012); the pair is
+// reciprocal and goes live together (task 007).
+const path = '/en/training/';
+---
+
+<BaseLayout
+  lang={formazione.lang}
+  title={formazione.meta.title}
+  description={formazione.meta.description}
+  path={path}
+  ogLocale={formazione.meta.ogLocale}
+  chrome={formazione.chrome}
+  alternates={[{ lang: 'it', path: '/formazione/' }]}
+  xDefaultPath="/formazione/"
+  homePath="/en/"
+>
+  <FormazioneJsonLd slot="jsonld" content={formazione} url={new URL(path, site.origin).href} homePath="/en/" />
+  <PageIntro content={formazione.intro} />
+  <ProgrammeList content={formazione.programmes} />
+  <PackagesSection content={formazione.packages} />
+  <RequestCta content={formazione.request} />
+  <Faq content={formazione.faq} />
+</BaseLayout>

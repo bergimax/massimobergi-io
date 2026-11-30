@@ -1,0 +1,51 @@
+# Private: personal data and generated private extracts, never commit
+Profile.pdf
+Basic_LinkedInDataExport*
+/build/
+# Deliberate: a future legitimate file needs an explicit "!" rule and a decision
+*.pdf
+*.zip
+*.csv
+
+# Secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.htpasswd
+.netrc
+secrets/
+*.secret
+
+# Scratch, backups, logs, editors, OS
+scratch/
+tmp/
+backups/
+*.bak
+*.orig
+*.swp
+*.tgz
+*.tar.gz
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool state
+.claude/settings.local.json
+
+# Build output and dependencies, at any depth (Astro site)
+node_modules/
+dist/
+.astro/
+
+# Stale rollback copy (task 006), stays on disk only
+tasks/006-baseline/
