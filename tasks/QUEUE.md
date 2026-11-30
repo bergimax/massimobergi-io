@@ -24,6 +24,9 @@ session at the end of the queue; nothing is published before it.
 | 006 | Node 22.23.5 and Astro 7.4.13 upgrade | ops | ready-for-review | Implementer done, Reviewer APPROVE; only inlined CSS serialisation differs; rollback in `tasks/006-baseline/`; browser support note for the maintainer |
 | 019 | Apply the R-009 decisions: remove duplicate button, course-language FAQ, GDPR wording, small alignments | build | ready-for-review | Implementer done, Reviewer APPROVE (also Tester/SEO/GEO view); no re-read needed |
 | 018 | check-seo hardening: Italian assistant-directed rule, `\beuros?\b`, `property=`/`name=` per tag, English WebSite `@id`, remove dead `keepInMarkup` in `FormazioneJsonLd.astro` | ops | ready-for-review | Implementer done, Reviewer APPROVE (also Tester/SEO/GEO view); no re-read needed |
+| 020a | Local git, `.gitignore`, private-data scan, first commit; first push of `main` to private `bergimax/massimobergi-io` | ops | done (pushed 2026-11-30) | commit 9398e5a; G1, G3-G5 recorded in `tasks/020-github-repo-pipeline.md` |
+| 020b | Workflows `.github/`, `ops/deploy`, `site/.nvmrc` on branch `task/020b-workflows`; `engines` and Dependabot | ops | ready-for-review | Tester PASS, SEO, Reviewer APPROVE; local branch only, NOT pushed (only `main` was approved); the maintainer merges the PR; needs G6 (J2) and Q3 before merge |
+| 020c | VPS deploy user, directories, Caddy `<base>/current`, DNS preview, dry run | ops | blocked | needs the maintainer (VPS, DNS, SSH, secrets); not deferrable (D-040); listed for the review session; J2 checklist and G6/G7 pending |
 | R-009 | Final end check: remaining copy and design decisions after 009-017, then the single publish approval (`tasks/R-009-final-end-check.md`) | review | decided (fix 019) | |
 | R-001 | Review: Home copy and provisional choices (`tasks/R-001-review-home-it.md`) | review | decided (fix 011) | |
 | R-002 | Review: Formazione copy and provisional choices (`tasks/R-002-review-formazione-it.md`) | review | decided (fix 012) | |
@@ -34,5 +37,5 @@ session at the end of the queue; nothing is published before it.
 | R-005 | Review: sitemap, robots, llms.txt copy, favicons, deploy checks (`tasks/R-005-review-sitemap-llms.md`) | review | decided (fix 017) | |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks 011-017 and 009, 010 to run; then the final end check and the single publish approval |
 
-Blocked (need the maintainer; not deferrable): none yet.
-Not started and not queued (ops, need the maintainer's DNS/secrets): GitHub repository and pipeline, preview subdomain, form service, Umami, Uptime Kuma, Search Console.
+Blocked (need the maintainer; not deferrable): 020c; J2 GitHub settings (G6); Q3 plan check.
+Not started and not queued (ops, need the maintainer's DNS/secrets): preview subdomain (inside 020c), form service, Umami, Uptime Kuma, Search Console.
