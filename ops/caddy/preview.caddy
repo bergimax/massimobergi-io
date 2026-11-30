@@ -12,6 +12,8 @@ preview.massimobergi.io {
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
 
+	# The empty line before TXT is deliberate: the heredoc drops the last newline, so the
+	# body ends with one (checked byte for byte on the server).
 	# Second layer on purpose: the deploy workflow also removes robots.txt from the
 	# payload, so a deploy can never replace this answer. No login needed for it.
 	@robots path /robots.txt
@@ -19,6 +21,7 @@ preview.massimobergi.io {
 		respond <<TXT
 			User-agent: *
 			Disallow: /
+
 			TXT 200
 	}
 

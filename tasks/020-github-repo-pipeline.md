@@ -1,5 +1,5 @@
 # 020 — GitHub repository and automatic publishing pipeline (AD-002, AD-005, AD-006, AD-007)
-Status: planned
+Status: done (closed 2026-11-30, task 020d; the first real publish stays in R-FINAL)
 Type: ops
 Depends on: 010, 018, 019 reviewed
 Labels: ops, docs
@@ -442,6 +442,7 @@ preview.massimobergi.io {
         respond <<TXT
             User-agent: *
             Disallow: /
+
             TXT 200
     }
     handle {
@@ -453,7 +454,7 @@ preview.massimobergi.io {
     }
 }
 ```
-(The heredoc and the exact body, including the final newline, are confirmed by the byte-for-byte `cmp` in C8; if the installed Caddy lacks heredocs, use a quoted string and re-test.)
+(The heredoc and the exact body, including the final newline, were confirmed by the byte-for-byte `cmp` in C8: the empty line before `TXT 200` is what makes the file end with a newline; if the installed Caddy lacks heredocs, use a quoted string and re-test.)
 
 `ops/deploy/deploy-receive.sh` (planned content, Bash, `set -euo pipefail`): `$1` selects the base (`production` -> `/var/www/massimobergi.io`, `preview` -> `/var/www/preview`, anything else exits 1). It reads `SSH_ORIGINAL_COMMAND`. A command starting `rsync --server ` is passed to `exec /usr/bin/rrsync -wo "$BASE/releases"` (write-only, confined to `releases/`). The command `activate <40-hex SHA>` (regular expression `^activate [0-9a-f]{40}$`, nothing else) requires `$BASE/releases/$SHA/index.html`, reads the current target as `previous`, runs `ln -sfn "releases/$SHA" "$BASE/current.new" && mv -T "$BASE/current.new" "$BASE/current"`, prints `previous=<name or none>` and prunes only 40-hex release directories beyond the newest five, never the current or the previous one (the `initial` directory is never pruned). Anything else prints "command not allowed" to stderr, logs the attempt without the command text to `logger`, and exits 1. No `sudo`, no network, no `eval`.
 
@@ -507,18 +508,18 @@ Gates run in this order; nothing outward happens before its gate. The orchestrat
 | Gate | Question for the maintainer | Needed before | Date, answer |
 |---|---|---|---|
 | G1 | Identity (Q4), inventory table, `.gitignore`, one first commit | the first commit (020a); provisional if only the table is open; **blocked if the identity is unset** | 2026-11-30: keep the current global identity, no amend; email never printed |
-| G2 | Reviews the candidate list and the scan report | J1 push | |
+| G2 | Reviews the candidate list and the scan report | J1 push | 2026-11-30: scan report reviewed (`--tracked`, 0 hits); push of `main` approved (see G5) |
 | G3 | Creates the private repository (J1 steps 1 to 2); gives owner/name and URL; confirms the plan (Q3) | J1 | 2026-11-30: private repo `bergimax/massimobergi-io` created by the orchestrator via `gh` (approved); Q3 plan not verifiable via API, to be checked by the maintainer before 020b merge |
 | G4 | Chooses and sets up push authentication (J1 step 3) | J1 push | 2026-11-30: `gh` over HTTPS (Q5) |
 | G5 | "Push `main` now" (explicit) | the first push | 2026-11-30: approved; `main` (9398e5a) pushed, only `main`, no tags, no force. `--tracked` scan before the push: 108 files, 0 hits |
-| G6 | Does the J2 settings, environments first | 020b merge | |
-| G7 | Approves pushing `task/020b-workflows`; reads and merges the pull request personally (workflows and `ops/`) | 020b merge | |
-| G8 | Approves the read-only VPS inspection C0 (or runs it) | 020c | |
-| G9 | Approves each of C1 to C9 one by one: (a) backups, (b) deploy user and sshd, (c) directories and initial releases, (d) Caddy root change (P3 confirmation), (e) DNS by him, (f) hash by him, (g) preview block, (h) keys and wrapper | each step | |
-| G10 | Creates secrets and variables; sets `DEPLOY_ENABLED=true` last | C10 | |
-| G11 | Approves the smoke push `task/020c-smoke` | C10 | |
-| G12 | Starts the production dry run and approves it in the environment | C11 | |
-| G13 | **Not in this task:** the first real publish, in the R-FINAL review session, with the single publish approval | publishing | |
+| G6 | Does the J2 settings, environments first | 020b merge | 2026-11-30: recorded from the maintainer's report, done by him: environments `preview` and `production` (required reviewer, Prevent self-review OFF as he is the only reviewer), secrets and variables, `DEPLOY_ENABLED` last. The repository was made public the same day (AD-009) because the free plan has no required reviewers on private repositories |
+| G7 | Approves pushing `task/020b-workflows`; reads and merges the pull request personally (workflows and `ops/`) | 020b merge | 2026-11-30: `task/020b-workflows` pushed; PR #1 read and merged by the maintainer |
+| G8 | Approves the read-only VPS inspection C0 (or runs it) | 020c | 2026-11-30: C0 read-only inspection approved and done |
+| G9 | Approves each of C1 to C9 one by one: (a) backups, (b) deploy user and sshd, (c) directories and initial releases, (d) Caddy root change (P3 confirmation), (e) DNS by him, (f) hash by him, (g) preview block, (h) keys and wrapper | each step | 2026-11-30: C1-C9 approved and done one by one (backups, `deploy` user with forced command, directories and initial releases, Caddy root `<base>/current`, DNS `A` for `preview` by the maintainer, basic-auth hash by the maintainer, preview block, keys and wrapper, `rsync`/`rrsync` installed) |
+| G10 | Creates secrets and variables; sets `DEPLOY_ENABLED=true` last | C10 | 2026-11-30: secrets and variables created by the maintainer; `DEPLOY_ENABLED=true` set last |
+| G11 | Approves the smoke push `task/020c-smoke` | C10 | 2026-11-30: smoke push `task/020c-smoke` approved (C10) |
+| G12 | Starts the production dry run and approves it in the environment | C11 | 2026-11-30: production dry run started and approved in the environment: green, nothing activated |
+| G13 | **Not in this task:** the first real publish, in the R-FINAL review session, with the single publish approval | publishing | Not given in this task: the single publish approval stays in R-FINAL |
 
 ## Questions the maintainer must answer (one at a time in the review session)
 1. **Q1** GitHub account or organisation that will own the repository?
@@ -549,7 +550,7 @@ Gates run in this order; nothing outward happens before its gate. The orchestrat
 `docs/deployment.md` (pipeline path, release directories, rollback = `workflow_dispatch` redeploy or `activate`, manual route kept as emergency), `docs/architecture.md` (Caddy roots, preview block, deploy user), `docs/testing.md` (add: private-data scan, CI-only steps html-validate/link check/`xmllint`, post-deploy script), `AGENTS.md` (Commands: scan and `check:all` rows; repository map: `.github/`, `ops/`, `tasks/`), `README.md` (layout), `.claude/agents/release-ops.md` (the new publish path), `tasks/QUEUE.md`.
 
 ## Out of scope
-The first real production publish and its approval (R-FINAL); any page, copy, template, CSS, sitemap, `robots.txt`, `llms.txt` or `dist/` change; the form service, Umami and Uptime Kuma (follow-ups 021 to 023); Search Console and Bing DNS records (024); a self-hosted runner; commit hooks; Docker; changing `package.json` or the lock (except as the separate approved change in Q10); firewall changes; a professional mailbox; GitHub issues or projects (AD-002: tasks stay files); making the repository public.
+The first real production publish and its approval (R-FINAL); any page, copy, template, CSS, sitemap, `robots.txt`, `llms.txt` or `dist/` change; the form service, Umami and Uptime Kuma (follow-ups 021 to 023, listed in `tasks/QUEUE.md`); Search Console and Bing DNS records (024); a self-hosted runner; commit hooks; Docker; changing `package.json` or the lock (except as the separate approved change in Q10); firewall changes; a professional mailbox; GitHub issues or projects (AD-002: tasks stay files); making the repository public (done later, AD-009, by the maintainer's decision).
 
 ## Reports
 (Filled by later agents. Each entry: role, date, what was checked, with which command, result. No private value, IP, key, hash or token in any entry.)
@@ -620,10 +621,18 @@ one commit on main; git remote -v empty; no hooks; git status --short empty
 - Release-Ops:
 
 ### 020c — VPS, Caddy, DNS, preview
-- Implementer:
-- Tester:
-- Reviewer:
-- Release-Ops:
+- Release-Ops / maintainer (2026-11-30), steps C0-C11 on the server, each approved before it ran (log above). No IP, hash, key or password is recorded here.
+  - **Server:** user `deploy` (no sudo, no interactive use: forced command and `restrict` in a root-owned `authorized_keys`); `/usr/local/sbin/deploy-receive` installed from `ops/deploy/deploy-receive.sh`; `rsync` and `rrsync` installed; release directories under `/var/www/massimobergi.io` and `/var/www/preview` with symlink `current`; Caddy root of production changed to `<base>/current`; block `preview.massimobergi.io` loaded with basic auth; DNS `A` for `preview` added by the maintainer. `ufw` unchanged.
+  - **Preview checks (verified live):** `/robots.txt` is the disallow-all body and ends with a newline, compared byte for byte (hence the empty line before `TXT 200` in `ops/caddy/preview.caddy`, fixed in 020d; the SEO P2 deferred from 020b is closed). The unauthenticated 401, the `noindex` header and the production 200 after the Caddy change are covered by `post-deploy-checks.sh` and the maintainer's report; exact outputs were not pasted into this file.
+  - **C10 smoke:** push of `task/020c-smoke` ran CI and the `preview` job green (the job's own preview checks include the robots body).
+  - **C-H rollback on the preview:** commit A deployed, then commit B pushed; redeploying A through the workflow switched `current` back (per the maintainer's report). Rollback = redeploy of a previous commit (AD-007).
+  - **C11 dry run:** `workflow_dispatch` on `main`, `dry_run` true, approved in the `production` environment: green, file list shown, "dry run: nothing activated", production still the placeholder. No real publish was made.
+- Tester: covered by the preview checks above and by the green CI and `post-deploy-checks.sh --preview` runs.
+- Reviewer: 020d review below.
+
+### 020d — close-out (this branch `task/020d-closeout`)
+- Changes: `ops/caddy/preview.caddy` aligned to the server; AD-009 added to `specs.md` (public repository, Prevent self-review OFF); `docs/deployment.md`, `docs/architecture.md`, `docs/testing.md`, `AGENTS.md`, `README.md` brought to the real state; this file and `tasks/QUEUE.md` closed; follow-ups 021-024 listed (not started). Not touched: `.claude/agents/release-ops.md` (its publish path still describes the manual route: follow-up for the maintainer or a small task), site, workflows, server, GitHub settings.
+- Checks (2026-11-30): `bash ops/check-private-data.sh --tracked` 116 files, 0 hits; `cd site && npm run build && npm run check:all` rc 0 (21/21 key facts); grep of the added lines for IPs, bcrypt hashes, SSH keys, 11-digit numbers: none. Tester and Reviewer roles were done inline by the orchestrator in this docs-only change (no copy, schema or site files touched, so no SEO/GEO); the maintainer reads the PR.
 
 ## Maintainer answers (chat 2026-11-30)
 - "ok iniziamo": start the infrastructure with the GitHub repository and pipeline (AD-005).

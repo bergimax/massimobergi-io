@@ -14,8 +14,10 @@ and a quote.
 ## Status
 
 - Domain, DNS and HTTPS are live; the VPS is hardened (see [docs/architecture.md](docs/architecture.md)).
-- A placeholder page is online. The real site is being built by the agent team from the
-  facts sheet.
+- A placeholder page is online. The real site is built by the agent team from the facts
+  sheet and waits for the maintainer's single publish approval.
+- The deploy pipeline (GitHub Actions, protected preview, approval-gated production, rollback
+  by redeploying a commit) is operational; the repository is public.
 
 ## Content source
 
@@ -44,6 +46,11 @@ Pre-publish checks: [docs/testing.md](docs/testing.md). Publishing, backups and 
 ```
 AGENTS.md          rules and entry point for agents
 CLAUDE.md          points to AGENTS.md
+specs.md           the maintainer's decisions (Decided / Open)
+site/              Astro project (src/, scripts/ checks); dist/ is the build output
 docs/              process, roles, architecture, checks, deployment, SEO/GEO playbook
-.claude/agents/    SEO and GEO expert agent definitions
+tasks/             one file per task, review tasks, the queue
+ops/               private-data scan, deploy wrapper and post-deploy checks, Caddy preview block
+.github/           CI and deploy workflows, Dependabot
+.claude/agents/    agent definitions
 ```

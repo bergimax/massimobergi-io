@@ -12,7 +12,7 @@ build output (`site/dist/`, after `npm run build`) and, after publishing, on the
 | Structured data | JSON-LD parses and matches visible text | Extract the JSON and run `python3 -m json.tool` |
 | Performance and accessibility | Core Web Vitals in the good range, contrast, keyboard use | Lighthouse (when available) |
 | Facts | Only *Confermato*, public values; no prices; no "Ingegnere"/"Ing." | See below |
-| Private data | No tax identifiers, PEC, phone or street address in files | See below |
+| Private data | No tax identifiers, PEC, phone or street address in files | `bash ops/check-private-data.sh --tracked` (tracked files; run before every commit; also the first CI step) |
 
 ## Content checks (run on `site/dist/`)
 
@@ -36,6 +36,10 @@ npm run check:all
 ```
 
 `check:all` runs, in order and stopping at the first failure: `astro check` (types, 0 errors), `check:seo` (sitemap, robots, `llms.txt`, favicons, Open Graph card, the Home WebSite JSON-LD node, page-level content rules), `check:hreflang` (hreflang `it`/`en`/`x-default` reciprocal on all six pages, exactly the six pages and three pairs of D-012, the language-switcher link and the footer Privacy link), `check:parity` (Italian and English pages have the same structure and the same numbers, plus extra checks on the Privacy pair; it compares structure and numbers, not wording, so the Reviewer still reads the copy diff) and `check:keyfacts` (21 key facts of the Privacy policy are present in both languages; when the approved Privacy copy changes, the matching phrase in `site/scripts/check-keyfacts.mjs` changes in the same task). It reads `dist/`, so build first. It does **not** replace the other rows of the table (links and anchors, HTML validity, full structured-data validation, Lighthouse, the content greps below, `xmllint`, the live checks): run those as before.
+
+## In CI (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main` or `task/**`, and is called by the deploy workflow. In order: the private-data scan, `node -v` equal to `site/.nvmrc`, `npm ci --ignore-scripts`, a build **without** the footer number, `npm run check:all`, the content greps above, `xmllint --noout` on `sitemap.xml`, `html-validate` (rules in `site/.htmlvalidate.json`) and `linkinator` (internal links and anchors). After a deploy, `ops/deploy/post-deploy-checks.sh --preview <url>` or `--production <url> <dist>` checks the live answer (status, headers, `X-Robots-Tag`, content types, `robots.txt` and the other files identical to the build; the preview must answer 401 and serve the exact disallow-all `robots.txt`). A failing step blocks the deploy; never weaken a check to pass it.
 
 ## Rules
 

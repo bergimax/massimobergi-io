@@ -25,8 +25,13 @@ session at the end of the queue; nothing is published before it.
 | 019 | Apply the R-009 decisions: remove duplicate button, course-language FAQ, GDPR wording, small alignments | build | ready-for-review | Implementer done, Reviewer APPROVE (also Tester/SEO/GEO view); no re-read needed |
 | 018 | check-seo hardening: Italian assistant-directed rule, `\beuros?\b`, `property=`/`name=` per tag, English WebSite `@id`, remove dead `keepInMarkup` in `FormazioneJsonLd.astro` | ops | ready-for-review | Implementer done, Reviewer APPROVE (also Tester/SEO/GEO view); no re-read needed |
 | 020a | Local git, `.gitignore`, private-data scan, first commit; first push of `main` to private `bergimax/massimobergi-io` | ops | done (pushed 2026-11-30) | commit 9398e5a; G1, G3-G5 recorded in `tasks/020-github-repo-pipeline.md` |
-| 020b | Workflows `.github/`, `ops/deploy`, `site/.nvmrc` on branch `task/020b-workflows`; `engines` and Dependabot | ops | ready-for-review | Tester PASS, SEO, Reviewer APPROVE; local branch only, NOT pushed (only `main` was approved); the maintainer merges the PR; needs G6 (J2) and Q3 before merge |
-| 020c | VPS deploy user, directories, Caddy `<base>/current`, DNS preview, dry run | ops | blocked | needs the maintainer (VPS, DNS, SSH, secrets); not deferrable (D-040); listed for the review session; J2 checklist and G6/G7 pending |
+| 020b | Workflows `.github/`, `ops/deploy`, `site/.nvmrc`; `engines` and Dependabot | ops | done (PR #1 merged 2026-11-30) | Tester PASS, SEO, Reviewer APPROVE; maintainer read and merged the PR |
+| 020c | VPS deploy user, directories, Caddy `<base>/current`, DNS preview, keys, smoke deploy, rollback test, production dry run | ops | done (2026-11-30) | preview deploy and rollback proven; dry run green; no real publish |
+| 020d | Close-out: preview.caddy aligned, AD-009, docs and task 020 closed (`task/020d-closeout`) | ops | ready-for-review | PR to `main`, the maintainer merges |
+| 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | planned, not started | needs the maintainer (VPS, secrets, Gmail app password) |
+| 022 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | planned, not started | needs the maintainer (DNS, secrets) |
+| 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | planned, not started | needs the maintainer (VPS, secrets) |
+| 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | planned, not started | needs the maintainer (DNS) |
 | R-009 | Final end check: remaining copy and design decisions after 009-017, then the single publish approval (`tasks/R-009-final-end-check.md`) | review | decided (fix 019) | |
 | R-001 | Review: Home copy and provisional choices (`tasks/R-001-review-home-it.md`) | review | decided (fix 011) | |
 | R-002 | Review: Formazione copy and provisional choices (`tasks/R-002-review-formazione-it.md`) | review | decided (fix 012) | |
@@ -35,7 +40,7 @@ session at the end of the queue; nothing is published before it.
 | R-007 | Review: English Formazione copy, provisional choices and publish gates (`tasks/R-007-review-english-formazione.md`) | review | decided (fix 015) | |
 | R-008 | Review: English Privacy copy, provisional choices and publish gates (`tasks/R-008-review-english-privacy.md`) | review | decided (fix 016) | |
 | R-005 | Review: sitemap, robots, llms.txt copy, favicons, deploy checks (`tasks/R-005-review-sitemap-llms.md`) | review | decided (fix 017) | |
-| R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks 011-017 and 009, 010 to run; then the final end check and the single publish approval |
+| R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
-Blocked (need the maintainer; not deferrable): 020c; J2 GitHub settings (G6); Q3 plan check.
-Not started and not queued (ops, need the maintainer's DNS/secrets): preview subdomain (inside 020c), form service, Umami, Uptime Kuma, Search Console.
+Blocked (need the maintainer; not deferrable): none for 020. Open for the maintainer: the production publish approval (R-FINAL); the Q3/plan check is closed by AD-009.
+Follow-ups 021-024 above are not started; each needs the maintainer's DNS, secrets or server approval.
