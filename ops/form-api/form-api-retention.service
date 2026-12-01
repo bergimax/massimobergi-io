@@ -1,0 +1,22 @@
+# Daily retention job (D-027): deletes requests whose last contact is older than 12 months.
+[Unit]
+Description=massimobergi.io contact form retention (12 months)
+
+[Service]
+Type=oneshot
+User=form-api
+Group=form-api
+WorkingDirectory=/opt/form-api
+EnvironmentFile=/etc/form-api/env
+ExecStart=/opt/form-api/venv/bin/python -m app.retention
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/form-api
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+UMask=0077

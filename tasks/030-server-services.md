@@ -1,5 +1,5 @@
 # 030 — Server services in one PR: contact form service, Umami, Uptime Kuma, one install runbook
-Status: planned
+Status: review
 Type: ops
 Depends on: none to start (022 and 026 are merged or in review and do not conflict). Replaces and absorbs tasks 021, 025 and 023 of `tasks/QUEUE.md` (the orchestrator marks them "merged into 030"). Task 024 (Search Console TXT) stays separate.
 Labels: feature, ops, docs
@@ -172,3 +172,81 @@ C. Open questions for the maintainer (not decided by the Planner)
 
 ## Reports
 (Appended here by each role as the work packages are done.)
+
+### Implementer report (WP-1 to WP-7, repository work only)
+
+Branch `task/030-server-services`; nothing committed, pushed or staged. Nothing was run on a VPS; no secret, no real Gmail password, no private identifier anywhere. Flags are `false` in the committed state.
+
+**What changed**
+- `form-api/` (new): `app/{main,config,db,mailer,ratelimit,retention}.py`, `tests/` (50 tests), `requirements.txt` (fastapi 0.165.0, pydantic 2.14.4, starlette 1.10.0, uvicorn 0.55.0), `requirements-dev.txt` (+httpx, pytest, ruff), `README.md`, `ruff.toml`, `pytest.ini`, `.gitignore`, `tests/smtp_sink.py` (tiny local SMTP sink for the manual end-to-end run). Settings: the eight names of the task plus the optional test-only `SMTP_STARTTLS=0` (accepted only for a `127.0.0.1`/`localhost` host).
+- `ops/form-api/`: `form-api.service` (all AD-003 hardening options plus a few extra, `--no-access-log`, binds 127.0.0.1:8001), `form-api-retention.service/.timer` (daily, `Persistent=true`), `env.example` (CHANGE_ME only).
+- `ops/umami/`, `ops/uptime-kuma/`: compose files, `env.example` (Umami), READMEs. `DATABASE_URL` is assembled in the compose file from `POSTGRES_PASSWORD` (so the env file has two names, not three; deviation from the task's file list, behaviour unchanged).
+- `ops/caddy/`: `production.caddy` (adds `import contact_api`), new `contact-api.snippet.caddy`, `stats.caddy`.
+- `ops/install/`: `install-server-services.sh` (modes `--dry-run` default, `--apply`, `--verify`, `--rollback`, `--only`, `--purge-data`), `test-install.sh` (stub harness), `RUNBOOK-server-services.md`.
+- `site/`: `src/content/features.ts` (flags `contactFormLive`, `analyticsLive` false; `umami` constants; build fails if analytics is on with an empty or non-UUID ID), `ContactForm.astro`, `src/scripts/contact-form.js` (inlined, 2.6 KB, only on the two Contatti pages and only when the flag is true), form copy in `content/{it,en}/contatti.ts` and `types.ts`, Umami script in `BaseLayout.astro` (`defer`, `data-do-not-track="true"`, only when `analyticsLive`), pre-selection links in `content/{it,en}/formazione.ts` (`?tipo=formazione|training&programma=<id>`, only when the flag is true; otherwise the existing mailto links), styles in `global.css`, new check group in `scripts/check-seo.mjs` ("form and analytics flags") and the two "no script but JSON-LD" rules adjusted to allow the Umami script and the form script, the Formazione call-to-action check allows `?tipo=`.
+- Docs: `docs/architecture.md`, `docs/deployment.md`, `docs/testing.md`, `docs/seo-geo.md` (one sentence on the permitted scripts).
+- Not touched: `.github/`, `specs.md`, `build/facts.md`, `tasks/QUEUE.md`, `AGENTS.md`, Privacy copy, `check-keyfacts`.
+
+**How the true state is tested locally**: `PUBLIC_FEATURES_TEST=live npm run build` (and the same variable for `check:all`) builds with both flags on and a dummy website ID `00000000-0000-4000-8000-000000000000`. It is read only in `features.ts`, never set in CI or the deploy. The new check group compares `dist/` with the committed flags in `features.ts`, so a build made with the variable fails `check:seo` when run without it (verified).
+
+**Checks run and results**
+| Check | Result |
+|---|---|
+| `pytest -q` in `form-api` (Python 3.13 venv) | 50 passed (validation per field and lengths, consent false, unknown field, optional fields, honeypot, rate limit hour/day/window expiry/two IPs, spoofed `X-Forwarded-For` ignored, last-entry rule, hash not address, SMTP failure keeps row + 502, health ok / config incomplete / DB cannot open, `/docs` `/redoc` `/openapi.json` 404, no personal data in captured logs, retention 11 vs 13 months, `touch`, delete by id and email, CLI, DB mode 0600 and dir 0700, startup error names the settings) |
+| `ruff check form-api` | passed |
+| End-to-end by hand: Uvicorn (`--no-access-log --forwarded-allow-ips=127.0.0.1`) + local SMTP sink + throwaway DB | valid POST 200; sink got 1 message with `Reply-To` = visitor email; DB 1 row, consent timestamp set, status sent; honeypot POST 200 and nothing sent; requests beyond 5 in the hour got 429. The "sink stopped" case was only run against the fake mailer in pytest (the rate limit was already reached in the manual run) |
+| `systemd-analyze verify` on the unit, retention service and timer | only "command not executable" for `/opt/form-api/venv/...` (paths exist only on the VPS) |
+| `docker compose config -q` for Umami (dummy env) and Kuma | pass; rendered ports: only `127.0.0.1:3000` and `127.0.0.1:3001`; PostgreSQL has none; tags pinned (`umami:postgresql-v2.20.2`, `postgres:17.12-alpine`, `uptime-kuma:2.5.13`, checked 2026-12-01); `grep PASSWORD|SECRET` shows variable references only |
+| `caddy validate` (Docker image `caddy:2`, snippet + production + stats in one file) | "Valid configuration" |
+| `bash ops/install/test-install.sh` | 49 passed, 0 failed (bash -n, shellcheck stable via Docker, dry-run exit 0 and changes nothing, fails for not root / Docker missing / caddy validate failing / UFW not default-deny / extra open port / port in use / 587 blocked, apply twice with identical file hashes and modes and no second reload, Caddy restore byte for byte with no reload, rollback keeps data, `--purge-data` aborts without the typed confirmation, no env value in any output, UFW only ever called with `status`) |
+| `grep -rnE 'ufw (allow\|deny\|delete\|enable\|disable\|reset\|default)' ops/install` | empty |
+| `npm run build` + `npm run check:all`, flags false | passed (0 errors; `check:seo` 23 groups, parity 0 differences, keyfacts 21/21) |
+| Same with `PUBLIC_FEATURES_TEST=live` | passed |
+| html-validate 11.x and linkinator on `dist`, both flag states | no errors (run from a scratch directory, versions not pinned to CI's) |
+| jsdom run of the form script (scratch, not committed) | `?tipo=formazione` and `?tipo=training` select training; unknown value and `programma=constructor` select nothing; empty submit shows field errors and sends nothing; a valid submit posts the JSON body and shows success |
+| Content greps of `docs/testing.md` on the false build | forbidden title, prices, placeholders, certificate wording: no output; "engineer" only Computer Engineering and "AI Engineer" |
+| `grep -rniE '<form\|api/contact' site/dist` (false) | empty. `stats.massimobergi.io` appears only as plain text on the two Privacy pages, see open point 1 |
+| `bash ops/check-private-data.sh --tracked` | 0 hits; and `--files` over the modified and new files: 0 hits |
+
+Not run: `shellcheck` as a local binary (not installed; the Docker image was used), Lighthouse, a browser pass on keyboard, mobile width and both themes (only measured contrast: danger text 7.3:1 light, 9.3:1 dark; field borders 7.8:1 and 9.0:1; button 5.2:1 and 9.2:1; native keyboard behaviour is by construction, a human pass is left to the Tester), the real Gmail path, anything on a VPS.
+
+**Defaults taken for section A (provisional, all to be confirmed in R-012)**
+1. Flag design: committed constants in `features.ts`, both `false`; go-live by a second PR.
+2. Copy: Italian and English form labels, five request-type labels (AI, Assistenza IT / IT support, Sviluppo software / Software development, Formazione / Training, Altro / Other), hints, validation, success, error, rate-limit, noscript and consent texts written by me, marked `provisional (R-012)` in the content files.
+3. Spam: 5 per hour and 20 per day per IP, 16 KB body, 5000 characters message.
+4. Privacy: **not edited**; proposals below.
+5. Ports 8001 / 3000 / 3001 and paths `/opt/form-api`, `/etc/form-api`, `/var/lib/form-api`, `/opt/umami`, `/opt/uptime-kuma`.
+6. `.github/` **not edited** (not approved): form-api tests, `docker compose config`, `bash -n`/shellcheck are run locally and recorded above; a CI job is a separate approved change.
+7. Caddy edited by the script between markers with validate, automatic restore and reload only on success (two marker pairs: the top-level region with snippet and `stats` block, and one `import contact_api` line inside the `massimobergi.io {` block; the script refuses to edit if that exact line is missing and the runbook gives the manual route).
+8. JS-only form (hidden until the script runs) with `<noscript>` public email.
+9. Image tags chosen on 2026-12-01 as above; digests not pinned yet.
+
+**Copy for review R-012 (new public strings, provisional)**: everything in the `form` object of `site/src/content/it/contatti.ts` and `en/contatti.ts` (title "Scrivimi dal modulo" / "Write to me here", intro, labels, "(facoltativa)"/"(optional)", "Scegli un argomento", request-type labels, consent sentence with the Privacy link, submit button, noscript, all messages). None of it is rendered while the flag is false.
+
+**Privacy: text versus behaviour (proposal list, nothing applied; A4 and Q2/Q5 professional check pending)**
+| Statement in `privacy.ts` (it) | Status |
+|---|---|
+| Form data: name, email, organisation (optional), phone (optional), request type, message | true: matches the form and the table |
+| Consent confirmation recorded with date and time | true (`consent_at`) |
+| Honeypot and per-IP limit "for IP address" | true; **needs real value**: the counter keeps only a salted hash of the IP plus a timestamp, deleted after 24 hours (README of `form-api`). Proposed: add one sentence with that |
+| Logs: "the program that receives the form does not write your message or data in its logs" | true (tested); the web-server log sentence ("limited period") **needs real value** from the maintainer (journald retention, Caddy keeps no access log of its own) |
+| 12 months from last contact, deleted from the site database and the mailbox | true for the database (daily timer, `touch`, `delete`); mailbox copies are deleted by hand (runbook) |
+| Umami at `stats.massimobergi.io`, no usage data sent to Umami developers | true (`DISABLE_TELEMETRY=1`) |
+| Umami records page, referrer, browser/device, country | **needs real value**: to be verified on the installed version (Privacy G2) |
+| IP handling by Umami | **needs real value** (G2); the script is sent with `data-do-not-track="true"`, which Privacy does not mention. Proposed: one sentence once verified |
+| Statistics retention | **open** (Q4) |
+| Snapshots overwritten on the provider cycle | **needs real value** (G5) |
+| "No cookies" | true by construction (checked: no cookie or web storage in `dist`) |
+
+**Open points and notes for the orchestrator**
+1. **Criterion 8 conflict**: the already published Privacy pages (both languages) name `stats.massimobergi.io` as plain text, and `check:keyfacts` requires it. With the flags false `dist/` therefore contains that string on those two pages only (no link, no script). The new check group allows exactly this and nothing else; `grep -rniE 'stats\.massimobergi' site/dist` is not empty. Removing it needs the Privacy copy decision (A4).
+2. Preview deploys would load the Umami script after go-live (one build for preview and production); stated as a known limit, tracked views of preview.
+3. `programma=<slug>` is implemented as a prefill of the message ("Vorrei ricevere il programma: AI base"), not as a separate field (D-036 has no such field). `tipo` accepts the English values and the Italian aliases `formazione`, `assistenza-it`, `sviluppo`, `altro`.
+4. Rollback removes the marked Caddy blocks (restoring the safety copy only if validation fails) instead of restoring the old file wholesale, so later manual Caddyfile edits are not lost.
+5. The first full `--apply` stops with exit 10 until the Gmail values are typed; Umami and Kuma then continue with `--only`. Documented in the runbook.
+6. Digest pinning of images, a CI job (A6), `html-validate`/`linkinator` already in CI cover the new pages without change.
+7. Umami tag `postgresql-v2.20.2`: the maintainer confirms the versions at the PR read (A9).
+8. Nothing here was tested against real Gmail, real Caddy reload, real systemd or real Docker networking; WP-8 and the maintainer's `--dry-run` on the VPS are the first real runs.
+
+
+**CI change (decision A6, maintainer-approved)**: `.github/workflows/ci.yml` only. The job `check` is untouched (the required status `ci / check` keeps its name and behaviour). Two new jobs, same pinned checkout, `contents: read`, no secrets, no `pull_request_target`, `deploy.yml` unchanged: `form-api` (virtualenv, `requirements-dev.txt`, `pytest -q`, `ruff check`) and `ops-checks` (`docker compose config -q` for Umami with `env.example` and for Uptime Kuma, which has no env file; `shellcheck -S warning` on `ops/install/*.sh`, `ops/deploy/*.sh`, `ops/check-private-data.sh` because two info-level notes (SC2016) exist in the private-data script's intentional single-quoted patterns; `ops/install/test-install.sh`, which needs no root). Validated locally with actionlint (clean), shellcheck, compose config and the install test (49 passed). The new jobs are not yet required statuses; adding them to branch protection is the maintainer's choice. The form-api job was not run locally on CI's Python (3.12 on ubuntu-24.04 vs 3.13 here).

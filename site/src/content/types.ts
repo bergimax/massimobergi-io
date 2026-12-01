@@ -201,6 +201,46 @@ export interface ChiSonoContent {
   about: About;
 }
 
+/** Contact form copy (task 030, D-036). Provisional until review R-012. Shown only when `contactFormLive` is true. */
+export interface ContactFormContent {
+  id: string;
+  title: string;
+  intro: string;
+  labels: {
+    name: string;
+    email: string;
+    organisation: string;
+    phone: string;
+    requestType: string;
+    message: string;
+    honeypot: string;
+  };
+  optional: string; // " (optional)" suffix of organisation and phone labels
+  chooseType: string; // first, empty option
+  requestTypes: { ai: string; 'it-support': string; development: string; training: string; other: string };
+  /** Text before and after the link in the consent label: `${consentBefore}<a>${consentLink}</a>${consentAfter}`. */
+  consentBefore: string;
+  consentLink: string;
+  consentAfter: string;
+  submit: string;
+  noscript: string; // followed by the public email
+  /** Messages used by the small script (the public email is appended to the ones that need it). */
+  messages: {
+    required: string;
+    email: string;
+    phone: string;
+    consent: string;
+    invalid: string;
+    sending: string;
+    success: string;
+    error: string;
+    limited: string;
+    programmePrefix: string;
+  };
+  /** Programme slug (from the Formazione links) -> name, for the pre-filled message. */
+  programmes: Record<string, string>;
+}
+
 /** Contatti page: intro and the Contact section. */
 export interface ContattiContent {
   lang: Lang;
@@ -211,6 +251,7 @@ export interface ContattiContent {
   };
   intro: PageIntro;
   contact: Contact;
+  form: ContactFormContent;
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,77 @@
+---
+import type { ContactFormContent } from '../content/types';
+import { site } from '../content/site';
+import formScript from '../scripts/contact-form.js?raw';
+
+interface Props {
+  content: ContactFormContent;
+  privacyHref: string;
+}
+
+// Contact form (task 030, D-036). Rendered only when `contactFormLive` is true (the page decides).
+// Without JavaScript the form stays hidden and the <noscript> note gives the public email (A8).
+const { content: c, privacyHref } = Astro.props;
+const types = Object.entries(c.requestTypes);
+// Drop comments and indentation: the script stays small (the check allows 3 KB).
+const script = formScript.replace(/^\s*\/\/.*$/gm, '').replace(/^\s+/gm, '').trim();
+const i18n = JSON.stringify({ ...c.messages, programmes: c.programmes, address: site.email });
+---
+
+<section id={c.id} aria-labelledby={`${c.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${c.id}-title`}>{c.title}</h2>
+      <p>{c.intro}</p>
+    </div>
+    <noscript>
+      <p>{c.noscript} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </noscript>
+    <form id="contact-form" class="contact-form" method="post" novalidate hidden data-i18n={i18n}>
+      <div class="field">
+        <label for="f-name">{c.labels.name}</label>
+        <input id="f-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="err-name" />
+        <p class="field-error" id="err-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{c.labels.email}</label>
+        <input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="err-email" />
+        <p class="field-error" id="err-email" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-organisation">{c.labels.organisation}{c.optional}</label>
+        <input id="f-organisation" name="organisation" type="text" maxlength="150" autocomplete="organization" aria-describedby="err-organisation" />
+        <p class="field-error" id="err-organisation" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-phone">{c.labels.phone}{c.optional}</label>
+        <input id="f-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" aria-describedby="err-phone" />
+        <p class="field-error" id="err-phone" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-type">{c.labels.requestType}</label>
+        <select id="f-type" name="request_type" required aria-describedby="err-request_type">
+          <option value="">{c.chooseType}</option>
+          {types.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+        <p class="field-error" id="err-request_type" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-message">{c.labels.message}</label>
+        <textarea id="f-message" name="message" rows="6" maxlength="5000" required aria-describedby="err-message"></textarea>
+        <p class="field-error" id="err-message" hidden></p>
+      </div>
+      <div class="field field-consent">
+        <input id="f-consent" name="consent" type="checkbox" required aria-describedby="err-consent" />
+        <label for="f-consent">{c.consentBefore}<a href={privacyHref}>{c.consentLink}</a>{c.consentAfter}</label>
+        <p class="field-error" id="err-consent" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">{c.labels.honeypot}</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="button button-primary" type="submit">{c.submit}</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <script is:inline id="contact-form-js" set:html={script}></script>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 import type { FormazioneContent, ProgrammeCard } from '../types';
 import { site } from '../site';
+import { contactFormLive } from '../features';
 import { chrome } from './chrome';
 import { programmeCore, programmeLabels } from './programmes';
 
@@ -16,9 +17,11 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 // "Request this programme": works without the contact form (mailto, public email,
 // programme in the subject). It becomes a link to the form once the form exists.
-const requestLink = (name: string) => ({
+const requestLink = (id: string, name: string) => ({
   label: 'Request this programme',
-  href: `mailto:${site.email}?subject=${encodeURIComponent(`Programme request: ${name}`)}`,
+  href: contactFormLive
+    ? `/en/contact/?tipo=training&programma=${id}`
+    : `mailto:${site.email}?subject=${encodeURIComponent(`Programme request: ${name}`)}`,
 });
 
 const programme = (
@@ -36,7 +39,7 @@ const programme = (
     duration: core.duration,
     startLabel: programmeLabels.start,
     start: capitalise(core.start),
-    request: requestLink(core.name),
+    request: requestLink(core.id, core.name),
     requestAriaLabel: `Request this programme: ${core.name}`,
   };
 };
@@ -172,7 +175,7 @@ export const formazione: FormazioneContent = {
     title: 'Request the programme and a quote',
     intro:
       'Tell me which programme you are interested in and whether you are a school or a company. The first call is free and I reply within 24 working hours.',
-    cta: { label: 'Request the programme and a quote', href: '/en/contact/' },
+    cta: { label: 'Request the programme and a quote', href: contactFormLive ? '/en/contact/?tipo=training' : '/en/contact/' },
     emailLead: 'Or write to me here:',
   },
 

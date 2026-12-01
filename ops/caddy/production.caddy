@@ -2,11 +2,17 @@
 # `current` is a symlink to releases/<commit SHA>/ (see docs/deployment.md).
 # The index.html redirect keeps one URL per page (docs/seo-geo.md); the post-deploy
 # check ops/deploy/post-deploy-checks.sh fails the publish without it.
+# Logs: this block has no `log` directive, so Caddy keeps no access log of its own; what the
+# server records is measured and reported by the maintainer at install (Privacy gate G4).
 massimobergi.io {
 	root * /var/www/massimobergi.io/current
 	encode zstd gzip
 	@indexhtml path_regexp idx ^(.*/)index\.html$
 	redir @indexhtml {re.idx.1} 301
+	# Contact form (task 030): /api/contact* goes to the form service. Defined in
+	# contact-api.snippet.caddy; the install script adds the import line (between markers).
+	# Written before file_server on purpose; `handle` blocks run before file_server anyway.
+	import contact_api
 	file_server
 	header {
 		Strict-Transport-Security "max-age=31536000"

@@ -78,3 +78,43 @@ jobs:
           path: site/dist
           retention-days: 7
           if-no-files-found: error
+  # Server-side parts (task 030). Separate jobs: the required status `ci / check` is unchanged.
+  form-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - name: Install form-api requirements-dev (virtualenv, pinned versions)
+        working-directory: form-api
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r requirements-dev.txt
+      - name: pytest
+        working-directory: form-api
+        run: |
+          "$RUNNER_TEMP/venv/bin/pytest" -q
+      - name: ruff check
+        working-directory: form-api
+        run: |
+          "$RUNNER_TEMP/venv/bin/ruff" check
+  ops-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - name: docker compose config (Umami, with env.example)
+        run: docker compose --env-file ops/umami/env.example -f ops/umami/docker-compose.yml config -q
+      - name: docker compose config (Uptime Kuma, no env file needed)
+        run: docker compose -f ops/uptime-kuma/docker-compose.yml config -q
+      - name: shellcheck (preinstalled on the runner image; warnings and errors)
+        run: shellcheck -S warning ops/install/*.sh ops/deploy/*.sh ops/check-private-data.sh
+      - name: Install script test harness (fake root, stubs, no root, no network)
+        run: |
+          test "$(id -u)" != 0
+          bash ops/install/test-install.sh

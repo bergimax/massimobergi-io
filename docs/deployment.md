@@ -32,6 +32,10 @@ Rollback = redeploy a previous commit (AD-007): run the `deploy` workflow manual
 
 Only if the pipeline is unavailable and the maintainer asks for it. Build and check as in [testing.md](testing.md), then as the maintainer (not the `deploy` user) upload the build into a new directory under `/var/www/massimobergi.io/releases/` and switch the `current` symlink. Take a Hostinger snapshot or a tarball of the web root first. Preview locally with `npm run dev` or `npm run build && npm run preview` in `site/`.
 
+## Server services (form, Umami, Uptime Kuma)
+
+The contact form service, Umami and Uptime Kuma are **not** deployed by the pipeline: the maintainer installs them on the VPS with `ops/install/install-server-services.sh` (modes `--dry-run`, `--apply`, `--verify`, `--rollback`), following [ops/install/RUNBOOK-server-services.md](../ops/install/RUNBOOK-server-services.md). Agents have no access to the VPS. Take a Hostinger snapshot first. Updates: form code with `git pull` and `--apply --only form` plus `systemctl restart form-api`; Umami and Kuma through a monthly pull request that changes the pinned image tag, then `--apply --only umami|kuma`. Rollback: `--rollback` (keeps all data; `--purge-data` deletes it only after a typed confirmation). The form database and the Umami database are **not in git**; they are covered by the Hostinger snapshot (AD-007), and a local `sqlite3 .backup` before upgrades is deleted after 30 days. The site itself deploys as before; its form and Umami script appear only when the go-live pull request flips `contactFormLive` and `analyticsLive` in `site/src/content/features.ts` (both `false` until then, so deploying the first pull request does not change the live site).
+
 ## Rules
 
 Only the maintainer approves a publish. Agents do not change DNS, firewall, SSH, secrets, GitHub settings or the deploy user; those changes are made by the maintainer or by an agent explicitly asked to, one at a time. Workflows and `ops/` change only through a pull request the maintainer reads.

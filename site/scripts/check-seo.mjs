@@ -34,6 +34,17 @@ const PAGE_PAIRS = [
 const failures = [];
 const groups = [];
 
+// Task 030: the only scripts a page may carry besides its JSON-LD are the Umami script in the head (src from stats.massimobergi.io, defer)
+// and, on the two Contatti pages, the inline form script. These helpers list the scripts that are NOT those allowed ones.
+const UMAMI_SRC = 'https://stats.massimobergi.io/script.js';
+const CONTATTI = ['/contatti/', '/en/contact/'];
+const PRIVACY = ['/privacy/', '/en/privacy/'];
+const scriptTags = (html) => [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].map((m) => ({ attrs: m[1], body: m[2] }));
+const isUmami = (t) => t.attrs.includes(`src="${UMAMI_SRC}"`);
+const isFormJs = (t) => /\bid="contact-form-js"/.test(t.attrs);
+const isLd = (t) => /application\/ld\+json/.test(t.attrs);
+const strayScripts = (html) => scriptTags(html).filter((t) => !isUmami(t) && !isFormJs(t) && !isLd(t));
+
 function group(name, fn) {
   const errors = [];
   const fail = (msg) => errors.push(msg);
@@ -687,7 +698,7 @@ group('Home is light: no Servizi, Come lavoro, Casi, Chi sono or Contatti sectio
     const buttons = [...html.matchAll(/<a class="button [^"]*" href="([^"]*)">([^<]*)<\/a>/g)].map((m) => `${m[2]}|${m[1]}`);
     const want = path === '/' ? [`Parliamone|${contact}`, `Scopri la formazione|${training}`] : [`Let's talk|${contact}`, `Explore the training|${training}`];
     if (buttons.map((b) => b.replace(/&#39;/g, "'")).join() !== want.join()) fail(`${path}: buttons [${buttons.join(', ')}], expected [${want.join(', ')}]`);
-    if ((html.match(/<script[^>]*>/g) ?? []).length !== 1) fail(`${path}: expected only the JSON-LD script`);
+    if (scriptTags(html).filter(isLd).length !== 1 || strayScripts(html).length) fail(`${path}: expected only the JSON-LD script (besides the Umami script and the form script)`);
   }
   // every internal #fragment link of every page points to an id that exists on the page it goes to (a removed Home anchor such as /#contatti fails here)
   for (const [url, p] of Object.entries(pages)) {
@@ -704,7 +715,7 @@ group('Home is light: no Servizi, Come lavoro, Casi, Chi sono or Contatti sectio
   // the Formazione call to action goes to the Contatti page
   for (const [path, contact, label] of [['/formazione/', '/contatti/', 'Richiedi il programma e il preventivo'], ['/en/training/', '/en/contact/', 'Request the programme and a quote']]) {
     const html = pages[`${ORIGIN}${path}`]?.html ?? '';
-    if (!new RegExp(`<a class="button button-primary" href="${contact}">${label}</a>`).test(html)) fail(`${path}: the call to action "${label}" does not go to ${contact}`);
+    if (!new RegExp(`<a class="button button-primary" href="${contact}(\\?tipo=(formazione|training))?">${label}</a>`).test(html)) fail(`${path}: the call to action "${label}" does not go to ${contact}`);
   }
 });
 
@@ -802,8 +813,8 @@ group('search pages: target words in title and h1, WebPage/Service JSON-LD, link
     const hrefs = [...main.matchAll(/<a [^>]*href="([^"#]*)(?:#[^"]*)?"/g)].map((m) => m[1]);
     for (const [name, h] of [['Servizi', sp.parent], ['the other search page', sp.other], ['Contatti', sp.contact]]) if (!hrefs.includes(h)) fail(`${sp.path}: no link to ${name} (${h})`);
     if (!new RegExp(`<a class="button button-primary" href="${sp.contact}">`).test(main)) fail(`${sp.path}: the call to action does not go to ${sp.contact}`);
-    const scripts = [...p.html.matchAll(/<script([^>]*)>/g)].map((m) => m[1]);
-    if (scripts.length !== 1 || !/application\/ld\+json/.test(scripts[0])) fail(`${sp.path}: scripts other than one JSON-LD (${scripts.length})`);
+    const scripts = scriptTags(p.html).filter(isLd);
+    if (scripts.length !== 1 || strayScripts(p.html).length) fail(`${sp.path}: scripts other than one JSON-LD (besides the allowed Umami script)`);
     const text = plain(main);
     if (/utilizz/i.test(text.replace(/dipendenti utilizzatori/g, ''))) fail(`${sp.path}: the word "utilizz" appears outside "dipendenti utilizzatori"`);
     for (const m of text.matchAll(/\b40\b/g)) {
@@ -846,6 +857,102 @@ group('search pages: target words in title and h1, WebPage/Service JSON-LD, link
 });
 
 // Optional live mode: fetches the card and the sixteen pages from a running server (astro preview, or the site once published).
+// ---- form and analytics flags (task 030, D-017, D-019) ---------------------------------------------------------
+// The expected state is the committed one in src/content/features.ts, or "both on" when the local test build is used
+// (PUBLIC_FEATURES_TEST=live, never in CI). A feature that is off leaves no trace in dist/; a feature that is on is complete.
+group('form and analytics flags: dist matches src/content/features.ts; off = no trace; on = complete, same structure in both languages, one Umami script, no cookie or localStorage', (fail) => {
+  const feat = readFileSync(join(root, 'src/content/features.ts'), 'utf8');
+  const test = process.env.PUBLIC_FEATURES_TEST === 'live';
+  const flag = (name) => test || new RegExp(`${name}:\\s*true`).test(feat);
+  const formOn = flag('contactFormLive'), statsOn = flag('analyticsLive');
+  const all = Object.entries(pages);
+  const hasForm = (html) => /<form[\s>]/.test(html);
+  // dist must reflect the flags
+  for (const [url, p] of all) {
+    const path = urlPath(url);
+    const umami = scriptTags(p.html).filter(isUmami);
+    if (!statsOn) {
+      // The published Privacy pair already names the host as plain text (and check:keyfacts requires it); nowhere else, and never as a link or script.
+      const named = /stats\.massimobergi\.io/.test(p.html);
+      if (named && !PRIVACY.includes(path)) fail(`${path}: mentions stats.massimobergi.io while analyticsLive is false`);
+      if (named && /(href|src)="[^"]*stats\.massimobergi\.io/.test(p.html)) fail(`${path}: links to stats.massimobergi.io while analyticsLive is false`);
+      if (/<script[^>]*\ssrc=/.test(p.html)) fail(`${path}: an external script while analyticsLive is false`);
+    } else {
+      if (umami.length !== 1) fail(`${path}: ${umami.length} Umami scripts (expected 1)`);
+      else {
+        const a = umami[0].attrs;
+        if (!/\sdefer(\s|=|$)/.test(a)) fail(`${path}: the Umami script is not deferred`);
+        if (!/data-website-id="[0-9a-f-]{36}"/i.test(a)) fail(`${path}: the Umami script has no website ID (UUID)`);
+        if (!a.includes('data-do-not-track="true"')) fail(`${path}: the Umami script lacks data-do-not-track`);
+        if (!p.html.slice(0, p.html.indexOf('</head>')).includes(umami[0].attrs)) fail(`${path}: the Umami script is not in the head`);
+      }
+      const ext = [...p.html.matchAll(/<script[^>]*\ssrc="([^"]*)"/g)].map((m) => m[1]);
+      if (ext.some((u) => u !== UMAMI_SRC)) fail(`${path}: a script source other than Umami: ${ext.filter((u) => u !== UMAMI_SRC).join(', ')}`);
+    }
+    const isContatti = CONTATTI.includes(path);
+    if (!formOn || !isContatti) {
+      if (hasForm(p.html)) fail(`${path}: carries a <form> (form ${formOn ? 'is live but this is not a Contatti page' : 'is not live'})`);
+      if (/api\/contact/.test(p.html)) fail(`${path}: mentions api/contact`);
+      if (scriptTags(p.html).some(isFormJs)) fail(`${path}: carries the form script`);
+    }
+    if (/localStorage|sessionStorage|document\.cookie/.test(p.html)) fail(`${path}: uses cookies or web storage`);
+  }
+  if (!formOn || !statsOn) {
+    // belt and braces on the raw files: nothing of the off features anywhere in dist/
+    for (const f of walk(dist).filter((f) => /\.(html|js|css|xml|txt|json)$/.test(f))) {
+      const t = read(f);
+      const where = relative(dist, f);
+      if (!formOn && /api\/contact/.test(t)) fail(`${where}: mentions api/contact while the form is not live`);
+      if (!statsOn && /stats\.massimobergi\.io/.test(t) && !/^(en\/)?privacy\/index\.html$/.test(where)) fail(`${where}: mentions stats.massimobergi.io while analytics is not live`);
+    }
+  }
+  if (!formOn) return;
+  // the form is live: both Contatti pages, same structure, all D-036 fields
+  const forms = {};
+  for (const path of CONTATTI) {
+    const html = pages[`${ORIGIN}${path}`]?.html ?? '';
+    const lang = path.startsWith('/en/') ? 'en' : 'it';
+    const m = html.match(/<form[\s\S]*?<\/form>/);
+    if (!m) { fail(`${path}: no form`); continue; }
+    forms[lang] = m[0];
+    const f = m[0];
+    const controls = [...f.matchAll(/<(input|select|textarea)\b([^>]*)>/g)].map((c) => ({ tag: c[1], attrs: c[2], name: c[2].match(/\bname="([^"]*)"/)?.[1] }));
+    const names = controls.map((c) => c.name).join();
+    if (names !== 'name,email,organisation,phone,request_type,message,consent,website') fail(`${path}: fields [${names}]`);
+    const byName = Object.fromEntries(controls.map((c) => [c.name, c]));
+    for (const n of ['organisation', 'phone', 'website']) if (byName[n] && /\brequired\b/.test(byName[n].attrs)) fail(`${path}: ${n} is required`);
+    for (const n of ['name', 'email', 'request_type', 'message', 'consent']) if (byName[n] && !/\brequired\b/.test(byName[n].attrs)) fail(`${path}: ${n} is not required`);
+    for (const c of controls) {
+      const id = c.attrs.match(/\bid="([^"]*)"/)?.[1];
+      if (!id || !new RegExp(`<label for="${id}"`).test(f)) fail(`${path}: field ${c.name} has no label`);
+    }
+    const opts = [...(f.match(/<select[\s\S]*?<\/select>/)?.[0] ?? '').matchAll(/<option value="([^"]*)"/g)].map((o) => o[1]).filter(Boolean);
+    if (opts.join() !== 'ai,it-support,development,training,other') fail(`${path}: request types [${opts.join()}]`);
+    const hp = byName.website?.attrs ?? '';
+    if (!/tabindex="-1"/.test(hp) || !/autocomplete="off"/.test(hp) || /type="hidden"/.test(hp) || !/type="text"/.test(hp)) fail(`${path}: honeypot is not a plain text input with tabindex -1 and autocomplete off`);
+    const privacy = lang === 'en' ? '/en/privacy/' : '/privacy/';
+    if (!new RegExp(`<label for="f-consent">[^<]*<a href="${privacy}">`).test(f)) fail(`${path}: the consent label does not link to ${privacy}`);
+    if (!/<noscript>[\s\S]*mailto:/.test(html)) fail(`${path}: no <noscript> with the public email`);
+    if (!/href="mailto:/.test(html.replace(/<noscript>[\s\S]*?<\/noscript>/, ''))) fail(`${path}: the public email is no longer on the page`);
+    const js = scriptTags(html).filter(isFormJs);
+    if (js.length !== 1) fail(`${path}: ${js.length} form scripts (expected 1)`);
+    else if (Buffer.byteLength(js[0].body) > 3072) fail(`${path}: the form script is ${Buffer.byteLength(js[0].body)} bytes (max 3072)`);
+    if (js[0] && /\bsrc=/.test(js[0].attrs)) fail(`${path}: the form script is not inline`);
+    if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${path}: not exactly one h1`);
+  }
+  if (forms.it && forms.en) {
+    const skel = (h) => [...h.matchAll(/<([a-z0-9]+)(?:[^>]*?class="([^"]*)")?[^>]*>/g)].map((m) => `${m[1]}.${m[2] ?? ''}`).join(' ');
+    if (skel(forms.it) !== skel(forms.en)) fail('the Italian and English forms have different structure');
+  }
+  // the Formazione links carry the pre-selection in both languages
+  for (const [path, tipo] of [['/formazione/', 'formazione'], ['/en/training/', 'training']]) {
+    const html = pages[`${ORIGIN}${path}`]?.html ?? '';
+    const n = (html.match(new RegExp(`href="[^"]*\\?tipo=${tipo}&#38;programma=[a-z-]+"|href="[^"]*\\?tipo=${tipo}&amp;programma=[a-z-]+"`, 'g')) ?? []).length;
+    if (n !== 4) fail(`${path}: ${n} programme links with ?tipo=${tipo}&programma=... (expected 4)`);
+    if (!new RegExp(`href="${path.startsWith('/en/') ? '/en/contact/' : '/contatti/'}\\?tipo=${tipo}"`).test(html)) fail(`${path}: the call to action has no ?tipo=${tipo}`);
+  }
+});
+
 if (baseArg === undefined) {
   console.log('skip live og-image.png and pages (no --base <url> given)');
 } else {

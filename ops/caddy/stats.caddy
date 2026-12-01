@@ -1,0 +1,13 @@
+# Umami statistics (task 030, D-019, AD-004). No secrets.
+# DNS: an A record for "stats" -> the VPS must exist before this block is loaded (no AAAA, D-024),
+# otherwise Caddy cannot get the certificate. Umami listens on 127.0.0.1:3000 (Docker, published on
+# localhost only). Same security headers as production; no X-Robots-Tag is added here.
+stats.massimobergi.io {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

@@ -1,0 +1,46 @@
+# Umami (privacy-friendly statistics, D-019, AD-004). Installed to /opt/umami by ops/install.
+# Secrets come from /opt/umami/.env (mode 0600, created from env.example); none are in this file.
+# Do NOT change the published port: a "3000:3000" mapping would bypass UFW and expose Umami.
+# Images checked on 2026-12-01 (task 030, A9). Digest pinning is a follow-up (see README).
+name: umami
+
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-v2.20.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/umami
+      DATABASE_TYPE: postgresql
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env}
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
+
+  db:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    # No "ports:" on purpose: the database is reachable only from the internal network.
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - umami-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+networks:
+  internal:
+
+volumes:
+  umami-db:

@@ -5,6 +5,7 @@ import type { Alternate } from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Chrome, Lang } from '../content/types';
 import { site, languages } from '../content/site';
+import { analyticsLive, umami } from '../content/features';
 
 interface Props {
   lang: Lang;
@@ -67,6 +68,8 @@ const ogImage = abs(site.ogImage.path);
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={chrome.ogImageAlt} />
     <slot name="jsonld" />
+    {/* Umami (D-019): the only third-party script, no cookies, emitted only once the service is live (analyticsLive). */}
+    {analyticsLive && <script defer src={umami.scriptUrl} data-website-id={umami.websiteId} data-do-not-track="true"></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">{chrome.skipLink}</a>

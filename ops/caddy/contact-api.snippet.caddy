@@ -1,0 +1,13 @@
+# Snippet for the contact form (task 030, AD-003). No secrets. Define it once at the top level of
+# /etc/caddy/Caddyfile and `import contact_api` inside the massimobergi.io block (production.caddy).
+# The service listens on 127.0.0.1:8001 only. Caddy sets X-Forwarded-For to the address it saw; the
+# service reads only that header and only from 127.0.0.1. Caddy does not log request bodies.
+(contact_api) {
+	handle /api/contact* {
+		request_body {
+			max_size 16KB
+		}
+		header Cache-Control "no-store"
+		reverse_proxy 127.0.0.1:8001
+	}
+}
