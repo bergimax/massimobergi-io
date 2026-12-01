@@ -215,7 +215,8 @@ export interface ContactFormContent {
     message: string;
     honeypot: string;
   };
-  optional: string; // " (optional)" suffix of organisation and phone labels
+  optional: string; // " (optional)" suffix of the organisation label
+  optionalPhone: string; // same for the phone label (separate: Italian gender differs)
   chooseType: string; // first, empty option
   requestTypes: { ai: string; 'it-support': string; development: string; training: string; other: string };
   /** Text before and after the link in the consent label: `${consentBefore}<a>${consentLink}</a>${consentAfter}`. */

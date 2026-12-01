@@ -33,11 +33,12 @@ const form: ContactFormContent = {
     honeypot: 'Lascia vuoto questo campo',
   },
   optional: ' (facoltativa)',
+  optionalPhone: ' (facoltativo)',
   chooseType: 'Scegli un argomento',
   requestTypes: { ai: 'AI', 'it-support': 'Assistenza IT', development: 'Sviluppo software', training: 'Formazione', other: 'Altro' },
   consentBefore: "Ho letto l'",
   consentLink: 'informativa sulla privacy',
-  consentAfter: ' e acconsento al trattamento dei miei dati per essere ricontattato.',
+  consentAfter: " e sono d'accordo che usi i miei dati per rispondermi.",
   submit: 'Invia la richiesta',
   noscript: 'Per usare il modulo serve JavaScript. Puoi scrivermi direttamente a',
   messages: {

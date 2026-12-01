@@ -33,6 +33,7 @@ const form: ContactFormContent = {
     honeypot: 'Leave this field empty',
   },
   optional: ' (optional)',
+  optionalPhone: ' (optional)',
   chooseType: 'Choose a topic',
   requestTypes: { ai: 'AI', 'it-support': 'IT support', development: 'Software development', training: 'Training', other: 'Other' },
   consentBefore: 'I have read the ',
