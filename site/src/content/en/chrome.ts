@@ -5,16 +5,15 @@ import type { Chrome } from '../types';
 // The footer links to the English Privacy page (task 008).
 export const chrome: Chrome = {
   skipLink: 'Skip to content',
-  navLabel: 'Page sections',
+  // provisional (D-040): the old label "Page sections" is no longer true, the menu now lists pages.
+  navLabel: 'Main menu',
   brandLabel: 'Massimo Bergi, top of page',
   brandHomeLabel: 'Massimo Bergi, back to home',
   nav: [
-    { id: 'services', label: 'Services' },
+    { id: 'services', label: 'Services', page: '/en/services/' },
     { id: 'training', label: 'Training', page: '/en/training/' },
-    { id: 'how-i-work', label: 'How I work' },
-    { id: 'cases', label: 'Projects' },
-    { id: 'about', label: 'About' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'about', label: 'About', page: '/en/about/' },
+    { id: 'contact', label: 'Contact', page: '/en/contact/' },
   ],
   footerLabel: 'Contacts, profiles and privacy',
   privacyLink: { label: 'Privacy', href: '/en/privacy/' },

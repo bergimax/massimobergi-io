@@ -1,0 +1,21 @@
+---
+import type { AboutNote } from '../content/types';
+
+interface Props {
+  content: AboutNote;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} aria-labelledby={`${content.id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${content.id}-title`}>{content.title}</h2>
+    </div>
+    <p class="bio">{content.text}</p>
+    <p class="about-note-link">
+      <a href={content.link.href}>{content.link.label}</a>
+    </p>
+  </div>
+</section>

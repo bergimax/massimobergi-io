@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { content, url, homePath } = Astro.props;
-const { structured, about, meta, lang } = content;
+const { structured, aboutNote, serviceCards, meta, lang } = content;
 
 const personId = `${site.origin}/#person`;
 const serviceId = `${site.origin}/#service`;
@@ -23,13 +23,12 @@ const graph = {
       '@id': personId,
       name: site.name,
       jobTitle: structured.jobTitle,
-      description: about.bio,
+      // Home: only what the page shows (the approved short bio, D-009). alumniOf, knowsAbout and
+      // knowsLanguage live on the Chi sono page, where they are visible.
+      description: aboutNote.text,
       url,
       sameAs: [site.linkedin, site.github],
       worksFor: { '@id': serviceId },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: structured.alumniOf },
-      knowsAbout: about.skills,
-      knowsLanguage: structured.knowsLanguage,
     },
     {
       '@type': 'ProfessionalService',
@@ -50,11 +49,12 @@ const graph = {
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: structured.catalogName ?? content.services.title,
-        itemListElement: structured.serviceTypes.map(({ name, path }) => ({
+        name: structured.catalogName,
+        // One Service per visible card: name and url come from the card.
+        itemListElement: serviceCards.items.map((card) => ({
           '@type': 'Service',
-          name,
-          ...(path ? { url: `${site.origin}${path}` } : {}),
+          name: card.title,
+          url: `${site.origin}${card.link.href}`,
           provider: { '@id': personId },
         })),
       },

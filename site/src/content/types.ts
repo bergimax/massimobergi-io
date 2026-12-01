@@ -1,5 +1,5 @@
-// Shape shared by every language. An English file (src/content/en/home.ts) must
-// satisfy the same `HomeContent` type, so no component needs to change.
+// Shape shared by every language. An English content file must satisfy the same type as
+// its Italian twin, so no component needs to change.
 
 export type Lang = 'it' | 'en';
 
@@ -25,11 +25,11 @@ export interface Meta extends PageMeta {
 }
 
 export interface NavItem {
-  /** Section id on the Home (anchor target) and stable key. */
+  /** Stable key of the menu item. */
   id: string;
   label: string;
-  /** Path of a separate page (e.g. "/formazione/"). When set it replaces the anchor. */
-  page?: string;
+  /** Path of the page (e.g. "/formazione/"); every menu item is a page (D-046). */
+  page: string;
 }
 
 /** Header, skip link and footer texts, shared by every page of a language. */
@@ -75,22 +75,6 @@ export interface ServiceItem {
 
 export interface Services extends SectionHeading {
   items: ServiceItem[];
-}
-
-export interface Programme {
-  name: string;
-  audience: string;
-  description: string;
-  durationLabel: string;
-  duration: string;
-  prerequisite: string;
-}
-
-export interface Training extends SectionHeading {
-  programmes: Programme[];
-  delivery: string;
-  /** Link to the full Formazione page (the only button of the preview). */
-  pageLink: Link;
 }
 
 export interface Step {
@@ -149,31 +133,82 @@ export interface Contact extends SectionHeading {
   privacyLink?: Link;
 }
 
+/** One of the three cards of the Home. */
+export interface ServiceCard {
+  title: string;
+  text: string;
+  link: Link;
+}
+
+export interface ServiceCards extends SectionHeading {
+  items: ServiceCard[];
+}
+
+/** Short note about Massimo on the Home: the approved short bio and a link to Chi sono. */
+export interface AboutNote extends SectionHeading {
+  text: string;
+  link: Link;
+}
+
+/** Light Home (D-046): hero, three cards, short note. */
 export interface HomeContent {
   lang: Lang;
   meta: Meta;
   chrome: Chrome;
   hero: Hero;
-  services: Services;
-  training: Training;
-  howIWork: HowIWork;
-  cases: Cases;
-  about: About;
-  contact: Contact;
+  serviceCards: ServiceCards;
+  aboutNote: AboutNote;
   /** Values reused by the JSON-LD graph; all of them are also visible on the page. */
   structured: {
     jobTitle: string;
     brandName: string;
-    alumniOf: string;
-    knowsLanguage: string[];
-    /** Services of the offer catalog; `path` (site-relative, trailing slash) is set on the item that has its own page. */
-    serviceTypes: Array<{ name: string; path?: string }>;
-    /** Name of the service catalog in the JSON-LD; defaults to the Services section title. */
-    catalogName?: string;
+    /** Name of the service catalog in the JSON-LD. */
+    catalogName: string;
     areaServed: { type: 'AdministrativeArea' | 'Country'; name: string }[];
     locality: string;
     region: string;
   };
+}
+
+/** Servizi page (D-046): intro, services, Come lavoro, Casi, call to action. */
+export interface ServiziContent {
+  lang: Lang;
+  meta: PageMeta;
+  chrome: Chrome;
+  structured: {
+    jobTitle: string;
+  };
+  intro: PageIntro;
+  services: Services;
+  howIWork: HowIWork;
+  cases: Cases;
+  /** Call to action to Contatti; no email line (the email is on Contatti). */
+  request: RequestSection;
+}
+
+/** Chi sono page: the About section, its title is the h1. */
+export interface ChiSonoContent {
+  lang: Lang;
+  meta: PageMeta;
+  chrome: Chrome;
+  structured: {
+    jobTitle: string;
+    alumniOf: string;
+    knowsLanguage: string[];
+  };
+  about: About;
+}
+
+/** Contatti page: intro and the Contact section. */
+export interface ContattiContent {
+  lang: Lang;
+  meta: PageMeta;
+  chrome: Chrome;
+  structured: {
+    jobTitle: string;
+  };
+  intro: PageIntro;
+  contact: Contact;
 }
 
 // ---------------------------------------------------------------------------
@@ -224,7 +259,8 @@ export interface PackagesSection extends SectionHeading {
 
 export interface RequestSection extends SectionHeading {
   cta: Link;
-  emailLead: string;
+  /** Line before the public email; omitted where the page is not the contact page. */
+  emailLead?: string;
 }
 
 export interface FaqItem {

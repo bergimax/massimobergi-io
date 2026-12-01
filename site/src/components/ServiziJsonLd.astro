@@ -1,0 +1,40 @@
+---
+import type { ServiziContent } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: ServiziContent;
+  /** Absolute canonical URL of the page. */
+  url: string;
+  /** Path of the Home of this language, with trailing slash. */
+  homePath: string;
+}
+
+// Structured data of the Servizi page: a minimal Person (same @id as the other pages) and one
+// `Service` per visible service. Name and description are built from the visible service text.
+// No offers, no price, no FAQ (the page has none).
+const { content, url, homePath } = Astro.props;
+const personId = `${site.origin}/#person`;
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: site.name,
+  jobTitle: content.structured.jobTitle,
+  url: `${site.origin}${homePath}`,
+};
+
+const services = content.services.items.map((item, index) => ({
+  '@type': 'Service',
+  '@id': `${url}#service-${index + 1}`,
+  name: item.name,
+  description: [item.include, ...(item.includeList ?? []), item.delivery].join(' '),
+  url,
+  provider: { '@id': personId },
+}));
+
+const graph = { '@context': 'https://schema.org', '@graph': [person, ...services] };
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

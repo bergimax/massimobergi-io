@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Contact from '../../components/Contact.astro';
+import ContattiJsonLd from '../../components/ContattiJsonLd.astro';
+import { contatti as c } from '../../content/it/contatti';
+import { site } from '../../content/site';
+
+// Italian page /contatti/; its alternate is /en/contact/ (D-047). Italian is the x-default (D-012).
+const path = '/contatti/';
+---
+
+<BaseLayout
+  lang={c.lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  ogLocale={c.meta.ogLocale}
+  chrome={c.chrome}
+  alternates={[{ lang: 'en', path: '/en/contact/' }]}
+>
+  <ContattiJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/" />
+  <PageIntro content={c.intro} />
+  <Contact content={c.contact} label="Recapiti" />
+</BaseLayout>

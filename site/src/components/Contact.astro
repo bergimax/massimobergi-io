@@ -4,17 +4,23 @@ import { site } from '../content/site';
 
 interface Props {
   content: Contact;
+  /** Accessible name when the section has no visible heading (the page h1 already names it). */
+  label?: string;
 }
 
-const { content } = Astro.props;
+const { content, label } = Astro.props;
 ---
 
-<section id={content.id} aria-labelledby={`${content.id}-title`}>
+<section id={content.id} aria-labelledby={content.title ? `${content.id}-title` : undefined} aria-label={content.title ? undefined : label}>
   <div class="wrap">
-    <div class="section-head">
-      <h2 id={`${content.id}-title`}>{content.title}</h2>
-      {content.intro && <p>{content.intro}</p>}
-    </div>
+    {
+      content.title && (
+        <div class="section-head">
+          <h2 id={`${content.id}-title`}>{content.title}</h2>
+          {content.intro && <p>{content.intro}</p>}
+        </div>
+      )
+    }
     <dl class="contact-list">
       <div>
         <dt class="label">{content.emailLabel}</dt>

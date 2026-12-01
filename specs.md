@@ -60,6 +60,8 @@ Rules for editing this file:
 | D-043 | English place wording (maintainer, 2026-11-30, R-004 Q2 and R-008 C1; supersedes the literal D-028 text for English only): the English footer reads "Lumezzane (BS), Italy" and the English Privacy controller line "Lumezzane (province of Brescia, Italy)"; Italian stays "Lumezzane (BS)". Still city only, no street address. | 2026-11-30 |
 | D-044 | Free quote on all three services (maintainer, 2026-11-30, R-001 D4): "Preventivo gratuito" / "Free quote" is shown for AI implementation, IT support and software development (the facts sheet listed it only for consulting and development: the maintainer updates it). Still no prices anywhere (D-007). | 2026-11-30 |
 | D-045 | Social preview image (maintainer, 2026-11-30, R-005 Q8; the design is shown again at the final end check): a locally generated text card 1200x630, white on the site's dark teal, "Massimo Bergi" and "Consulente IT e AI · IT and AI Consultant", the same image for both languages with a per-language alt text, `twitter:card` `summary_large_image`; no photo (D-022). | 2026-11-30 |
+| D-046 | Multi-page structure (maintainer, chat 2026-11-30; supersedes D-011, the section order of D-013 and the Casi-on-Home clause of D-031): the site is no longer one long Home. **Home** is light: hero, three service cards (AI, training, IT support and software development), a short note about Massimo, buttons "Parliamone" and "Scopri la formazione". Separate pages: **Servizi**, **Formazione** (exists), **Chi sono**, **Contatti**; **Privacy** stays in the footer. The two anonymous cases (D-030, D-034) live **inside the Servizi page** while they are few; no separate Casi page. Main menu at the top: Servizi · Formazione · Chi sono · Contatti, compact on mobile, no heavy JavaScript, accessible (WCAG AA, D-015). All pages in Italian and English. Content comes only from the facts sheet and the already approved copy, moved not rewritten; new intro and menu micro-copy is `provisional` until the maintainer approves it (D-040). D-014 (Formazione sections) and every other decision stay valid | 2026-11-30 |
+| D-047 | URL scheme for the new pages (decided by the orchestrator on the maintainer's proposal; supersedes D-012 only for the new pages, D-012 stays valid for the others): Italian `/servizi/`, `/chi-sono/`, `/contatti/`; English `/en/services/`, `/en/about/`, `/en/contact/`. Unchanged: `/`, `/en/`, `/formazione/`, `/en/training/`, `/privacy/`, `/en/privacy/`. Trailing slash, lowercase, no extensions, hreflang `it`/`en`/`x-default` reciprocal on every page. No existing URL changes, so no redirects; old Home anchors may remain or disappear (fragments only) | 2026-11-30 |
 
 ## Open decisions (ask the maintainer one at a time; do not implement)
 
@@ -88,10 +90,13 @@ None at the moment.
 
 ## Per-page specs
 
-All three pages exist in Italian and English.
+All pages exist in Italian and English. Home rewritten by D-046; new pages by D-046/D-047.
 
 | Page | Purpose | URL it / en | Sections | Status |
 |---|---|---|---|---|
-| Home | Explain who you are and what you offer; drive contact | `/` · `/en/` | Hero, Servizi, Formazione (preview), Come lavoro, Casi, Chi sono, Contatti (D-013, D-031) | Decided |
+| Home | Light entry: who you are, what you offer, drive contact | `/` · `/en/` | Hero (buttons "Parliamone", "Scopri la formazione"), three service cards (AI, training, IT support and software development), short note about Massimo (D-046) | Decided |
+| Servizi | Present the services and the two anonymous cases | `/servizi/` · `/en/services/` | AI, IT support, software development (D-021, D-033, D-044), Come lavoro (D-032), Casi (two anonymous cards, D-030/D-034), call to action (D-046) | Decided |
 | Formazione | Present the four programmes; drive "Richiedi il programma" | `/formazione/` · `/en/training/` | Intro, four programmes, formats and packages (no prices), call to action, FAQ (D-014) | Decided |
+| Chi sono | Bio and credentials | `/chi-sono/` · `/en/about/` | Chi sono (bio and credentials, optional portrait D-022) (D-046) | Decided |
+| Contatti | Contact | `/contatti/` · `/en/contact/` | Contatti (form or public email per D-017, D-010, D-036) (D-046) | Decided |
 | Privacy | Privacy policy for the contact form | `/privacy/` · `/en/privacy/` | Controller, purposes (form, Umami), providers, retention 12 months, GDPR rights, contacts (D-020, D-027) | Decided |

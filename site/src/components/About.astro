@@ -5,15 +5,18 @@ interface Props {
   content: About;
   /** Optional portrait (D-022). Nothing is rendered without it. */
   portrait?: { src: string; width: number; height: number };
+  /** On the Chi sono page the section title is the h1 of the page. */
+  asPageTitle?: boolean;
 }
 
-const { content, portrait } = Astro.props;
+const { content, portrait, asPageTitle = false } = Astro.props;
+const Heading = asPageTitle ? 'h1' : 'h2';
 ---
 
 <section id={content.id} aria-labelledby={`${content.id}-title`}>
   <div class="wrap">
     <div class="section-head">
-      <h2 id={`${content.id}-title`}>{content.title}</h2>
+      <Heading id={`${content.id}-title`}>{content.title}</Heading>
     </div>
     <div class:list={['about-grid', { 'has-portrait': Boolean(portrait) }]}>
       {

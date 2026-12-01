@@ -1,0 +1,141 @@
+import type { Cases, HowIWork, ServiziContent, Services } from '../types';
+import { chrome } from './chrome';
+
+// Italian copy of the Servizi page (D-046). The blocks `services`, `howIWork` and `cases` are moved
+// unchanged from the former Home (src/content/it/home.ts); every fact comes from the public facts extract.
+// Strings marked `provisional` are new (D-040) and wait for the review R-010.
+
+const services: Services = {
+  id: 'servizi',
+  title: 'Servizi per le aziende',
+  intro:
+    "Lavoro con le aziende in tre ambiti: AI, assistenza e consulenza IT, sviluppo software su misura. Per ogni servizio ti dico subito cosa include e cosa ricevi alla fine.",
+  items: [
+    {
+      name: 'Implementazione AI',
+      includeLabel: 'Cosa include',
+      include:
+        "Assistenti AI interni, automazioni (compiti ripetitivi che il computer svolge da solo) e integrazioni con i sistemi che l'azienda usa già (far dialogare tra loro programmi diversi).",
+      deliveryLabel: 'Cosa ricevi',
+      delivery:
+        "Un assistente o un'automazione funzionante e documentata, con la formazione per usarla.",
+      forLabel: 'Per',
+      forWho: 'Aziende',
+      note: 'Preventivo gratuito.',
+    },
+    {
+      name: 'Assistenza e consulenza IT',
+      includeLabel: 'Cosa include',
+      include: 'Gestione dei sistemi, delle reti e della sicurezza informatica.',
+      deliveryLabel: 'Cosa ricevi',
+      delivery: 'Un intervento risolto o un sistema configurato, con report e documentazione.',
+      forLabel: 'Per',
+      forWho: 'Aziende',
+      note: 'Preventivo gratuito.',
+    },
+    {
+      name: 'Sviluppo software su misura',
+      includeLabel: 'Cosa include',
+      include: 'Quattro tipi di progetto:',
+      includeList: [
+        'Automazioni e integrazioni: far svolgere al computer i compiti ripetitivi e far dialogare i programmi (Python, n8n o Make, API: i collegamenti che permettono a programmi diversi di scambiarsi dati).',
+        'Applicazioni e agenti AI: programmi che usano l\'AI per portare a termine un compito (Claude, Claude Agent SDK).',
+        'Web app e API: applicazioni che si usano dal browser e i collegamenti con gli altri sistemi (Python, JavaScript, database SQL: archivi di dati organizzati in tabelle).',
+        'Analisi dati e dashboard: i dati dell\'azienda letti e riassunti in pagine chiare (Python, SQL).',
+      ],
+      deliveryLabel: 'Cosa ricevi',
+      delivery: 'Il software consegnato con il codice, la documentazione e il supporto iniziale.',
+      forLabel: 'Per',
+      forWho: 'Aziende',
+      note: 'Preventivo gratuito.',
+    },
+  ],
+};
+
+const howIWork: HowIWork = {
+  id: 'come-lavoro',
+  title: 'Come lavoro',
+  intro: 'Quattro passi, dalla prima chiamata al supporto dopo la consegna.',
+  steps: [
+    { title: 'Chiamata iniziale gratuita', text: 'Ci sentiamo per capire di cosa hai bisogno.' },
+    {
+      title: 'Proposta con scopo, tempi e costo',
+      text: 'Ti scrivo cosa farò, in quanto tempo e a che costo.',
+    },
+    { title: 'Realizzazione', text: 'Faccio il lavoro che abbiamo concordato.' },
+    {
+      title: 'Supporto dopo la consegna',
+      text: 'Dopo la consegna resto a disposizione per il supporto.',
+    },
+  ],
+};
+
+const cases: Cases = {
+  id: 'casi',
+  title: 'Casi',
+  intro: "Due lavori, raccontati senza nomi: in entrambi i casi si tratta di un'azienda.",
+  items: [
+    {
+      title: 'Assistente AI interno con Open WebUI, Ollama e Qdrant',
+      meta: 'Collaborazione di due mesi come AI Engineer, ottobre-novembre 2026',
+      problemLabel: 'Problema',
+      problem:
+        "Un'azienda voleva un assistente AI interno, con tutti i componenti ospitati in proprio (nessun servizio AI esterno), e doveva decidere se installarlo on-premise, cioè sui propri server, o su cloud.",
+      solutionLabel: 'Soluzione',
+      solution:
+        "Ho fatto un'analisi costi-benefici tra on-premise e cloud, poi ho sviluppato l'assistente con Open WebUI, con i modelli linguistici eseguiti in locale con Ollama e con il database vettoriale Qdrant (un archivio che permette di cercare nei documenti per significato). È installato su cloud, con tutti i componenti auto-ospitati, ed è pensato per scalare.",
+      statusLabel: 'Stato',
+      status: 'In produzione su cloud, dimensionato per scalare fino a circa 40 dipendenti utilizzatori.',
+    },
+    {
+      title: 'Gestionale per la rotazione degli orari del personale',
+      problemLabel: 'Problema',
+      problem:
+        "Un'azienda doveva organizzare la rotazione degli orari del personale in base alla disponibilità delle persone e alle necessità dell'azienda.",
+      solutionLabel: 'Soluzione',
+      solution:
+        'Ho creato un software gestionale che costruisce la rotazione partendo dalla disponibilità e dalle necessità.',
+      statusLabel: 'Stato',
+      status: 'In fase di test.',
+    },
+  ],
+};
+
+export const servizi: ServiziContent = {
+  lang: 'it',
+
+  // provisional: title and description of the page (search target "assistenza IT aziende Brescia", D-037).
+  meta: {
+    title:
+      'Servizi AI, IT e software a Brescia — Massimo Bergi',
+    description:
+      'Implementazione AI, assistenza e consulenza IT e sviluppo software su misura per le aziende di Brescia e provincia. Preventivo gratuito.',
+    ogLocale: 'it_IT',
+  },
+
+  chrome,
+
+  structured: {
+    jobTitle: 'Consulente IT e AI',
+  },
+
+  // provisional: h1 and one-sentence lead, built from the existing words "Servizi", "Come lavoro" and the Casi intro.
+  intro: {
+    id: 'intro',
+    title: 'Servizi',
+    text: 'Cosa faccio per le aziende, come lavoro e due progetti raccontati senza nomi.',
+  },
+
+  services,
+  howIWork,
+  cases,
+
+  // provisional: lead sentence of the call to action, from the existing contact intro and "first call is free".
+  // The button label is the existing "Parliamone".
+  request: {
+    id: 'parliamone',
+    title: "Parliamone",
+    intro: 'Scrivimi due righe su cosa ti serve: la prima chiamata è gratuita.',
+    cta: { label: "Parliamone", href: '/contatti/' },
+  },
+};

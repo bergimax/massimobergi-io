@@ -18,8 +18,12 @@ const { content } = Astro.props;
     <div class="actions request-actions">
       <a class="button button-primary" href={content.cta.href}>{content.cta.label}</a>
     </div>
-    <p class="request-email">
-      {content.emailLead} <a href={`mailto:${site.email}`}>{site.email}</a>
-    </p>
+    {
+      content.emailLead && (
+        <p class="request-email">
+          {content.emailLead} <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      )
+    }
   </div>
 </section>

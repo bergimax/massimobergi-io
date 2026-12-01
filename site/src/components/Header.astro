@@ -1,5 +1,5 @@
 ---
-import type { Chrome, Lang, NavItem } from '../content/types';
+import type { Chrome, Lang } from '../content/types';
 import { languages } from '../content/site';
 
 export interface Alternate {
@@ -14,7 +14,7 @@ interface Props {
   lang: Lang;
   /** Path of the page being rendered (trailing slash). */
   currentPath: string;
-  /** Path of the Home of this language; brand link and base of the section anchors. */
+  /** Path of the Home of this language (brand link). */
   homePath?: string;
   alternates?: Alternate[];
 }
@@ -30,7 +30,6 @@ const switcherItems = (Object.keys(languages) as Lang[])
     name: languages[code].name,
     path: alternates.find((alt) => alt.lang === code)?.path,
   }));
-const itemHref = (item: NavItem) => item.page ?? `${onHome ? '' : homePath}#${item.id}`;
 ---
 
 <header class="site-header">
@@ -42,7 +41,7 @@ const itemHref = (item: NavItem) => item.page ?? `${onHome ? '' : homePath}#${it
           {
             chrome.nav.map((item) => (
               <li>
-                <a href={itemHref(item)} aria-current={item.page === currentPath ? 'page' : undefined}>
+                <a href={item.page} aria-current={item.page === currentPath ? 'page' : undefined}>
                   {item.label}
                 </a>
               </li>

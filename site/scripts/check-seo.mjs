@@ -2,7 +2,7 @@
 // favicons and the Open Graph card, against the built pages (tasks 005, 009 and 018). Node built-ins only; no dependency.
 // Run after `npm run build`:  npm run check:seo   (or: node scripts/check-seo.mjs [site-root] [--base <url>])
 // Prints one line per check group and exits 1 if any check fails.
-// --base <url> (optional) also fetches og-image.png and the six pages from a running server (astro preview or the live site).
+// --base <url> (optional) also fetches og-image.png and the twelve pages from a running server (astro preview or the live site).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +20,15 @@ let rootArg, baseArg;
 const root = resolve(rootArg ?? join(dirname(fileURLToPath(import.meta.url)), '..'));
 const dist = join(root, 'dist');
 const ORIGIN = 'https://massimobergi.io';
+// Independent reference (D-012, D-047), written out here and not read from the site: the six pairs, it then en.
+const PAGE_PAIRS = [
+  ['/', '/en/'],
+  ['/servizi/', '/en/services/'],
+  ['/formazione/', '/en/training/'],
+  ['/chi-sono/', '/en/about/'],
+  ['/contatti/', '/en/contact/'],
+  ['/privacy/', '/en/privacy/'],
+];
 const failures = [];
 const groups = [];
 
@@ -56,6 +65,8 @@ async function groupAsync(name, fn) {
 }
 
 const read = (p) => readFileSync(p, 'utf8');
+// The few entities the built pages use in text and attributes.
+const unescapeHtml = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const count = (s, re) => (s.match(re) ?? []).length;
 
 // ---- built pages: canonical, alternates, <time datetime> ------------------------------------------------
@@ -93,11 +104,11 @@ const entries = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => {
   };
 });
 
-group('sitemap: pages and URLs (6 entries = the built pages, absolute https URLs with a trailing slash)', (fail) => {
+group('sitemap: pages and URLs (12 entries = the built pages, absolute https URLs with a trailing slash)', (fail) => {
   if (!sm) return fail('dist/sitemap.xml is missing');
   const built = Object.keys(pages).sort();
-  if (built.length !== 6) fail(`${built.length} built pages (expected 6)`);
-  if (entries.length !== 6) fail(`${entries.length} <url> entries (expected 6)`);
+  if (built.length !== 12) fail(`${built.length} built pages (expected 12)`);
+  if (entries.length !== 12) fail(`${entries.length} <url> entries (expected 12)`);
   const locs = entries.map((e) => e.loc);
   if (new Set(locs).size !== locs.length) fail('duplicate <loc>');
   for (const loc of locs) {
@@ -116,7 +127,8 @@ group('sitemap: pages and URLs (6 entries = the built pages, absolute https URLs
   if (http.join() !== ['http://www.sitemaps.org/schemas/sitemap/0.9', 'http://www.w3.org/1999/xhtml'].join()) fail(`unexpected http:// strings: ${http.join(' ')}`);
   if (/index\.html|\/\/www\.|\?|sitemap\.xml</.test(urls.join(' '))) fail('a URL holds index.html, www, a query or sitemap.xml');
   if (count(sm, /changefreq/g)) fail('changefreq present');
-  const want = ['1.0', '1.0', '0.8', '0.8', '0.3', '0.3'];
+  // Provisional values (task 022): home, services, training, about, contact, privacy; it then en.
+  const want = ['1.0', '1.0', '0.9', '0.9', '0.8', '0.8', '0.6', '0.6', '0.6', '0.6', '0.3', '0.3'];
   if (entries.map((e) => e.priority).join() !== want.join()) fail(`priorities ${entries.map((e) => e.priority).join(' ')} (expected ${want.join(' ')})`);
 });
 
@@ -133,6 +145,9 @@ group('sitemap: alternates and canonical equal the head of every page', (fail) =
     const it = e.links.find((l) => l.startsWith('it|'))?.slice(3);
     if (!xd || xd !== it) fail(`${e.loc}: x-default is not the Italian URL`);
   }
+  // the order of the pairs: home, services, training, about, contact, privacy (it then en)
+  const wantOrder = PAGE_PAIRS.flat().map((p) => `${ORIGIN}${p}`);
+  if (entries.map((e) => e.loc).join() !== wantOrder.join()) fail(`sitemap order ${entries.map((e) => e.loc.replace(ORIGIN, '')).join(' ')} differs from home, services, training, about, contact, privacy (it then en)`);
   // pair by pair, it then en
   const order = entries.map((e) => e.loc);
   for (let i = 0; i + 1 < order.length; i += 2) {
@@ -191,7 +206,7 @@ group('llms.txt: format (UTF-8, LF, title, summary, sections in order, size limi
   const n = llm.split('\n').length - 1;
   if (n > 60) fail(`${n} lines (max 60)`);
   if (llmBuf.length > 4000) fail(`${llmBuf.length} bytes (max 4000)`);
-  if (count(llm, /^- \[/gm) !== 8) fail(`${count(llm, /^- \[/gm)} link bullets (expected 8)`);
+  if (count(llm, /^- \[/gm) !== 14) fail(`${count(llm, /^- \[/gm)} link bullets (expected 14: twelve pages, LinkedIn and GitHub)`);
 });
 
 // Course language: "Italian, English on request" (R-004 question 3), one short sentence per language block of llms.txt.
@@ -206,7 +221,7 @@ function block(title) {
 }
 const bullets = (s) => s.split('\n').filter((l) => l.startsWith('- '));
 
-group('llms.txt: URLs (internal = the six sitemap pages, once each, in a built page; external = LinkedIn and GitHub of site.ts; one public email)', (fail) => {
+group('llms.txt: URLs (internal = the twelve sitemap pages, once each, in a built page; external = LinkedIn and GitHub of site.ts; one public email)', (fail) => {
   const urls = [...llm.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]);
   const internal = urls.filter((u) => u.startsWith(`${ORIGIN}/`));
   const external = urls.filter((u) => !u.startsWith(`${ORIGIN}/`));
@@ -220,8 +235,8 @@ group('llms.txt: URLs (internal = the six sitemap pages, once each, in a built p
   const enPages = bullets(block('Pages (English)')).concat(bullets(block('Legal information (English)')));
   const urlOf = (l) => l.match(/\]\((https[^)]+)\)/)?.[1];
   const itU = itPages.map(urlOf), enU = enPages.map(urlOf);
-  if (itU.join() !== [`${ORIGIN}/`, `${ORIGIN}/formazione/`, `${ORIGIN}/privacy/`].join()) fail(`Italian block URLs/order: ${itU.join(' ')}`);
-  if (enU.join() !== [`${ORIGIN}/en/`, `${ORIGIN}/en/training/`, `${ORIGIN}/en/privacy/`].join()) fail(`English block URLs/order: ${enU.join(' ')}`);
+  if (itU.join() !== PAGE_PAIRS.map((p) => `${ORIGIN}${p[0]}`).join()) fail(`Italian block URLs/order: ${itU.join(' ')}`);
+  if (enU.join() !== PAGE_PAIRS.map((p) => `${ORIGIN}${p[1]}`).join()) fail(`English block URLs/order: ${enU.join(' ')}`);
   const emails = llm.match(/[^\s<>()]+@[^\s<>()]+/g) ?? [];
   if (!email || emails.length !== 1 || emails[0] !== email) fail(`the only e-mail address must be site.email (found ${emails.length})`);
   if (!llm.includes(`- Email: ${email}\n`)) fail('line "- Email: <site.email>" missing');
@@ -255,7 +270,7 @@ group('llms.txt: forbidden strings and figures (prices, certificates, names, pri
   }
 });
 
-group('llms.txt: both language blocks carry the same facts; spoken languages only on the Home line', (fail) => {
+group('llms.txt: both language blocks carry the same facts; spoken languages only on the Chi sono line, per-page clauses', (fail) => {
   const it = block('Pagine (italiano)') + block('Informazioni legali (italiano)');
   const en = block('Pages (English)') + block('Legal information (English)');
   const summary = llm.split('\n').filter((l) => l.startsWith('>'));
@@ -300,9 +315,22 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   for (const [title, other] of [['Pagine (italiano)', 'Pages (English)']]) {
     const nb = bullets(block(title)).length + bullets(block('Informazioni legali (italiano)')).length;
     const nbe = bullets(block(other)).length + bullets(block('Legal information (English)')).length;
-    if (nb !== 3 || nbe !== 3) fail(`each block must have 3 bullets (found ${nb} and ${nbe})`);
+    if (nb !== 6 || nbe !== 6) fail(`each language must have 6 bullets (found ${nb} and ${nbe})`);
   }
-  const itTraining = bullets(block('Pagine (italiano)'))[1] ?? '', enTraining = bullets(block('Pages (English)'))[1] ?? '';
+  const itBullets = bullets(block('Pagine (italiano)')), enBullets = bullets(block('Pages (English)'));
+  const itTraining = itBullets[2] ?? '', enTraining = enBullets[2] ?? '';
+  // Per-page clauses (task 022): what moved off the Home goes on the line of the page that now carries it, and only there.
+  const only = (list, i, name, yes, no) => {
+    const line = list[i] ?? '';
+    for (const re of yes) if (!re.test(line)) fail(`${name} line lacks ${re}`);
+    list.forEach((l, j) => { if (j !== i) for (const re of no) if (re.test(l)) fail(`${name} clause ${re} also on another line: "${l.slice(0, 50)}"`); });
+  };
+  only(itBullets, 1, 'Servizi', [/casi descritti senza nomi di clienti/, /La prima chiamata è gratuita/], [/casi descritti/, /prima chiamata/]);
+  only(enBullets, 1, 'Services', [/projects described without client names/, /The first call is free/], [/projects described/, /first call/]);
+  only(itBullets, 3, 'Chi sono', [/italiano \(madrelingua\)/, /Ingegneria informatica/], [/madrelingua/, /spagnolo/]);
+  only(enBullets, 3, 'About', [/Italian \(native\)/, /Computer Engineering/], [/native/, /Spanish/]);
+  only(itBullets, 4, 'Contatti', [/entro 24 ore lavorative/], [/24 ore/]);
+  only(enBullets, 4, 'Contact', [/within 24 working hours/], [/24 working/]);
   // Only the course-language clause may name a language on the Training lines; and exactly once per block.
   const strip = (l) => COURSE_LANGUAGE_CLAUSES.reduce((t, x) => t.replace(x, ''), l);
   if (/madrelingua|inglese|spagnolo|italiano/i.test(strip(itTraining))) fail('Italian Training line mentions a spoken language');
@@ -312,10 +340,10 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   // names of services and programmes exist on the built pages of the same language
   const text = (u) => pages[u].html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
   const onPage = (u, names) => names.forEach((n) => text(u).includes(n.toLowerCase()) || fail(`"${n}" not found on ${u}`));
-  if (pages[`${ORIGIN}/`]) onPage(`${ORIGIN}/`, ['implementazione AI', 'assistenza e consulenza IT', 'sviluppo software su misura']);
-  if (pages[`${ORIGIN}/en/`]) onPage(`${ORIGIN}/en/`, ['AI implementation', 'IT support and consulting', 'custom software development']);
+  if (pages[`${ORIGIN}/servizi/`]) onPage(`${ORIGIN}/servizi/`, ['implementazione AI', 'assistenza e consulenza IT', 'sviluppo software su misura']);
+  if (pages[`${ORIGIN}/en/services/`]) onPage(`${ORIGIN}/en/services/`, ['AI implementation', 'IT support and consulting', 'custom software development']);
   if (pages[`${ORIGIN}/formazione/`]) onPage(`${ORIGIN}/formazione/`, ['Informatica di base', 'Sicurezza informatica di base', 'AI base', 'AI avanzata']);
-  // the reply time, the free first call and the three spoken-language levels of llms.txt also exist on the built Home
+  // the claims of llms.txt also exist on the built page that carries them (see the map below)
   const homeTokens = (url, tokens) => {
     if (!pages[url]) return;
     for (const t of tokens) text(url).includes(t.toLowerCase()) || fail(`llms.txt says "${t}" but it is not on ${url}`);
@@ -323,8 +351,15 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   const levels = (re) => [...llm.matchAll(re)].map((m) => `${m[1]} ${m[2]}`);
   const itLevels = levels(/\b(italiano|inglese|spagnolo) \(([^)]+)\)/g), enLevels = levels(/\b(Italian|English|Spanish) \(([^)]+)\)/g);
   if (itLevels.length !== 3 || enLevels.length !== 3) fail(`expected 3 spoken-language levels per block (found ${itLevels.length} and ${enLevels.length})`);
-  homeTokens(`${ORIGIN}/`, ['entro 24 ore lavorative', 'La prima chiamata è gratuita', 'Brescia', 'Lumezzane', 'solo saltuariamente', ...itLevels]);
-  homeTokens(`${ORIGIN}/en/`, ['within 24 working hours', 'The first call is free', 'Brescia', 'Lumezzane', 'only occasionally', ...enLevels]);
+  // page-token map (task 022): which token must appear on which built page
+  homeTokens(`${ORIGIN}/`, ['Brescia', 'Lumezzane']);
+  homeTokens(`${ORIGIN}/en/`, ['Brescia', 'Lumezzane']);
+  homeTokens(`${ORIGIN}/servizi/`, ['La prima chiamata è gratuita', 'senza nomi']);
+  homeTokens(`${ORIGIN}/en/services/`, ['The first call is free', 'without names']);
+  homeTokens(`${ORIGIN}/chi-sono/`, [...itLevels, 'Ingegneria informatica', 'oltre dieci anni']);
+  homeTokens(`${ORIGIN}/en/about/`, [...enLevels, 'Computer Engineering', 'more than ten years']);
+  homeTokens(`${ORIGIN}/contatti/`, ['entro 24 ore lavorative', 'solo saltuariamente']);
+  homeTokens(`${ORIGIN}/en/contact/`, ['within 24 working hours', 'only occasionally']);
   if (pages[`${ORIGIN}/en/training/`]) onPage(`${ORIGIN}/en/training/`, ['Basic IT skills', 'Cybersecurity basics', 'AI basics', 'Advanced AI']);
   // the course-language sentence is visible on each Formazione page, and every Course node says inLanguage "it"
   homeTokens(`${ORIGIN}/formazione/`, ['I corsi si tengono in italiano; in inglese su richiesta.']);
@@ -533,17 +568,17 @@ group('Home JSON-LD: the WebSite node has its own @id and url per language (/#we
   }
 });
 
-// ---- the six built pages: prices, certificates, the engineer title, placeholders (D-007, D-038, D-041, D-005) ------
+// ---- the twelve built pages: prices, certificates, the engineer title, placeholders (D-007, D-038, D-041, D-005) ------
 // Same ideas as the greps of docs/testing.md, run on the markup of each page (style blocks excluded). The only
-// allowance: the label of the maintainer's own third-party certifications on the two Home pages.
-group('built pages: no price, no certificate wording, no "Ingegnere"/"Ing.", no placeholder (Home certifications label allowed)', (fail) => {
+// allowance: the label of the maintainer's own third-party certifications on the two Chi sono pages.
+group('built pages: no price, no certificate wording, no "Ingegnere"/"Ing.", no placeholder (Chi sono certifications label allowed)', (fail) => {
   const rules = [
     ['price', /€|\beuros?\b|prezz|\bprice|pricing/i],
     ['certificate', /attestat|certificat|certificazion|certified/i],
     ['engineer title', /ingegnere|\bing\./i],
     ['placeholder', /DA COMPILARE|ipotesi|lorem ipsum/i],
   ];
-  const allowed = { [`${ORIGIN}/`]: ['Certificazioni principali'], [`${ORIGIN}/en/`]: ['Main certifications'] };
+  const allowed = { [`${ORIGIN}/chi-sono/`]: ['Certificazioni principali'], [`${ORIGIN}/en/about/`]: ['Main certifications'] };
   for (const [url, p] of Object.entries(pages)) {
     let h = p.html.replace(/<style[\s\S]*?<\/style>/gi, ' ');
     for (const a of allowed[url] ?? []) {
@@ -557,11 +592,180 @@ group('built pages: no price, no certificate wording, no "Ingegnere"/"Ing.", no 
   }
 });
 
-// Optional live mode: fetches the card and the six pages from a running server (astro preview, or the site once published).
+// ---- header menu (task 022, D-046, D-015) ------------------------------------------------------------------
+// Independent reference, written out here: the four menu items of each language, in order.
+const MENU = {
+  it: [['Servizi', '/servizi/'], ['Formazione', '/formazione/'], ['Chi sono', '/chi-sono/'], ['Contatti', '/contatti/']],
+  en: [['Services', '/en/services/'], ['Training', '/en/training/'], ['About', '/en/about/'], ['Contact', '/en/contact/']],
+};
+const HOME_OF = { it: '/', en: '/en/' };
+const urlPath = (url) => url.slice(ORIGIN.length);
+
+group('header menu: four page links in order on every page, aria-current on the current page, brand to the Home, switcher to the equivalent page', (fail) => {
+  const otherOf = new Map(PAGE_PAIRS.flatMap(([it, en]) => [[it, en], [en, it]]));
+  for (const [url, p] of Object.entries(pages)) {
+    const path = urlPath(url);
+    const lang = p.html.match(/<html lang="([^"]*)"/)?.[1];
+    if (!MENU[lang]) { fail(`${url}: <html lang> is "${lang}"`); continue; }
+    const header = p.html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    const nav = header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    if (!nav) { fail(`${path}: no <nav class="site-nav"> in the header`); continue; }
+    const items = [...nav.matchAll(/<a href="([^"]*)"([^>]*)>\s*([^<]*?)\s*<\/a>/g)].map((m) => ({ href: m[1], attrs: m[2], label: m[3] }));
+    const want = MENU[lang];
+    if (items.map((i) => `${i.label}|${i.href}`).join() !== want.map(([l, h]) => `${l}|${h}`).join()) fail(`${path}: menu is [${items.map((i) => `${i.label} ${i.href}`).join(', ')}], expected [${want.map(([l, h]) => `${l} ${h}`).join(', ')}]`);
+    const current = items.filter((i) => /aria-current="page"/.test(i.attrs)).map((i) => i.href);
+    const wantCurrent = want.filter(([, h]) => h === path).map(([, h]) => h);
+    if (current.join() !== wantCurrent.join()) fail(`${path}: aria-current="page" on [${current.join(' ')}], expected [${wantCurrent.join(' ')}]`);
+    if (!/<nav class="site-nav" aria-label="[^"]+"/.test(header)) fail(`${path}: the menu has no aria-label`);
+    const brand = header.match(/<a class="brand" href="([^"]*)"/)?.[1];
+    if (brand !== HOME_OF[lang]) fail(`${path}: brand link goes to ${brand}, expected ${HOME_OF[lang]}`);
+    const sw = header.match(/<a href="([^"]*)" hreflang="[a-z]+"/)?.[1];
+    if (sw !== otherOf.get(path)) fail(`${path}: language switcher goes to ${sw}, expected the equivalent page ${otherOf.get(path)}`);
+    if (/href="[^"]*#/.test(header)) fail(`${path}: the header holds an anchor link`);
+  }
+});
+
+// ---- titles and descriptions (task 022) ---------------------------------------------------------------------
+group('titles and descriptions: title at most 60 characters, description at most 155, none shared by two pages', (fail) => {
+  const seenT = new Map(), seenD = new Map();
+  for (const [url, p] of Object.entries(pages)) {
+    const path = urlPath(url);
+    const title = p.html.match(/<title>([^<]*)<\/title>/)?.[1];
+    const desc = p.html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    if (!title) fail(`${path}: no <title>`);
+    else {
+      const len = [...unescapeHtml(title)].length;
+      if (len > 60) fail(`${path}: title of ${len} characters (max 60)`);
+      if (seenT.has(title)) fail(`${path}: title shared with ${seenT.get(title)}`); else seenT.set(title, path);
+    }
+    if (!desc) fail(`${path}: no meta description`);
+    else {
+      const len = [...unescapeHtml(desc)].length;
+      if (len > 155) fail(`${path}: description of ${len} characters (max 155)`);
+      if (seenD.has(desc)) fail(`${path}: description shared with ${seenD.get(desc)}`); else seenD.set(desc, path);
+    }
+  }
+});
+
+// ---- headings: one h1, different from every h2 (task 022) ---------------------------------------------------
+group('headings: one h1 per page, its text different from every h2', (fail) => {
+  const plain = (s) => unescapeHtml(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  for (const [url, p] of Object.entries(pages)) {
+    const path = urlPath(url);
+    const h1 = [...p.html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => plain(m[0]));
+    if (h1.length !== 1) { fail(`${path}: ${h1.length} h1 elements`); continue; }
+    for (const m of p.html.matchAll(/<h2[\s>][\s\S]*?<\/h2>/g)) if (plain(m[0]) === h1[0]) fail(`${path}: an h2 repeats the h1 text "${h1[0]}"`);
+  }
+});
+
+// ---- Home sections and removed anchors (task 022, D-046) ------------------------------------------------------
+group('Home is light: no Servizi, Come lavoro, Casi, Chi sono or Contatti section; two buttons to Contatti and Formazione; no link to a removed anchor', (fail) => {
+  for (const [path, contact, training] of [['/', '/contatti/', '/formazione/'], ['/en/', '/en/contact/', '/en/training/']]) {
+    const html = pages[`${ORIGIN}${path}`]?.html;
+    if (!html) { fail(`${path}: built page missing`); continue; }
+    for (const id of ['servizi', 'come-lavoro', 'casi', 'chi-sono', 'contatti', 'services', 'how-i-work', 'cases', 'about', 'contact']) {
+      if (html.includes(`id="${id}"`)) fail(`${path}: carries a section with id="${id}"`);
+    }
+    const buttons = [...html.matchAll(/<a class="button [^"]*" href="([^"]*)">([^<]*)<\/a>/g)].map((m) => `${m[2]}|${m[1]}`);
+    const want = path === '/' ? [`Parliamone|${contact}`, `Scopri la formazione|${training}`] : [`Let's talk|${contact}`, `Explore the training|${training}`];
+    if (buttons.map((b) => b.replace(/&#39;/g, "'")).join() !== want.join()) fail(`${path}: buttons [${buttons.join(', ')}], expected [${want.join(', ')}]`);
+    if ((html.match(/<script[^>]*>/g) ?? []).length !== 1) fail(`${path}: expected only the JSON-LD script`);
+  }
+  // every internal #fragment link of every page points to an id that exists on the page it goes to (a removed Home anchor such as /#contatti fails here)
+  for (const [url, p] of Object.entries(pages)) {
+    for (const m of p.html.matchAll(/<a [^>]*href="([^"]*#[^"]*)"/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:)/.test(href)) continue;
+      const [target, frag] = href.split('#');
+      const targetUrl = target === '' ? url : `${ORIGIN}${target}`;
+      const tp = pages[targetUrl];
+      if (!tp) { fail(`${urlPath(url)}: link ${href} goes to no built page`); continue; }
+      if (!tp.html.includes(`id="${frag}"`)) fail(`${urlPath(url)}: link ${href}: the id "${frag}" does not exist on the target page`);
+    }
+  }
+  // the Formazione call to action goes to the Contatti page
+  for (const [path, contact, label] of [['/formazione/', '/contatti/', 'Richiedi il programma e il preventivo'], ['/en/training/', '/en/contact/', 'Request the programme and a quote']]) {
+    const html = pages[`${ORIGIN}${path}`]?.html ?? '';
+    if (!new RegExp(`<a class="button button-primary" href="${contact}">${label}</a>`).test(html)) fail(`${path}: the call to action "${label}" does not go to ${contact}`);
+  }
+});
+
+// ---- JSON-LD per page (task 022, docs/seo-geo.md) ------------------------------------------------------------
+group('JSON-LD: expected node types per page, one Person (same @id, name, jobTitle), only visible values, urls resolve to built pages and ids, no offers/price/image', (fail) => {
+  const wantTypes = {
+    '/': ['Person', 'ProfessionalService', 'WebSite'],
+    '/servizi/': ['Person', 'Service', 'Service', 'Service'],
+    '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
+    '/chi-sono/': ['AboutPage', 'Person'],
+    '/contatti/': ['ContactPage', 'Person'],
+  };
+  const jobTitle = { it: 'Consulente IT e AI', en: 'IT and AI Consultant' };
+  const visible = (html) => unescapeHtml(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  for (const [url, p] of Object.entries(pages)) {
+    const path = urlPath(url);
+    const lang = path.startsWith('/en/') ? 'en' : 'it';
+    const scripts = [...p.html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    if (path === '/privacy/' || path === '/en/privacy/') { if (scripts.length) fail(`${path}: the Privacy page carries JSON-LD (it carried none before task 022)`); continue; }
+    if (scripts.length !== 1) { fail(`${path}: ${scripts.length} JSON-LD scripts (expected 1)`); continue; }
+    let ld;
+    try { ld = JSON.parse(scripts[0]); } catch (e) { fail(`${path}: JSON-LD does not parse (${e.message})`); continue; }
+    const nodes = ld['@graph'] ?? [];
+    const baseKey = lang === 'en' ? path.replace(/^\/en/, '') : path;
+    const itPath = PAGE_PAIRS.find(([a, b]) => a === path || b === path)?.[0] ?? path;
+    if (itPath !== '/privacy/') {
+      const want = wantTypes[itPath] ?? [];
+      if (nodes.map((n) => n['@type']).join() !== want.join()) fail(`${path}: node types [${nodes.map((n) => n['@type']).join(', ')}], expected [${want.join(', ')}]`);
+    }
+    const persons = nodes.filter((n) => n['@type'] === 'Person');
+    for (const n of persons) {
+      if (n['@id'] !== `${ORIGIN}/#person`) fail(`${path}: Person @id ${n['@id']}`);
+      if (n.name !== 'Massimo Bergi') fail(`${path}: Person name ${n.name}`);
+      if (n.jobTitle !== jobTitle[lang]) fail(`${path}: Person jobTitle "${n.jobTitle}", expected "${jobTitle[lang]}"`);
+    }
+    const text = visible(p.html);
+    // values that must be visible on the same page
+    const mustShow = [];
+    for (const n of nodes) {
+      if (n['@type'] === 'Person' && n.description) mustShow.push(n.description);
+      if (n['@type'] === 'Person' && n.knowsAbout) mustShow.push(...n.knowsAbout);
+      if (n['@type'] === 'Person' && n.alumniOf) mustShow.push(n.alumniOf.name);
+      if (n['@type'] === 'Service' || n['@type'] === 'Course') mustShow.push(n.name);
+      if (n['@type'] === 'AboutPage' || n['@type'] === 'ContactPage') mustShow.push(n.name);
+      if (n['@type'] === 'Service' && n.description) mustShow.push(...n.description.split(/(?<=[.:)])\s+/).slice(0, 1));
+    }
+    for (const v of mustShow) if (!text.includes(v)) fail(`${path}: JSON-LD value "${String(v).slice(0, 50)}" is not visible on the page`);
+    // forbidden keys
+    const walkKeys = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walkKeys(x, f)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { f(k, v); walkKeys(v, f); } };
+    walkKeys(ld, (k, v) => {
+      if (['offers', 'price', 'priceRange', 'priceCurrency', 'image', 'email', 'telephone', 'faxNumber'].includes(k)) fail(`${path}: JSON-LD key "${k}"`);
+      if (k === 'address' && itPath !== '/') fail(`${path}: a postal address in the JSON-LD outside the Home`);
+    });
+    if (itPath === '/contatti/' && /@[a-z0-9-]+\.[a-z]{2,}|\+39/i.test(scripts[0])) fail(`${path}: the Contact JSON-LD holds an email or phone`);
+    // urls with a path resolve to a built page; a fragment exists as an id there
+    walkKeys(ld, (k, v) => {
+      if (k !== 'url' && k !== '@id' || typeof v !== 'string' || !v.startsWith(ORIGIN)) return;
+      const [target, frag] = v.split('#');
+      if (k === '@id' && !frag) return;
+      const tp = target === ORIGIN || target === `${ORIGIN}/` ? (frag ? undefined : pages[`${ORIGIN}/`]) : pages[target];
+      const isPersonId = v === `${ORIGIN}/#person`;
+      if (isPersonId) return;
+      if (k === 'url' && !pages[target.endsWith('/') ? target : `${target}/`]) fail(`${path}: JSON-LD url ${v} does not resolve to a built page`);
+      if (k === 'url' && frag && !(pages[target]?.html ?? '').includes(`id="${frag}"`)) fail(`${path}: JSON-LD url ${v}: no id "${frag}" on that page`);
+    });
+  }
+  // the Home WebSite is checked by its own group above; the Home Person no longer carries alumniOf, knowsAbout, knowsLanguage
+  for (const url of [`${ORIGIN}/`, `${ORIGIN}/en/`]) {
+    const ld = pages[url]?.html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const person = ld ? JSON.parse(ld)['@graph'].find((n) => n['@type'] === 'Person') : undefined;
+    for (const k of ['alumniOf', 'knowsAbout', 'knowsLanguage']) if (person && k in person) fail(`${urlPath(url)}: the Home Person still has ${k} (not visible there)`);
+  }
+});
+
+// Optional live mode: fetches the card and the twelve pages from a running server (astro preview, or the site once published).
 if (baseArg === undefined) {
   console.log('skip live og-image.png and pages (no --base <url> given)');
 } else {
-  await groupAsync(`live ${baseArg}: og-image.png (200, image/png, no redirect, same bytes as dist/) and the six pages (200, no redirect)`, async (fail) => {
+  await groupAsync(`live ${baseArg}: og-image.png (200, image/png, no redirect, same bytes as dist/) and the twelve pages (200, no redirect)`, async (fail) => {
     let base;
     try {
       base = new URL(baseArg);

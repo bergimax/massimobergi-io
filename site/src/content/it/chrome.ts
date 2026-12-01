@@ -3,16 +3,15 @@ import type { Chrome } from '../types';
 // Header, skip link and footer texts shared by every Italian page.
 export const chrome: Chrome = {
   skipLink: 'Vai al contenuto',
-  navLabel: 'Sezioni della pagina',
+  // provisional (D-040): the old label "Sezioni della pagina" is no longer true, the menu now lists pages.
+  navLabel: 'Menu principale',
   brandLabel: 'Massimo Bergi, inizio pagina',
   brandHomeLabel: 'Massimo Bergi, torna alla home',
   nav: [
-    { id: 'servizi', label: 'Servizi' },
+    { id: 'servizi', label: 'Servizi', page: '/servizi/' },
     { id: 'formazione', label: 'Formazione', page: '/formazione/' },
-    { id: 'come-lavoro', label: 'Come lavoro' },
-    { id: 'casi', label: 'Casi' },
-    { id: 'chi-sono', label: 'Chi sono' },
-    { id: 'contatti', label: 'Contatti' },
+    { id: 'chi-sono', label: 'Chi sono', page: '/chi-sono/' },
+    { id: 'contatti', label: 'Contatti', page: '/contatti/' },
   ],
   footerLabel: 'Contatti, profili e privacy',
   footerLocation: 'Lumezzane (BS)',
