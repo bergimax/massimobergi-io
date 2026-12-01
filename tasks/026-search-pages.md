@@ -1,5 +1,5 @@
 # 026 — Two search pages: "AI aziendale on-premise o cloud" and "sviluppo software su misura Brescia"
-Status: planned
+Status: review
 Type: build
 Depends on: 022 (multipage structure) merged to `main` (PR #4). No other task.
 Labels: feature, seo, geo
@@ -146,3 +146,57 @@ Per D-040 nothing stops the pipeline: the work proceeds on the recommended optio
 - Contact form and pre-fill (task 021); photo; analytics; Caddy, DNS, firewall, SSH, secrets, `.github/`, Umami, Uptime Kuma, Search Console.
 - Editing `specs.md`, `AGENTS.md`, `build/facts.md`, `tasks/QUEUE.md`.
 - Publishing to production.
+
+## Implementation report (Implementer)
+
+Branch `task/026-search-pages`, nothing committed or pushed. Proceeded on the recommended options (provisional, D-040). `specs.md`, `build/facts.md`, `tasks/QUEUE.md` and `.github/` untouched.
+
+### What changed
+- New pages (4): `site/src/pages/servizi/ai-aziendale-on-premise-o-cloud/`, `site/src/pages/servizi/sviluppo-software-su-misura/`, `site/src/pages/en/services/on-premise-or-cloud-ai/`, `site/src/pages/en/services/custom-software-development/` (each `index.astro`), using the new `SearchPageBody.astro` and `SearchPageJsonLd.astro`; content files `site/src/content/{it,en}/servizi-ai-onprem-cloud.ts` and `servizi-software.ts`; types `TextSection`, `SearchSection`, `SearchPageContent` and optional `ServiceItem.link` in `types.ts`.
+- The service block and the case on each page are the approved Servizi objects imported from `servizi.ts` (not retyped); the "Approfondisci" link of the block is stripped on its own page.
+- Servizi (it/en): one added `link` per block (AI, software); `Services.astro` renders it after the note. `git diff` of `servizi.ts` is additions only.
+- Menu: new optional `parentPath` (BaseLayout, Header) gives "Servizi"/"Services" `aria-current="true"` on the two child pages; no new item.
+- `pages.ts`: two pairs after `services`, priority 0.7; sitemap follows (16 URLs, no lastmod on the new ones).
+- `site/public/llms.txt`: two bullets per language under Servizi; 3997 bytes, 39 lines, only "24" digits.
+- Scripts: `check-seo.mjs` (16 pages, priorities, order, 18 link bullets, 8 bullets per language and new bullet indexes, token map, menu `aria-current="true"` rule, JSON-LD types, new group "search pages"), `check-hreflang.mjs`, `check-parity.mjs` (8 pairs written out). `ops/deploy/post-deploy-checks.sh` 12 -> 16 (`bash -n` ok). `ops/caddy/production.caddy` needs no change (new URLs are plain static folders).
+- Docs: `docs/architecture.md`, `docs/testing.md`, `docs/seo-geo.md` (JSON-LD row).
+- CSS: small `.prose`, `.link-list`, `.card .more` rules in `global.css`. No new JavaScript.
+
+### Checks run (in `site/`)
+- `npm run build`: 16 pages. `npm run check:all`: astro check 0 errors (3 pre-existing hints in check-seo.mjs), check:seo 22 groups passed, check:hreflang 8 pairs OK, check:parity 0 differences, check:keyfacts 21/21.
+- `docs/testing.md` greps on `dist/`: no output for Ingegnere/Ing., prices, placeholders; certificat only the Chi sono "Main certifications" label; engineer only "Computer Engineering" and "AI Engineer"; no `ciao@`.
+- `xmllint --noout dist/sitemap.xml` ok; `find dist -name index.html | wc -l` = 16; JSON-LD of all pages parses with Python `json`; the only `<script>` elements are `application/ld+json`; `bash ops/check-private-data.sh --tracked`: 0 hits; `git status` shows no `.github` change.
+- Two-click path: Home card -> `/servizi/` -> page (and EN equivalents); the group "search pages" checks the Servizi links from the right block and that every fragment link resolves (`/servizi/#come-lavoro`, `/formazione/#ai-avanzata`).
+- Unlisted-technology grep on page B (react, node.js, typescript, django, flask, aws, azure, google cloud, openai, gpt, java, php, .net, zapier, power bi, tableau, excel, ninjatrader): no hit.
+- Not run here: `html-validate`, `linkinator`, Lighthouse, contrast measurement, 320/1280 px views and the visual preview in both themes (Tester, CI).
+
+### Deviations and notes (all provisional)
+1. `llms.txt` was 4451 bytes with the four new bullets; to reach 3997 I shortened existing wording without dropping a fact (moved, not new): Home bullet ("le tre aree in cui lavora: AI, formazione, assistenza IT e sviluppo software" became "cosa fa: AI, formazione, IT e software", same in English); "per le aziende" removed from the Servizi bullet; Chi sono bullet now "competenze e studi: Ingegneria informatica (laurea magistrale)" (degree and ten years stay in the summary); closing summary sentence "Il sito è in italiano e inglese."; Formazione "online e/o in presenza, sempre presso la sede..."; Contatti "Risposta entro 24 ore lavorative." The words "assistente/assistant" are avoided in the new bullets because the existing llms rule forbids them (so "AI interna"/"in-house AI").
+2. Outline "Cosa ricevi" is not a separate h2: the delivery sentence and "Preventivo gratuito" are inside the reused service block (same approved text). "Come lavoro" is a one-line pointer with a link to Servizi (open point of the outline: recommended option).
+3. Lead of page B names "Brescia e provincia" (as in the outline) but no `areaServed` is written (R-010 Q5). No territory sentence elsewhere.
+4. Case 1 sentence on page B and the "AI avanzata" sentence on page A use only approved wording; no pros/cons, no figure, no provider.
+
+### Provisional copy (for R-011)
+Titles, descriptions, h1, leads and link labels of the four pages (files above); h2 "Cosa significano on-premise e cloud" with its two definitions; h2 "Cosa faccio"/"Cosa posso costruire"/"Un caso reale"/"Un esempio"/"Da dove vengo"/"Come lavoro"/"Continua da qui" and intros; the "Approfondisci: ..." / "Read more: ..." labels on Servizi; four llms.txt bullets and the shortened llms wording above; sitemap priority 0.7; the slugs.
+
+### Sentence-to-fact trace
+| Sentence (it, en mirrors) | Fact row |
+|---|---|
+| Lead A: consulente IT e AI a Brescia; assistente AI interno con componenti ospitati in proprio; decidere on-premise o cloud | Identity (title, Brescia); Case 1 problem |
+| On-premise: sui server dell'azienda / Cloud: sui server di un fornitore via internet | Neutral definitions; wording of Case 1 problem ("on-premise, cioè sui propri server") |
+| Service block A (include, delivery, Preventivo gratuito) | Services: Implementazione AI; D-033, D-044 |
+| "modelli linguistici eseguiti in locale" | Case 1 solution (Ollama); AI avanzata |
+| Case 1 card | Cases 1; D-030, D-034 (unchanged text) |
+| Chiamata iniziale gratuita, proposta con scopo, tempi e costo | How I work; D-032 |
+| AI avanzata: modelli locali per dati riservati, costi e rischi | Training, AI avanzata contents |
+| Lead B: software su misura per aziende di Brescia e provincia; codice, documentazione, supporto iniziale | Area; Services: Sviluppo software; D-033 |
+| Service block B (four types and technologies) | Services: Sviluppo software; D-021 (unchanged text) |
+| Case 2 card ("in fase di test") | Cases 2; D-030 |
+| Laureato magistrale in Ingegneria informatica, oltre dieci anni di esperienza tecnica su sistemi complessi, reti e sviluppo software | Short bio (approved), Experience |
+| Software attorno a un assistente AI interno, componenti ospitati in proprio, caso reale | Case 1 problem |
+| Parliamone; la prima chiamata è gratuita | Buttons; How I work 1; same text as Servizi |
+
+### Open points
+- Slugs, copy and priority wait for R-011 (new Decided row for the URL scheme needed; a later slug change means rename plus redirects).
+- Home cards still link to Servizi (Home unchanged).
+- Tester: measure contrast and 320/1280 px; run `html-validate` and `linkinator`; prove the hreflang/parity scripts fail on a scratch `dist/` with a page removed.

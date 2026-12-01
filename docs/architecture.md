@@ -34,18 +34,20 @@ verification, and `MX` records if a professional mailbox is activated.
 
 ## Site structure
 
-Six pages, each in Italian and English, twelve URLs in all (specs.md D-046, D-047; D-012 for the scheme): Italian at the root, English under `/en/`, trailing slash.
+Eight pages, each in Italian and English, sixteen URLs in all (specs.md D-046, D-047; D-012 for the scheme; the two child pages of Servizi are task 026, slugs provisional until R-011): Italian at the root, English under `/en/`, trailing slash.
 
 | Page | it | en | Content |
 |---|---|---|---|
 | Home | `/` | `/en/` | hero, three service cards, short note about Massimo |
 | Servizi | `/servizi/` | `/en/services/` | the three services, how I work, two anonymous cases, call to action |
 | Formazione | `/formazione/` | `/en/training/` | four programmes, formats and packages, call to action, FAQ |
+| Servizi: AI aziendale on-premise o cloud (child of Servizi, not a menu item) | `/servizi/ai-aziendale-on-premise-o-cloud/` | `/en/services/on-premise-or-cloud-ai/` | answer-first lead, two neutral definitions, the AI implementation block, case 1, link to Come lavoro, call to action |
+| Servizi: sviluppo software su misura (child of Servizi, not a menu item) | `/servizi/sviluppo-software-su-misura/` | `/en/services/custom-software-development/` | answer-first lead, the software block, case 2, short background, link to Come lavoro, call to action |
 | Chi sono | `/chi-sono/` | `/en/about/` | bio, skills, certifications, languages |
 | Contatti | `/contatti/` | `/en/contact/` | public email, reply time, area, profiles (the form comes with task 021) |
 | Privacy | `/privacy/` | `/en/privacy/` | privacy policy |
 
-The top menu has four page links (Servizi, Formazione, Chi sono, Contatti), no JavaScript. The page list lives in `site/src/content/pages.ts` (sitemap) and is written out again, independently, in the check scripts. Pages per programme or per service are a later step ([seo-geo.md](seo-geo.md)).
+The top menu has four page links (Servizi, Formazione, Chi sono, Contatti), no JavaScript; on the two child pages of Servizi the item "Servizi" carries `aria-current="true"`. The page list lives in `site/src/content/pages.ts` (sitemap) and is written out again, independently, in the check scripts. Pages per programme or per service are a later step ([seo-geo.md](seo-geo.md)).
 
 ## Pipeline (built, task 020)
 

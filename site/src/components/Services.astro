@@ -43,6 +43,11 @@ const { content } = Astro.props;
               </div>
             </dl>
             {item.note && <p class="note">{item.note}</p>}
+            {item.link && (
+              <p class="more">
+                <a href={item.link.href}>{item.link.label}</a>
+              </p>
+            )}
           </li>
         ))
       }

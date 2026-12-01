@@ -21,6 +21,8 @@ const services: Services = {
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
+      // provisional (task 026, D-040): link label.
+      link: { label: 'Read more: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/' },
     },
     {
       name: 'IT support and consulting',
@@ -47,6 +49,8 @@ const services: Services = {
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
+      // provisional (task 026, D-040): link label.
+      link: { label: 'Read more: custom software development in Brescia', href: '/en/services/custom-software-development/' },
     },
   ],
 };

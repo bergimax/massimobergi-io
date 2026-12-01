@@ -2,7 +2,7 @@
 // favicons and the Open Graph card, against the built pages (tasks 005, 009 and 018). Node built-ins only; no dependency.
 // Run after `npm run build`:  npm run check:seo   (or: node scripts/check-seo.mjs [site-root] [--base <url>])
 // Prints one line per check group and exits 1 if any check fails.
-// --base <url> (optional) also fetches og-image.png and the twelve pages from a running server (astro preview or the live site).
+// --base <url> (optional) also fetches og-image.png and the sixteen pages from a running server (astro preview or the live site).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,10 +20,12 @@ let rootArg, baseArg;
 const root = resolve(rootArg ?? join(dirname(fileURLToPath(import.meta.url)), '..'));
 const dist = join(root, 'dist');
 const ORIGIN = 'https://massimobergi.io';
-// Independent reference (D-012, D-047), written out here and not read from the site: the six pairs, it then en.
+// Independent reference (D-012, D-047, task 026), written out here and not read from the site: the eight pairs, it then en.
 const PAGE_PAIRS = [
   ['/', '/en/'],
   ['/servizi/', '/en/services/'],
+  ['/servizi/ai-aziendale-on-premise-o-cloud/', '/en/services/on-premise-or-cloud-ai/'],
+  ['/servizi/sviluppo-software-su-misura/', '/en/services/custom-software-development/'],
   ['/formazione/', '/en/training/'],
   ['/chi-sono/', '/en/about/'],
   ['/contatti/', '/en/contact/'],
@@ -104,11 +106,11 @@ const entries = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => {
   };
 });
 
-group('sitemap: pages and URLs (12 entries = the built pages, absolute https URLs with a trailing slash)', (fail) => {
+group('sitemap: pages and URLs (16 entries = the built pages, absolute https URLs with a trailing slash)', (fail) => {
   if (!sm) return fail('dist/sitemap.xml is missing');
   const built = Object.keys(pages).sort();
-  if (built.length !== 12) fail(`${built.length} built pages (expected 12)`);
-  if (entries.length !== 12) fail(`${entries.length} <url> entries (expected 12)`);
+  if (built.length !== 16) fail(`${built.length} built pages (expected 16)`);
+  if (entries.length !== 16) fail(`${entries.length} <url> entries (expected 16)`);
   const locs = entries.map((e) => e.loc);
   if (new Set(locs).size !== locs.length) fail('duplicate <loc>');
   for (const loc of locs) {
@@ -127,8 +129,8 @@ group('sitemap: pages and URLs (12 entries = the built pages, absolute https URL
   if (http.join() !== ['http://www.sitemaps.org/schemas/sitemap/0.9', 'http://www.w3.org/1999/xhtml'].join()) fail(`unexpected http:// strings: ${http.join(' ')}`);
   if (/index\.html|\/\/www\.|\?|sitemap\.xml</.test(urls.join(' '))) fail('a URL holds index.html, www, a query or sitemap.xml');
   if (count(sm, /changefreq/g)) fail('changefreq present');
-  // Provisional values (task 022): home, services, training, about, contact, privacy; it then en.
-  const want = ['1.0', '1.0', '0.9', '0.9', '0.8', '0.8', '0.6', '0.6', '0.6', '0.6', '0.3', '0.3'];
+  // Provisional values (tasks 022 and 026): home, services, services/ai, services/software, training, about, contact, privacy; it then en.
+  const want = ['1.0', '1.0', '0.9', '0.9', '0.7', '0.7', '0.7', '0.7', '0.8', '0.8', '0.6', '0.6', '0.6', '0.6', '0.3', '0.3'];
   if (entries.map((e) => e.priority).join() !== want.join()) fail(`priorities ${entries.map((e) => e.priority).join(' ')} (expected ${want.join(' ')})`);
 });
 
@@ -145,9 +147,9 @@ group('sitemap: alternates and canonical equal the head of every page', (fail) =
     const it = e.links.find((l) => l.startsWith('it|'))?.slice(3);
     if (!xd || xd !== it) fail(`${e.loc}: x-default is not the Italian URL`);
   }
-  // the order of the pairs: home, services, training, about, contact, privacy (it then en)
+  // the order of the pairs: home, services, services/ai, services/software, training, about, contact, privacy (it then en)
   const wantOrder = PAGE_PAIRS.flat().map((p) => `${ORIGIN}${p}`);
-  if (entries.map((e) => e.loc).join() !== wantOrder.join()) fail(`sitemap order ${entries.map((e) => e.loc.replace(ORIGIN, '')).join(' ')} differs from home, services, training, about, contact, privacy (it then en)`);
+  if (entries.map((e) => e.loc).join() !== wantOrder.join()) fail(`sitemap order ${entries.map((e) => e.loc.replace(ORIGIN, '')).join(' ')} differs from home, services, services/ai, services/software, training, about, contact, privacy (it then en)`);
   // pair by pair, it then en
   const order = entries.map((e) => e.loc);
   for (let i = 0; i + 1 < order.length; i += 2) {
@@ -206,7 +208,7 @@ group('llms.txt: format (UTF-8, LF, title, summary, sections in order, size limi
   const n = llm.split('\n').length - 1;
   if (n > 60) fail(`${n} lines (max 60)`);
   if (llmBuf.length > 4000) fail(`${llmBuf.length} bytes (max 4000)`);
-  if (count(llm, /^- \[/gm) !== 14) fail(`${count(llm, /^- \[/gm)} link bullets (expected 14: twelve pages, LinkedIn and GitHub)`);
+  if (count(llm, /^- \[/gm) !== 18) fail(`${count(llm, /^- \[/gm)} link bullets (expected 18: sixteen pages, LinkedIn and GitHub)`);
 });
 
 // Course language: "Italian, English on request" (R-004 question 3), one short sentence per language block of llms.txt.
@@ -221,7 +223,7 @@ function block(title) {
 }
 const bullets = (s) => s.split('\n').filter((l) => l.startsWith('- '));
 
-group('llms.txt: URLs (internal = the twelve sitemap pages, once each, in a built page; external = LinkedIn and GitHub of site.ts; one public email)', (fail) => {
+group('llms.txt: URLs (internal = the sixteen sitemap pages, once each, in a built page; external = LinkedIn and GitHub of site.ts; one public email)', (fail) => {
   const urls = [...llm.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]);
   const internal = urls.filter((u) => u.startsWith(`${ORIGIN}/`));
   const external = urls.filter((u) => !u.startsWith(`${ORIGIN}/`));
@@ -315,10 +317,11 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   for (const [title, other] of [['Pagine (italiano)', 'Pages (English)']]) {
     const nb = bullets(block(title)).length + bullets(block('Informazioni legali (italiano)')).length;
     const nbe = bullets(block(other)).length + bullets(block('Legal information (English)')).length;
-    if (nb !== 6 || nbe !== 6) fail(`each language must have 6 bullets (found ${nb} and ${nbe})`);
+    if (nb !== 8 || nbe !== 8) fail(`each language must have 8 bullets (found ${nb} and ${nbe})`);
   }
   const itBullets = bullets(block('Pagine (italiano)')), enBullets = bullets(block('Pages (English)'));
-  const itTraining = itBullets[2] ?? '', enTraining = enBullets[2] ?? '';
+  // Bullet order per block (task 026): Home, Servizi, the two search pages, Formazione, Chi sono, Contatti.
+  const itTraining = itBullets[4] ?? '', enTraining = enBullets[4] ?? '';
   // Per-page clauses (task 022): what moved off the Home goes on the line of the page that now carries it, and only there.
   const only = (list, i, name, yes, no) => {
     const line = list[i] ?? '';
@@ -327,10 +330,15 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   };
   only(itBullets, 1, 'Servizi', [/casi descritti senza nomi di clienti/, /La prima chiamata è gratuita/], [/casi descritti/, /prima chiamata/]);
   only(enBullets, 1, 'Services', [/projects described without client names/, /The first call is free/], [/projects described/, /first call/]);
-  only(itBullets, 3, 'Chi sono', [/italiano \(madrelingua\)/, /Ingegneria informatica/], [/madrelingua/, /spagnolo/]);
-  only(enBullets, 3, 'About', [/Italian \(native\)/, /Computer Engineering/], [/native/, /Spanish/]);
-  only(itBullets, 4, 'Contatti', [/entro 24 ore lavorative/], [/24 ore/]);
-  only(enBullets, 4, 'Contact', [/within 24 working hours/], [/24 working/]);
+  // Search pages (task 026): one clause each, only on their own line.
+  only(itBullets, 2, 'AI aziendale', [/on-premise o cloud/], [/on-premise/]);
+  only(enBullets, 2, 'AI for companies', [/on-premise or cloud/], [/on-premise/]);
+  only(itBullets, 3, 'Software su misura', [/automazioni, applicazioni, web app e dashboard/], [/web app e dashboard/]);
+  only(enBullets, 3, 'Custom software', [/automations, applications, web apps and dashboards/], [/web apps and dashboards/]);
+  only(itBullets, 5, 'Chi sono', [/italiano \(madrelingua\)/, /Ingegneria informatica/], [/madrelingua/, /spagnolo/]);
+  only(enBullets, 5, 'About', [/Italian \(native\)/, /Computer Engineering/], [/native/, /Spanish/]);
+  only(itBullets, 6, 'Contatti', [/entro 24 ore lavorative/], [/24 ore/]);
+  only(enBullets, 6, 'Contact', [/within 24 working hours/], [/24 working/]);
   // Only the course-language clause may name a language on the Training lines; and exactly once per block.
   const strip = (l) => COURSE_LANGUAGE_CLAUSES.reduce((t, x) => t.replace(x, ''), l);
   if (/madrelingua|inglese|spagnolo|italiano/i.test(strip(itTraining))) fail('Italian Training line mentions a spoken language');
@@ -358,6 +366,10 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   homeTokens(`${ORIGIN}/en/services/`, ['The first call is free', 'without names']);
   homeTokens(`${ORIGIN}/chi-sono/`, [...itLevels, 'Ingegneria informatica', 'oltre dieci anni']);
   homeTokens(`${ORIGIN}/en/about/`, [...enLevels, 'Computer Engineering', 'more than ten years']);
+  homeTokens(`${ORIGIN}/servizi/ai-aziendale-on-premise-o-cloud/`, ['on-premise', 'cloud', 'AI aziendale']);
+  homeTokens(`${ORIGIN}/en/services/on-premise-or-cloud-ai/`, ['on-premise', 'cloud', 'AI for companies']);
+  homeTokens(`${ORIGIN}/servizi/sviluppo-software-su-misura/`, ['automazioni', 'web app', 'dashboard']);
+  homeTokens(`${ORIGIN}/en/services/custom-software-development/`, ['automations', 'web apps', 'dashboards']);
   homeTokens(`${ORIGIN}/contatti/`, ['entro 24 ore lavorative', 'solo saltuariamente']);
   homeTokens(`${ORIGIN}/en/contact/`, ['within 24 working hours', 'only occasionally']);
   if (pages[`${ORIGIN}/en/training/`]) onPage(`${ORIGIN}/en/training/`, ['Basic IT skills', 'Cybersecurity basics', 'AI basics', 'Advanced AI']);
@@ -568,7 +580,7 @@ group('Home JSON-LD: the WebSite node has its own @id and url per language (/#we
   }
 });
 
-// ---- the twelve built pages: prices, certificates, the engineer title, placeholders (D-007, D-038, D-041, D-005) ------
+// ---- the sixteen built pages: prices, certificates, the engineer title, placeholders (D-007, D-038, D-041, D-005) ------
 // Same ideas as the greps of docs/testing.md, run on the markup of each page (style blocks excluded). The only
 // allowance: the label of the maintainer's own third-party certifications on the two Chi sono pages.
 group('built pages: no price, no certificate wording, no "Ingegnere"/"Ing.", no placeholder (Chi sono certifications label allowed)', (fail) => {
@@ -599,6 +611,8 @@ const MENU = {
   en: [['Services', '/en/services/'], ['Training', '/en/training/'], ['About', '/en/about/'], ['Contact', '/en/contact/']],
 };
 const HOME_OF = { it: '/', en: '/en/' };
+// The four child pages of Servizi (task 026): not menu items.
+const SEARCH_CHILDREN = PAGE_PAIRS.slice(2, 4).flat();
 const urlPath = (url) => url.slice(ORIGIN.length);
 
 group('header menu: four page links in order on every page, aria-current on the current page, brand to the Home, switcher to the equivalent page', (fail) => {
@@ -616,6 +630,10 @@ group('header menu: four page links in order on every page, aria-current on the 
     const current = items.filter((i) => /aria-current="page"/.test(i.attrs)).map((i) => i.href);
     const wantCurrent = want.filter(([, h]) => h === path).map(([, h]) => h);
     if (current.join() !== wantCurrent.join()) fail(`${path}: aria-current="page" on [${current.join(' ')}], expected [${wantCurrent.join(' ')}]`);
+    // the two search pages under Servizi (task 026): the parent item "Servizi"/"Services" carries aria-current="true"
+    const parent = items.filter((i) => /aria-current="true"/.test(i.attrs)).map((i) => i.href);
+    const wantParent = SEARCH_CHILDREN.includes(path) ? [want[0][1]] : [];
+    if (parent.join() !== wantParent.join()) fail(`${path}: aria-current="true" on [${parent.join(' ')}], expected [${wantParent.join(' ')}]`);
     if (!/<nav class="site-nav" aria-label="[^"]+"/.test(header)) fail(`${path}: the menu has no aria-label`);
     const brand = header.match(/<a class="brand" href="([^"]*)"/)?.[1];
     if (brand !== HOME_OF[lang]) fail(`${path}: brand link goes to ${brand}, expected ${HOME_OF[lang]}`);
@@ -695,6 +713,8 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
   const wantTypes = {
     '/': ['Person', 'ProfessionalService', 'WebSite'],
     '/servizi/': ['Person', 'Service', 'Service', 'Service'],
+    '/servizi/ai-aziendale-on-premise-o-cloud/': ['WebPage', 'Person', 'Service'],
+    '/servizi/sviluppo-software-su-misura/': ['WebPage', 'Person', 'Service'],
     '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
     '/chi-sono/': ['AboutPage', 'Person'],
     '/contatti/': ['ContactPage', 'Person'],
@@ -730,7 +750,7 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
       if (n['@type'] === 'Person' && n.knowsAbout) mustShow.push(...n.knowsAbout);
       if (n['@type'] === 'Person' && n.alumniOf) mustShow.push(n.alumniOf.name);
       if (n['@type'] === 'Service' || n['@type'] === 'Course') mustShow.push(n.name);
-      if (n['@type'] === 'AboutPage' || n['@type'] === 'ContactPage') mustShow.push(n.name);
+      if (n['@type'] === 'AboutPage' || n['@type'] === 'ContactPage' || n['@type'] === 'WebPage') mustShow.push(n.name);
       if (n['@type'] === 'Service' && n.description) mustShow.push(...n.description.split(/(?<=[.:)])\s+/).slice(0, 1));
     }
     for (const v of mustShow) if (!text.includes(v)) fail(`${path}: JSON-LD value "${String(v).slice(0, 50)}" is not visible on the page`);
@@ -761,11 +781,70 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
   }
 });
 
-// Optional live mode: fetches the card and the twelve pages from a running server (astro preview, or the site once published).
+// ---- the two search pages under Servizi (task 026) ---------------------------------------------------------
+// Independent reference, written out here: URL, target words in title and h1, the Servizi page they hang under.
+const SEARCH_PAGES = [
+  { path: '/servizi/ai-aziendale-on-premise-o-cloud/', lang: 'it', words: ['on-premise', 'cloud'], parent: '/servizi/', other: '/servizi/sviluppo-software-su-misura/', contact: '/contatti/' },
+  { path: '/en/services/on-premise-or-cloud-ai/', lang: 'en', words: ['on-premise', 'cloud'], parent: '/en/services/', other: '/en/services/custom-software-development/', contact: '/en/contact/' },
+  { path: '/servizi/sviluppo-software-su-misura/', lang: 'it', words: ['sviluppo software su misura', 'Brescia'], parent: '/servizi/', other: '/servizi/ai-aziendale-on-premise-o-cloud/', contact: '/contatti/' },
+  { path: '/en/services/custom-software-development/', lang: 'en', words: ['custom software development', 'Brescia'], parent: '/en/services/', other: '/en/services/on-premise-or-cloud-ai/', contact: '/en/contact/' },
+];
+group('search pages: target words in title and h1, WebPage/Service JSON-LD, links to Servizi, to the other page and to Contatti, no claim that 40 people use it, no script but JSON-LD', (fail) => {
+  const plain = (h) => unescapeHtml(h.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  for (const sp of SEARCH_PAGES) {
+    const p = pages[`${ORIGIN}${sp.path}`];
+    if (!p) { fail(`${sp.path}: built page missing`); continue; }
+    const title = unescapeHtml(p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    const h1 = plain(p.html.match(/<h1[\s>][\s\S]*?<\/h1>/)?.[0] ?? '');
+    for (const w of sp.words) {
+      if (!title.toLowerCase().includes(w.toLowerCase())) fail(`${sp.path}: title "${title}" lacks "${w}"`);
+      if (!h1.toLowerCase().includes(w.toLowerCase())) fail(`${sp.path}: h1 "${h1}" lacks "${w}"`);
+    }
+    const main = p.html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+    const hrefs = [...main.matchAll(/<a [^>]*href="([^"#]*)(?:#[^"]*)?"/g)].map((m) => m[1]);
+    for (const [name, h] of [['Servizi', sp.parent], ['the other search page', sp.other], ['Contatti', sp.contact]]) if (!hrefs.includes(h)) fail(`${sp.path}: no link to ${name} (${h})`);
+    if (!new RegExp(`<a class="button button-primary" href="${sp.contact}">`).test(main)) fail(`${sp.path}: the call to action does not go to ${sp.contact}`);
+    const scripts = [...p.html.matchAll(/<script([^>]*)>/g)].map((m) => m[1]);
+    if (scripts.length !== 1 || !/application\/ld\+json/.test(scripts[0])) fail(`${sp.path}: scripts other than one JSON-LD (${scripts.length})`);
+    const text = plain(main);
+    if (/utilizz/i.test(text.replace(/dipendenti utilizzatori/g, ''))) fail(`${sp.path}: the word "utilizz" appears outside "dipendenti utilizzatori"`);
+    for (const m of text.matchAll(/\b40\b/g)) {
+      const around = text.slice(Math.max(0, m.index - 60), m.index + 30);
+      if (!/(scalare fino a circa|scale up to about) 40/.test(around)) fail(`${sp.path}: "40" outside "scalare fino a circa 40"/"scale up to about 40": "${around}"`);
+    }
+    // JSON-LD
+    const ld = JSON.parse(p.html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+    const nodes = ld?.['@graph'] ?? [];
+    const page = nodes.find((n) => n['@type'] === 'WebPage'), service = nodes.find((n) => n['@type'] === 'Service');
+    if (!page || !service) { fail(`${sp.path}: WebPage or Service node missing`); continue; }
+    if (page.inLanguage !== sp.lang) fail(`${sp.path}: WebPage inLanguage ${page.inLanguage}`);
+    if (page.url !== `${ORIGIN}${sp.path}` || page.name !== h1) fail(`${sp.path}: WebPage url or name differ from the page and its h1`);
+    if (page.isPartOf?.['@id'] !== `${ORIGIN}${HOME_OF[sp.lang]}#website`) fail(`${sp.path}: WebPage isPartOf is ${JSON.stringify(page.isPartOf)}`);
+    if (page.about?.['@id'] !== service['@id']) fail(`${sp.path}: WebPage about is not the Service node`);
+    if (service.provider?.['@id'] !== `${ORIGIN}/#person`) fail(`${sp.path}: Service provider is not the shared Person @id`);
+    if ('areaServed' in service) fail(`${sp.path}: areaServed without a visible territory sentence`);
+    if (service.url !== `${ORIGIN}${sp.path}`) fail(`${sp.path}: Service url ${service.url}`);
+    if (!text.includes(service.name)) fail(`${sp.path}: Service name "${service.name}" is not visible`);
+  }
+  // Servizi links to both search pages, from the right block
+  for (const [path, a, b] of [['/servizi/', SEARCH_PAGES[0].path, SEARCH_PAGES[2].path], ['/en/services/', SEARCH_PAGES[1].path, SEARCH_PAGES[3].path]]) {
+    const html = pages[`${ORIGIN}${path}`]?.html ?? '';
+    const at = (h) => [...html.matchAll(new RegExp(`href="${h}"`, 'g'))].map((m) => m.index);
+    const [ia, ib] = [at(a), at(b)];
+    if (ia.length !== 1 || ib.length !== 1) fail(`${path}: expected one link to each search page (found ${ia.length} and ${ib.length})`);
+    else {
+      // the AI link sits after the first service heading and before the IT support block; the software link after it
+      const h3 = [...html.matchAll(/<h3>/g)].map((m) => m.index);
+      if (!(h3[0] < ia[0] && ia[0] < h3[1] && h3[1] < h3[2] && h3[2] < ib[0])) fail(`${path}: the links are not in the AI block then the software block`);
+    }
+  }
+});
+
+// Optional live mode: fetches the card and the sixteen pages from a running server (astro preview, or the site once published).
 if (baseArg === undefined) {
   console.log('skip live og-image.png and pages (no --base <url> given)');
 } else {
-  await groupAsync(`live ${baseArg}: og-image.png (200, image/png, no redirect, same bytes as dist/) and the twelve pages (200, no redirect)`, async (fail) => {
+  await groupAsync(`live ${baseArg}: og-image.png (200, image/png, no redirect, same bytes as dist/) and the sixteen pages (200, no redirect)`, async (fail) => {
     let base;
     try {
       base = new URL(baseArg);

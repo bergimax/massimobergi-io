@@ -6,7 +6,7 @@
 // built and lists the page back; both pages of a pair carry the same alternate set; no page without an `en` alternate (the
 // allow-list is empty); exactly one language switcher with one link equal to the other-language alternate and the current
 // language marked; the footer Privacy link goes to the Privacy page of the same language.
-// D-012/D-047 additions: the built pages are exactly the twelve pages and the six pairs below; every page carries exactly the
+// D-012/D-047 additions: the built pages are exactly the sixteen pages and the eight pairs below; every page carries exactly the
 // alternates it, en and x-default, with x-default = the Italian URL of its pair (lines ending "(D-012)").
 // Exit 0 when everything passes; exit 1 on any ERROR line and when the script cannot run (no dist/, no <html lang> or <footer>).
 import { distFromArgs, run, cannotRun, readPages, pyStr, pyList, pyTuple, pySorted, pyCompare } from './lib/dist.mjs';
@@ -14,10 +14,12 @@ import { distFromArgs, run, cannotRun, readPages, pyStr, pyList, pyTuple, pySort
 const ORIGIN = 'https://massimobergi.io';
 const ALLOW_UNPAIRED = {}; // empty on purpose: every page must have an `en` alternate
 const PRIV = { it: '/privacy/', en: '/en/privacy/' };
-// Independent reference (D-012, D-047), written out here and not read from the site: the twelve pages, as Italian/English pairs.
+// Independent reference (D-012, D-047), written out here and not read from the site: the sixteen pages, as Italian/English pairs.
 const EXPECTED_PAIRS = [
   ['/', '/en/'],
   ['/servizi/', '/en/services/'],
+  ['/servizi/ai-aziendale-on-premise-o-cloud/', '/en/services/on-premise-or-cloud-ai/'],
+  ['/servizi/sviluppo-software-su-misura/', '/en/services/custom-software-development/'],
   ['/formazione/', '/en/training/'],
   ['/chi-sono/', '/en/about/'],
   ['/contatti/', '/en/contact/'],
@@ -126,13 +128,13 @@ run('check:hreflang', () => {
     else if (pages.get(PRIV[plang]).lang !== plang) E(`${p}: footer link crosses language`);
   }
 
-  // D-012/D-047 additions: exactly the twelve pages and the six pairs, exactly the alternates it, en, x-default.
+  // D-012/D-047 additions: exactly the sixteen pages and the eight pairs, exactly the alternates it, en, x-default.
   const tag = (m) => E(`${m} (D-012/D-047)`);
   const built = pySorted(pages.keys());
-  if (built.join(' ') !== pySorted(EXPECTED_PAGES).join(' ')) tag(`built pages ${pyList(built.map(pyStr))} differ from the twelve expected ${pyList(pySorted(EXPECTED_PAGES).map(pyStr))}`);
+  if (built.join(' ') !== pySorted(EXPECTED_PAGES).join(' ')) tag(`built pages ${pyList(built.map(pyStr))} differ from the sixteen expected ${pyList(pySorted(EXPECTED_PAGES).map(pyStr))}`);
   const okPairs = pySorted([...status].filter(([, v]) => v === 'OK').map(([k]) => k));
   const wantPairs = pySorted(EXPECTED_PAIRS.map((pair) => pySorted(pair).join(' <-> ')));
-  if (okPairs.join('|') !== wantPairs.join('|')) tag(`pairs ${pyList(okPairs.map(pyStr))} differ from the six expected ${pyList(wantPairs.map(pyStr))}`);
+  if (okPairs.join('|') !== wantPairs.join('|')) tag(`pairs ${pyList(okPairs.map(pyStr))} differ from the eight expected ${pyList(wantPairs.map(pyStr))}`);
   for (const [it, en] of EXPECTED_PAIRS) {
     for (const p of [it, en]) {
       if (!pages.has(p)) continue; // already reported as a missing page

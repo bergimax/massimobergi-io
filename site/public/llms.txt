@@ -1,16 +1,18 @@
 # Massimo Bergi
 
-> Massimo Bergi è un consulente IT e AI freelance a Lumezzane, in provincia di Brescia, Italia: consulenza, sviluppo e formazione per aziende e scuole. È laureato magistrale in Ingegneria informatica e ha oltre dieci anni di esperienza tecnica. Lavora in presenza a Brescia e provincia, in Lombardia e nelle zone limitrofe solo saltuariamente, e da remoto in tutta Italia. Il sito è disponibile in due lingue, italiano e inglese.
+> Massimo Bergi è un consulente IT e AI freelance a Lumezzane, in provincia di Brescia, Italia: consulenza, sviluppo e formazione per aziende e scuole. È laureato magistrale in Ingegneria informatica e ha oltre dieci anni di esperienza tecnica. Lavora in presenza a Brescia e provincia, in Lombardia e nelle zone limitrofe solo saltuariamente, e da remoto in tutta Italia. Il sito è in italiano e inglese.
 >
-> Massimo Bergi is a freelance IT and AI consultant in Lumezzane, in the province of Brescia, Italy: consulting, development and training for companies and schools. He holds a master's degree in Computer Engineering and has more than ten years of technical experience. He works in person in Brescia and its province, in Lombardy and neighbouring areas only occasionally, and remotely across Italy. The site is available in two languages, Italian and English.
+> Massimo Bergi is a freelance IT and AI consultant in Lumezzane, in the province of Brescia, Italy: consulting, development and training for companies and schools. He holds a master's degree in Computer Engineering and has more than ten years of technical experience. He works in person in Brescia and its province, in Lombardy and neighbouring areas only occasionally, and remotely across Italy. The site is in Italian and English.
 
 ## Pagine (italiano)
 
-- [Home](https://massimobergi.io/): chi è Massimo Bergi e le tre aree in cui lavora: AI, formazione, assistenza IT e sviluppo software.
-- [Servizi](https://massimobergi.io/servizi/): i tre servizi per le aziende (implementazione AI, assistenza e consulenza IT, sviluppo software su misura), come lavora e casi descritti senza nomi di clienti. La prima chiamata è gratuita.
-- [Formazione](https://massimobergi.io/formazione/): quattro programmi per scuole e aziende (Informatica di base, Sicurezza informatica di base, AI base, AI avanzata), online e/o in presenza; in presenza sempre presso la sede del cliente o della scuola; materiali inclusi. I corsi si tengono in italiano, in inglese su richiesta.
-- [Chi sono](https://massimobergi.io/chi-sono/): percorso, competenze e titoli di studio. Laureato magistrale in Ingegneria informatica, con oltre dieci anni di esperienza tecnica. Parla italiano (madrelingua), inglese (professionale) e spagnolo (elementare).
-- [Contatti](https://massimobergi.io/contatti/): email pubblica e profili LinkedIn e GitHub. La risposta arriva entro 24 ore lavorative.
+- [Home](https://massimobergi.io/): chi è Massimo Bergi e cosa fa: AI, formazione, IT e software.
+- [Servizi](https://massimobergi.io/servizi/): i tre servizi (implementazione AI, assistenza e consulenza IT, sviluppo software su misura), come lavora e casi descritti senza nomi di clienti. La prima chiamata è gratuita.
+- [AI aziendale, on-premise o cloud](https://massimobergi.io/servizi/ai-aziendale-on-premise-o-cloud/): AI interna all'azienda, on-premise o cloud.
+- [Sviluppo software su misura](https://massimobergi.io/servizi/sviluppo-software-su-misura/): automazioni, applicazioni, web app e dashboard.
+- [Formazione](https://massimobergi.io/formazione/): quattro programmi per scuole e aziende (Informatica di base, Sicurezza informatica di base, AI base, AI avanzata), online e/o in presenza, sempre presso la sede del cliente o della scuola; materiali inclusi. I corsi si tengono in italiano, in inglese su richiesta.
+- [Chi sono](https://massimobergi.io/chi-sono/): competenze e studi: Ingegneria informatica (laurea magistrale). Parla italiano (madrelingua), inglese (professionale) e spagnolo (elementare).
+- [Contatti](https://massimobergi.io/contatti/): email pubblica e profili LinkedIn e GitHub. Risposta entro 24 ore lavorative.
 
 ## Informazioni legali (italiano)
 
@@ -18,10 +20,12 @@
 
 ## Pages (English)
 
-- [Home](https://massimobergi.io/en/): who Massimo Bergi is and the three areas he works in: AI, training, IT support and software development.
-- [Services](https://massimobergi.io/en/services/): the three services for companies (AI implementation, IT support and consulting, custom software development), how he works and projects described without client names. The first call is free.
-- [Training](https://massimobergi.io/en/training/): four programmes for schools and companies (Basic IT skills, Cybersecurity basics, AI basics, Advanced AI), online and/or in person; in person always at the client's or school's premises; materials included. Courses are taught in Italian, in English on request.
-- [About](https://massimobergi.io/en/about/): career, skills and education. Master's degree in Computer Engineering, with more than ten years of technical experience. He speaks Italian (native), English (professional) and Spanish (elementary).
+- [Home](https://massimobergi.io/en/): who Massimo Bergi is and what he does: AI, training, IT and software.
+- [Services](https://massimobergi.io/en/services/): the three services (AI implementation, IT support and consulting, custom software development), how he works and projects described without client names. The first call is free.
+- [AI for companies, on-premise or cloud](https://massimobergi.io/en/services/on-premise-or-cloud-ai/): in-house AI, on-premise or cloud.
+- [Custom software development](https://massimobergi.io/en/services/custom-software-development/): automations, applications, web apps and dashboards.
+- [Training](https://massimobergi.io/en/training/): four programmes for schools and companies (Basic IT skills, Cybersecurity basics, AI basics, Advanced AI), online and/or in person, always at the client's or school's premises; materials included. Courses are taught in Italian, in English on request.
+- [About](https://massimobergi.io/en/about/): skills and education: Computer Engineering (master's degree). He speaks Italian (native), English (professional) and Spanish (elementary).
 - [Contact](https://massimobergi.io/en/contact/): public email and LinkedIn and GitHub profiles. He replies within 24 working hours.
 
 ## Legal information (English)

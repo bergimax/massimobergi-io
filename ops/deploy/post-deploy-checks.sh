@@ -89,10 +89,10 @@ while IFS= read -r loc; do
   [[ $loc == "$origin/"* ]] || fail "sitemap URL outside $origin"
   pages+=("${loc#"$origin"}")
 done < <(grep -o '<loc>[^<]*</loc>' "$dist/sitemap.xml" | sed -e 's/<loc>//' -e 's#</loc>##')
-# Twelve pages: six pairs, Italian and English (D-046, D-047). The count of the built index.html files must agree.
-[ "${#pages[@]}" -eq 12 ] || fail "sitemap lists ${#pages[@]} URLs, expected 12"
+# Sixteen pages: eight pairs, Italian and English (D-046, D-047). The count of the built index.html files must agree.
+[ "${#pages[@]}" -eq 16 ] || fail "sitemap lists ${#pages[@]} URLs, expected 16"
 built=$(find "$dist" -name index.html | wc -l)
-[ "$built" -eq 12 ] || fail "$dist holds $built index.html files, expected 12"
+[ "$built" -eq 16 ] || fail "$dist holds $built index.html files, expected 16"
 
 for p in "${pages[@]}"; do
   [[ $p == */ ]] || fail "sitemap path $p does not end with a slash"

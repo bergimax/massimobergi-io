@@ -22,6 +22,8 @@ const services: Services = {
       forLabel: 'Per',
       forWho: 'Aziende',
       note: 'Preventivo gratuito.',
+      // provisional (task 026, D-040): link label.
+      link: { label: 'Approfondisci: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/' },
     },
     {
       name: 'Assistenza e consulenza IT',
@@ -48,6 +50,8 @@ const services: Services = {
       forLabel: 'Per',
       forWho: 'Aziende',
       note: 'Preventivo gratuito.',
+      // provisional (task 026, D-040): link label.
+      link: { label: 'Approfondisci: sviluppo software su misura a Brescia', href: '/servizi/sviluppo-software-su-misura/' },
     },
   ],
 };

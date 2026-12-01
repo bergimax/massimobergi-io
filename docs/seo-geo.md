@@ -85,6 +85,7 @@ address — maintainer decision.
 |---|---|---|
 | Home | `Person` + `ProfessionalService`, `WebSite` | `jobTitle` "Consulente IT e AI", `areaServed` Brescia, `description` = short bio, `sameAs` LinkedIn/GitHub, `inLanguage`, one `Service` per visible card; no `priceRange`; `knowsAbout`, `alumniOf`, `knowsLanguage` are on Chi sono (not visible on the Home) |
 | Servizi | minimal `Person` + one `Service` per service | same `Person` `@id`; `Service` `provider` = that `@id`, `areaServed`; name and description from the visible text; no FAQ unless a visible FAQ exists |
+| Servizi child pages (AI on-premise o cloud; software su misura) | `WebPage` + minimal `Person` + one `Service` | `WebPage` has `inLanguage`, `isPartOf` the `WebSite` `@id` of its language and `about` the `Service`; same `Person` `@id`; `Service` `provider` = that `@id`, name and description from the visible service block; `areaServed` only if the page shows a territory sentence (it does not); no `offers`, no FAQ |
 | Chi sono | `AboutPage` + `Person` | `description` = approved short bio, `alumniOf`, `knowsAbout` (the visible skills), `knowsLanguage`, `sameAs` |
 | Contatti | `ContactPage` + minimal `Person` | no email, phone or address in the markup |
 | Each training programme | `Course` | `provider` = the entity, `inLanguage` it, `audience` aziende/scuole; **no `offers`** |

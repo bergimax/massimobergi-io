@@ -71,6 +71,8 @@ export interface ServiceItem {
   forLabel: string;
   forWho: string;
   note?: string;
+  /** Optional link to the deeper page of this service (task 026), shown after the existing text of the block. */
+  link?: Link;
 }
 
 export interface Services extends SectionHeading {
@@ -323,4 +325,34 @@ export interface PrivacyContent {
   chrome: Chrome;
   intro: PageIntro;
   sections: PolicySection[];
+}
+
+// ---------------------------------------------------------------------------
+// Search pages under Servizi (task 026): "AI aziendale on-premise o cloud" and "sviluppo software su misura".
+// ---------------------------------------------------------------------------
+
+/** A text section: h2, short paragraphs and an optional list of links. */
+export interface TextSection extends SectionHeading {
+  paragraphs: string[];
+  links?: Link[];
+}
+
+export type SearchSection =
+  | { kind: 'text'; section: TextSection }
+  /** One service block (the approved Servizi text, reused) under its own h2. */
+  | { kind: 'service'; heading: SectionHeading; item: ServiceItem }
+  /** One anonymous case (the approved Servizi text, reused) under its own h2. */
+  | { kind: 'case'; cases: Cases };
+
+export interface SearchPageContent {
+  lang: Lang;
+  meta: PageMeta;
+  chrome: Chrome;
+  structured: {
+    jobTitle: string;
+  };
+  /** The h1 and the answer-first lead. */
+  intro: PageIntro;
+  sections: SearchSection[];
+  request: RequestSection;
 }
