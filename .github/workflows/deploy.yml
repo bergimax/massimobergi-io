@@ -111,10 +111,12 @@ jobs:
         working-directory: site
         run: |
           npm run check:all
-          # the footer carries an 11-digit number on all twelve pages (six pairs, D-046): counts only, never the value
+          # the footer carries an 11-digit number on every built page: counts only, never the value
           n=$(grep -rlE '[0-9]{11}' dist --include=index.html | wc -l || true)
           echo "pages with the footer number: $n"
-          test "$n" = 12
+          pages=$(find dist -name index.html | wc -l)
+          echo "built pages: $pages"
+          test "$n" -gt 0 && test "$n" = "$pages"
       - name: Install the key and the pinned host key (after every npm step)
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
