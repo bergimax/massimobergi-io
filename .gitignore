@@ -49,3 +49,8 @@ dist/
 
 # Stale rollback copy (task 006), stays on disk only
 tasks/006-baseline/
+
+# local databases (form-api); never commit
+*.sqlite
+*.sqlite3
+*.db
