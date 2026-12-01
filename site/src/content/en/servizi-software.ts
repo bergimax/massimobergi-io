@@ -1,6 +1,7 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
 import { servizi } from './servizi';
+import { home } from './home';
 
 // English page /en/services/custom-software-development/ (task 026). Same content as the Italian page
 // (src/content/it/servizi-software.ts); the service block and case 2 are the approved Servizi texts.
@@ -20,7 +21,7 @@ export const serviziSoftware: SearchPageContent = {
   },
 
   chrome,
-  structured: { jobTitle: 'IT and AI Consultant' },
+  structured: { jobTitle: 'IT and AI Consultant', areaServed: home.structured.areaServed },
 
   // provisional: h1 and answer-first lead.
   intro: {
@@ -68,7 +69,10 @@ export const serviziSoftware: SearchPageContent = {
       section: {
         id: 'how-i-work',
         title: 'How I work',
-        paragraphs: ['It starts with a free initial call and a proposal with scope, timing and cost.'],
+        paragraphs: [
+          'It starts with a free initial call and a proposal with scope, timing and cost.',
+          'I work in person in Brescia and its province and remotely across Italy.',
+        ],
         links: [{ label: 'The four steps, on the Services page', href: '/en/services/#how-i-work' }],
       },
     },

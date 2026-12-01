@@ -822,7 +822,14 @@ group('search pages: target words in title and h1, WebPage/Service JSON-LD, link
     if (page.isPartOf?.['@id'] !== `${ORIGIN}${HOME_OF[sp.lang]}#website`) fail(`${sp.path}: WebPage isPartOf is ${JSON.stringify(page.isPartOf)}`);
     if (page.about?.['@id'] !== service['@id']) fail(`${sp.path}: WebPage about is not the Service node`);
     if (service.provider?.['@id'] !== `${ORIGIN}/#person`) fail(`${sp.path}: Service provider is not the shared Person @id`);
-    if ('areaServed' in service) fail(`${sp.path}: areaServed without a visible territory sentence`);
+    const territory = sp.lang === 'it' ? 'Lavoro in presenza a Brescia e provincia e da remoto in tutta Italia.' : 'I work in person in Brescia and its province and remotely across Italy.';
+    const isPageB = sp.path.includes('software');
+    if (!isPageB && 'areaServed' in service) fail(`${sp.path}: areaServed on the page without a territory sentence`);
+    if (isPageB) {
+      if (!text.includes(territory)) fail(`${sp.path}: territory sentence missing`);
+      const want = sp.lang === 'it' ? 'Brescia e provincia' : 'Brescia and its province';
+      if (text.includes(territory) && !(Array.isArray(service.areaServed) && service.areaServed.some((a) => a.name === want))) fail(`${sp.path}: areaServed "${want}" missing next to the visible territory sentence`);
+    }
     if (service.url !== `${ORIGIN}${sp.path}`) fail(`${sp.path}: Service url ${service.url}`);
     if (!text.includes(service.name)) fail(`${sp.path}: Service name "${service.name}" is not visible`);
   }

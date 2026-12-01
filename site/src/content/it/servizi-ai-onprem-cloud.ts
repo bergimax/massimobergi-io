@@ -28,7 +28,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
   intro: {
     id: 'intro',
     title: 'AI aziendale: on-premise o cloud?',
-    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia: aiuto le aziende ad avere un assistente AI interno, con tutti i componenti ospitati in proprio, e a decidere se installarlo on-premise o su cloud.',
+    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia: aiuto le aziende ad avere un assistente AI interno, con tutti i componenti ospitati in proprio, e a decidere se installarlo on-premise o su cloud. In un lavoro recente l\'analisi costi-benefici ha portato a un\'installazione su cloud con componenti auto-ospitati.',
   },
 
   sections: [
@@ -50,7 +50,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
       heading: {
         id: 'cosa-faccio',
         title: 'Cosa faccio',
-        intro: 'Il servizio di implementazione AI, con i modelli linguistici eseguiti in locale, come nel caso che trovi qui sotto.',
+        intro: 'Il servizio di implementazione AI, con tutti i componenti ospitati in proprio, come nel caso che trovi qui sotto.',
       },
       item: service,
     },

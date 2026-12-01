@@ -200,3 +200,11 @@ Titles, descriptions, h1, leads and link labels of the four pages (files above);
 - Slugs, copy and priority wait for R-011 (new Decided row for the URL scheme needed; a later slug change means rename plus redirects).
 - Home cards still link to Servizi (Home unchanged).
 - Tester: measure contrast and 320/1280 px; run `html-validate` and `linkinator`; prove the hreflang/parity scripts fail on a scratch `dist/` with a page removed.
+
+## R-011 applied (Q2, Q3, Q4)
+
+- Q2: page A lead (it/en) now ends with the case 1 sentence only (cost-benefit analysis, cloud installation with self-hosted components).
+- Q3: page A "Cosa faccio" intro now says "con tutti i componenti ospitati in proprio" / "with all components self-hosted"; no new definition.
+- Q4: page B "Come lavoro" section has the territory sentence (it as approved; en "I work in person in Brescia and its province and remotely across Italy."). Page B Service JSON-LD has `areaServed` (Home value). `SearchPageJsonLd.astro` emits it only when the content sets it. `check-seo.mjs`: no-areaServed rule only on page A; page B must show the sentence and carry areaServed. `llms.txt` unchanged (3997 bytes).
+- Checks: `npm run build`, `npm run check:all` pass; content greps clean; private-data scan run.
+- Open for the maintainer: the English sentence is a mirrored wording; the existing English Contatti string also has the "Lombardy occasionally" clause, so it could not be reused literally. Q5 and Q7 stay pending.

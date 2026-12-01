@@ -26,7 +26,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
   intro: {
     id: 'intro',
     title: 'AI for companies: on-premise or cloud?',
-    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia: I help companies get an internal AI assistant, with all components self-hosted, and decide whether to install it on-premises or in the cloud.",
+    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia: I help companies get an internal AI assistant, with all components self-hosted, and decide whether to install it on-premises or in the cloud. In a recent project, a cost-benefit analysis led to a cloud installation with self-hosted components.",
   },
 
   sections: [
@@ -48,7 +48,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
       heading: {
         id: 'what-i-do',
         title: 'What I do',
-        intro: 'The AI implementation service, with the language models running locally, as in the case below.',
+        intro: 'The AI implementation service, with all components self-hosted, as in the case below.',
       },
       item: service,
     },

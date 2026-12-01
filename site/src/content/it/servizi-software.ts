@@ -1,6 +1,7 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
 import { servizi } from './servizi';
+import { home } from './home';
 
 // Italian page /servizi/sviluppo-software-su-misura/ (task 026). Search target (D-037): "sviluppo software su misura Brescia".
 // The service block (D-021, D-033, D-044) and case 2 (D-030) are the approved Servizi texts, reused unchanged.
@@ -21,7 +22,7 @@ export const serviziSoftware: SearchPageContent = {
   },
 
   chrome,
-  structured: { jobTitle: 'Consulente IT e AI' },
+  structured: { jobTitle: 'Consulente IT e AI', areaServed: home.structured.areaServed },
 
   // provisional: h1 and answer-first lead.
   intro: {
@@ -69,7 +70,10 @@ export const serviziSoftware: SearchPageContent = {
       section: {
         id: 'come-lavoro',
         title: 'Come lavoro',
-        paragraphs: ['Si parte da una chiamata iniziale gratuita e da una proposta con scopo, tempi e costo.'],
+        paragraphs: [
+          'Si parte da una chiamata iniziale gratuita e da una proposta con scopo, tempi e costo.',
+          'Lavoro in presenza a Brescia e provincia e da remoto in tutta Italia.',
+        ],
         links: [{ label: 'I quattro passi, nella pagina Servizi', href: '/servizi/#come-lavoro' }],
       },
     },

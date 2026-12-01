@@ -350,6 +350,8 @@ export interface SearchPageContent {
   chrome: Chrome;
   structured: {
     jobTitle: string;
+    /** Only when the page shows a territory sentence. */
+    areaServed?: { type: 'AdministrativeArea' | 'Country'; name: string }[];
   };
   /** The h1 and the answer-first lead. */
   intro: PageIntro;

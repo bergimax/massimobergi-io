@@ -11,8 +11,8 @@ interface Props {
 }
 
 // Structured data of a search page (task 026): WebPage about the one Service, the minimal Person (shared @id) and that
-// Service. Name and description come from the visible service block. No offers, no price, no image, no areaServed (no
-// territory sentence on the page, R-010 Q5), no FAQ (the page has none).
+// Service. Name and description come from the visible service block. No offers, no price, no image, areaServed only on the page that
+// shows a territory sentence (R-011 Q4), no FAQ (the page has none).
 const { content, url, homePath } = Astro.props;
 const personId = `${site.origin}/#person`;
 const serviceId = `${url}#service`;
@@ -46,6 +46,9 @@ const graph = {
       description: [item.include, ...(item.includeList ?? []), item.delivery].join(' '),
       url,
       provider: { '@id': personId },
+      ...(content.structured.areaServed
+        ? { areaServed: content.structured.areaServed.map((a) => ({ '@type': a.type, name: a.name })) }
+        : {}),
     },
   ],
 };
