@@ -1,5 +1,6 @@
 import type { FormazioneContent, ProgrammeCard } from '../types';
 import { site } from '../site';
+import { contactFormLive } from '../features';
 import { chrome } from './chrome';
 import { programmeCore, programmeLabels } from './programmes';
 
@@ -12,9 +13,11 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 // "Richiedi questo programma": works without the contact form (mailto, public email,
 // programme in the subject). It becomes a link to the form once the form exists.
-const requestLink = (name: string) => ({
+const requestLink = (id: string, name: string) => ({
   label: 'Richiedi questo programma',
-  href: `mailto:${site.email}?subject=${encodeURIComponent(`Richiesta programma: ${name}`)}`,
+  href: contactFormLive
+    ? `/contatti/?tipo=formazione&programma=${id}`
+    : `mailto:${site.email}?subject=${encodeURIComponent(`Richiesta programma: ${name}`)}`,
 });
 
 const programme = (
@@ -32,7 +35,7 @@ const programme = (
     duration: core.duration,
     startLabel: programmeLabels.start,
     start: capitalise(core.start),
-    request: requestLink(core.name),
+    request: requestLink(core.id, core.name),
     requestAriaLabel: `Richiedi questo programma: ${core.name}`,
   };
 };
@@ -166,7 +169,7 @@ export const formazione: FormazioneContent = {
     title: 'Richiedi il programma e il preventivo',
     intro:
       "Scrivimi quale programma ti interessa e se sei una scuola o un'azienda. La prima chiamata è gratuita e ti rispondo entro 24 ore lavorative.",
-    cta: { label: 'Richiedi il programma e il preventivo', href: '/contatti/' },
+    cta: { label: 'Richiedi il programma e il preventivo', href: contactFormLive ? '/contatti/?tipo=formazione' : '/contatti/' },
     emailLead: 'Oppure scrivimi qui:',
   },
 

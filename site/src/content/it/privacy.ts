@@ -66,6 +66,7 @@ export const privacy: PrivacyContent = {
           type: 'p',
           parts: [
             "Per difendere il modulo dallo spam c'è un campo trappola che le persone non vedono (un honeypot) e un limite di richieste per indirizzo IP (l'indirizzo con cui il tuo dispositivo si collega a Internet).",
+            ' Per il limite non conservo il tuo indirizzo IP in chiaro: tengo solo una versione codificata (un hash con "sale", da cui non si risale all\'indirizzo) insieme all\'ora della richiesta, e la cancello dopo 24 ore.',
           ],
         },
         {

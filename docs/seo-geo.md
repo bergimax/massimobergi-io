@@ -49,7 +49,10 @@ systems.
   images with width/height, Core Web Vitals in the "good" range. Check with Lighthouse
   when available.
 - Security headers stay as configured in Caddy; do not add tracking scripts that need a
-  cookie banner.
+  cookie banner. The single permitted third-party script is Umami (D-019): `defer`, from
+  `stats.massimobergi.io`, no cookies, emitted only when `analyticsLive` is true in
+  `site/src/content/features.ts`; the Contatti pages also carry one small inline form script
+  when `contactFormLive` is true. `check:seo` enforces both.
 
 **On-page**
 - One `<h1>` per page; logical `h2`/`h3`; title ≤ ~60 chars, meta description ≤ ~155

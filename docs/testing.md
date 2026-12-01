@@ -14,6 +14,20 @@ build output (`site/dist/`, after `npm run build`) and, after publishing, on the
 | Facts | Only *Confermato*, public values; no prices; no "Ingegnere"/"Ing." | See below |
 | Private data | No tax identifiers, PEC, phone or street address in files | `bash ops/check-private-data.sh --tracked` (tracked files; run before every commit; also the first CI step) |
 
+## Server services (task 030; run locally, no VPS)
+
+```bash
+cd form-api && python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q && .venv/bin/ruff check .       # 50 tests, no network
+cd .. && bash ops/install/test-install.sh                      # install script against a fake root with stub binaries (bash -n, shellcheck via local binary or docker, dry run, apply twice, Caddy restore, rollback)
+(cd ops/umami && POSTGRES_PASSWORD=x APP_SECRET=y docker compose config -q)
+(cd ops/uptime-kuma && docker compose config -q)
+systemd-analyze verify --man=no ops/form-api/*.service ops/form-api/*.timer   # only "command not executable" for paths that exist on the VPS is expected
+```
+
+`caddy validate` of `ops/caddy/` (snippet, production block, stats block concatenated in one file): `docker run --rm -v <dir>:/c:ro caddy:2 caddy validate --config /c/Caddyfile`.
+The site checks run in **both flag states**: the committed one (`npm run build && npm run check:all`) and the form-and-analytics-live one, `PUBLIC_FEATURES_TEST=live npm run build && PUBLIC_FEATURES_TEST=live npm run check:all` (local only, never in CI or in the deploy; it uses a dummy website ID). The `check:seo` group "form and analytics flags" compares `dist/` with `src/content/features.ts`: a feature that is off leaves no `<form`, no `api/contact`, no `stats.massimobergi.io` link or script (the Privacy pages name the host as plain text), and a feature that is on is complete (six D-036 fields plus consent and honeypot with the same structure in both languages, consent label linking to Privacy, one deferred Umami script, form script inline, under 3 KB, only on the two Contatti pages, no cookie or web storage).
+
 ## Content checks (run on `site/dist/`)
 
 ```bash
@@ -21,6 +35,7 @@ grep -rniE 'ingegnere|\bing\.' site/dist/        # forbidden title: expect no ou
 grep -rniE '€|\beuros?\b|prezz|\bprice' site/dist/ # prices are not public: expect no output (word boundary so that "europea"/"European" does not match)
 grep -rniE 'DA COMPILARE|ipotesi' site/dist/ # placeholders from the facts sheet: expect no output
 grep -rniE 'attestat|certificat' site/dist/ # D-041: expect only the Chi sono certifications label ("Certificazioni principali" / "Main certifications": the maintainer's own third-party certifications)
+grep -rniE '<form|api/contact' site/dist/   # committed flags (false): expect no output
 grep -rnoiE '.{0,20}engineer.{0,20}' site/dist/ # expect only "Computer Engineering" and the case role "AI Engineer", never a title for the person
 ```
 

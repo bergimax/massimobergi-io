@@ -66,6 +66,7 @@ export const privacy: PrivacyContent = {
           type: 'p',
           parts: [
             'To protect the form from spam there is a decoy field that people cannot see (a honeypot) and a limit on requests per IP address (the address your device uses to connect to the internet).',
+            ' For the limit I do not keep your IP address as it is: I only store a coded version of it (a salted hash, which cannot be turned back into the address) together with the time of the request, and I delete it after 24 hours.',
           ],
         },
         {

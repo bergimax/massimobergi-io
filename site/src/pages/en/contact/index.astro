@@ -2,8 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import Contact from '../../../components/Contact.astro';
+import ContactForm from '../../../components/ContactForm.astro';
 import ContattiJsonLd from '../../../components/ContattiJsonLd.astro';
 import { contatti as c } from '../../../content/en/contatti';
+import { contactFormLive } from '../../../content/features';
 import { site } from '../../../content/site';
 
 // English page /en/contact/; its alternate is /contatti/ (D-047). Italian is the x-default (D-012).
@@ -23,5 +25,6 @@ const path = '/en/contact/';
 >
   <ContattiJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/en/" />
   <PageIntro content={c.intro} />
+  {contactFormLive && <ContactForm content={c.form} privacyHref="/en/privacy/" />}
   <Contact content={c.contact} label="Contact details" />
 </BaseLayout>

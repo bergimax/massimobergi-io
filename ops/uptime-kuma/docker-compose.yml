@@ -1,0 +1,17 @@
+# Uptime Kuma (monitoring, AD-008). Installed to /opt/uptime-kuma by ops/install.
+# Reached only through an SSH tunnel; no subdomain, no DNS. No secrets in this file: the
+# notification SMTP password is typed by the maintainer in the Kuma web interface.
+# Image checked on 2026-12-01 (task 030, A9).
+name: uptime-kuma
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.13
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - kuma-data:/app/data
+
+volumes:
+  kuma-data:
