@@ -79,7 +79,8 @@ export const serviziAiOnPremCloud: SearchPageContent = {
         id: 'next',
         title: 'Where to go next',
         paragraphs: [
-          'If your team wants to learn to use local models for confidential data, costs and risks included, there is the Advanced AI training programme.',
+          'If your team wants to learn to use local models for confidential data, there is the Advanced AI training programme.',
+          'The programme also teaches how to assess the costs and risks of AI.',
         ],
         links: [
           { label: 'Training: Advanced AI', href: '/en/training/#advanced-ai' },

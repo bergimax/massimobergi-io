@@ -208,3 +208,11 @@ Titles, descriptions, h1, leads and link labels of the four pages (files above);
 - Q4: page B "Come lavoro" section has the territory sentence (it as approved; en "I work in person in Brescia and its province and remotely across Italy."). Page B Service JSON-LD has `areaServed` (Home value). `SearchPageJsonLd.astro` emits it only when the content sets it. `check-seo.mjs`: no-areaServed rule only on page A; page B must show the sentence and carry areaServed. `llms.txt` unchanged (3997 bytes).
 - Checks: `npm run build`, `npm run check:all` pass; content greps clean; private-data scan run.
 - Open for the maintainer: the English sentence is a mirrored wording; the existing English Contatti string also has the "Lombardy occasionally" clause, so it could not be reused literally. Q5 and Q7 stay pending.
+
+## R-011 Q7 applied
+
+- English page A: body and h2 already used "on-premises"; title, h1, meta description, slug and id keep "on-premise" (the slug-matching target term, D-037, also required by check-seo `words`). Nothing else to change.
+- "Continua da qui" / "Where to go next": split into two items: local models for confidential data, and costs and risks of AI (it and en).
+- `site/public/llms.txt`: Formazione line now "online e/o in presenza (in presenza sempre presso la sede del cliente o della scuola)" and the English mirror. To stay under 4000 bytes (now 3988) shortened two clauses without dropping a fact: "AI interna all'azienda" -> "AI interna" (Italian page A line) and "email pubblica e profili LinkedIn e GitHub" -> "email pubblica, LinkedIn e GitHub" (and the English mirror).
+- `site/scripts/check-seo.mjs`: removed the unused `baseKey`, `tp` and the unused `v` parameter (renamed in the nested walk).
+- Checks: build, `check:all` (0 errors, 0 warnings), content greps, xmllint, private-data scan: all clean.

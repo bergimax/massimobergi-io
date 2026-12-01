@@ -8,11 +8,11 @@
 
 - [Home](https://massimobergi.io/): chi è Massimo Bergi e cosa fa: AI, formazione, IT e software.
 - [Servizi](https://massimobergi.io/servizi/): i tre servizi (implementazione AI, assistenza e consulenza IT, sviluppo software su misura), come lavora e casi descritti senza nomi di clienti. La prima chiamata è gratuita.
-- [AI aziendale, on-premise o cloud](https://massimobergi.io/servizi/ai-aziendale-on-premise-o-cloud/): AI interna all'azienda, on-premise o cloud.
+- [AI aziendale, on-premise o cloud](https://massimobergi.io/servizi/ai-aziendale-on-premise-o-cloud/): AI interna, on-premise o cloud.
 - [Sviluppo software su misura](https://massimobergi.io/servizi/sviluppo-software-su-misura/): automazioni, applicazioni, web app e dashboard.
-- [Formazione](https://massimobergi.io/formazione/): quattro programmi per scuole e aziende (Informatica di base, Sicurezza informatica di base, AI base, AI avanzata), online e/o in presenza, sempre presso la sede del cliente o della scuola; materiali inclusi. I corsi si tengono in italiano, in inglese su richiesta.
+- [Formazione](https://massimobergi.io/formazione/): quattro programmi per scuole e aziende (Informatica di base, Sicurezza informatica di base, AI base, AI avanzata), online e/o in presenza (in presenza sempre presso la sede del cliente o della scuola); materiali inclusi. I corsi si tengono in italiano, in inglese su richiesta.
 - [Chi sono](https://massimobergi.io/chi-sono/): competenze e studi: Ingegneria informatica (laurea magistrale). Parla italiano (madrelingua), inglese (professionale) e spagnolo (elementare).
-- [Contatti](https://massimobergi.io/contatti/): email pubblica e profili LinkedIn e GitHub. Risposta entro 24 ore lavorative.
+- [Contatti](https://massimobergi.io/contatti/): email pubblica, LinkedIn e GitHub. Risposta entro 24 ore lavorative.
 
 ## Informazioni legali (italiano)
 
@@ -24,9 +24,9 @@
 - [Services](https://massimobergi.io/en/services/): the three services (AI implementation, IT support and consulting, custom software development), how he works and projects described without client names. The first call is free.
 - [AI for companies, on-premise or cloud](https://massimobergi.io/en/services/on-premise-or-cloud-ai/): in-house AI, on-premise or cloud.
 - [Custom software development](https://massimobergi.io/en/services/custom-software-development/): automations, applications, web apps and dashboards.
-- [Training](https://massimobergi.io/en/training/): four programmes for schools and companies (Basic IT skills, Cybersecurity basics, AI basics, Advanced AI), online and/or in person, always at the client's or school's premises; materials included. Courses are taught in Italian, in English on request.
+- [Training](https://massimobergi.io/en/training/): four programmes for schools and companies (Basic IT skills, Cybersecurity basics, AI basics, Advanced AI), online and/or in person (in person always at the client's or school's premises); materials included. Courses are taught in Italian, in English on request.
 - [About](https://massimobergi.io/en/about/): skills and education: Computer Engineering (master's degree). He speaks Italian (native), English (professional) and Spanish (elementary).
-- [Contact](https://massimobergi.io/en/contact/): public email and LinkedIn and GitHub profiles. He replies within 24 working hours.
+- [Contact](https://massimobergi.io/en/contact/): public email, LinkedIn and GitHub. He replies within 24 working hours.
 
 ## Legal information (English)
 

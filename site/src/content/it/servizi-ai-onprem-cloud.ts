@@ -81,7 +81,8 @@ export const serviziAiOnPremCloud: SearchPageContent = {
         id: 'continua',
         title: 'Continua da qui',
         paragraphs: [
-          'Se il tuo team vuole imparare a usare modelli locali per dati riservati, costi e rischi compresi, c\'è il programma di formazione AI avanzata.',
+          'Se il tuo team vuole imparare a usare modelli locali per dati riservati, c\'è il programma di formazione AI avanzata.',
+          'Il programma insegna anche a valutare costi e rischi dell\'AI.',
         ],
         links: [
           { label: 'Formazione: AI avanzata', href: '/formazione/#ai-avanzata' },

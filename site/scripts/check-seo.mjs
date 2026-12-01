@@ -730,7 +730,6 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
     let ld;
     try { ld = JSON.parse(scripts[0]); } catch (e) { fail(`${path}: JSON-LD does not parse (${e.message})`); continue; }
     const nodes = ld['@graph'] ?? [];
-    const baseKey = lang === 'en' ? path.replace(/^\/en/, '') : path;
     const itPath = PAGE_PAIRS.find(([a, b]) => a === path || b === path)?.[0] ?? path;
     if (itPath !== '/privacy/') {
       const want = wantTypes[itPath] ?? [];
@@ -755,8 +754,8 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
     }
     for (const v of mustShow) if (!text.includes(v)) fail(`${path}: JSON-LD value "${String(v).slice(0, 50)}" is not visible on the page`);
     // forbidden keys
-    const walkKeys = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walkKeys(x, f)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { f(k, v); walkKeys(v, f); } };
-    walkKeys(ld, (k, v) => {
+    const walkKeys = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walkKeys(x, f)); else if (o && typeof o === 'object') for (const [k, x] of Object.entries(o)) { f(k, x); walkKeys(x, f); } };
+    walkKeys(ld, (k) => {
       if (['offers', 'price', 'priceRange', 'priceCurrency', 'image', 'email', 'telephone', 'faxNumber'].includes(k)) fail(`${path}: JSON-LD key "${k}"`);
       if (k === 'address' && itPath !== '/') fail(`${path}: a postal address in the JSON-LD outside the Home`);
     });
@@ -766,7 +765,6 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
       if (k !== 'url' && k !== '@id' || typeof v !== 'string' || !v.startsWith(ORIGIN)) return;
       const [target, frag] = v.split('#');
       if (k === '@id' && !frag) return;
-      const tp = target === ORIGIN || target === `${ORIGIN}/` ? (frag ? undefined : pages[`${ORIGIN}/`]) : pages[target];
       const isPersonId = v === `${ORIGIN}/#person`;
       if (isPersonId) return;
       if (k === 'url' && !pages[target.endsWith('/') ? target : `${target}/`]) fail(`${path}: JSON-LD url ${v} does not resolve to a built page`);
