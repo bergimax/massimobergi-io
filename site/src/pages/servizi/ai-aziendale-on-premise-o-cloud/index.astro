@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SearchPageBody from '../../../components/SearchPageBody.astro';
+import SearchPageJsonLd from '../../../components/SearchPageJsonLd.astro';
+import { serviziAiOnPremCloud as c } from '../../../content/it/servizi-ai-onprem-cloud';
+import { site } from '../../../content/site';
+
+// Search page under Servizi (task 026); its alternate is /en/services/on-premise-or-cloud-ai/. Italian is the x-default (D-012). Servizi is the parent menu item.
+const path = '/servizi/ai-aziendale-on-premise-o-cloud/';
+---
+
+<BaseLayout
+  lang={c.lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  ogLocale={c.meta.ogLocale}
+  chrome={c.chrome}
+  alternates={[{ lang: 'en', path: '/en/services/on-premise-or-cloud-ai/' }]}
+  parentPath="/servizi/"
+>
+  <SearchPageJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/" />
+  <SearchPageBody content={c} />
+</BaseLayout>

@@ -1,4 +1,4 @@
-// Structure parity and digit multiset of the six Italian/English page pairs, on the text of <main> (task 010; Node port of
+// Structure parity and digit multiset of the eight Italian/English page pairs, on the text of <main> (task 010; Node port of
 // the reviewed scripts of tasks 008 and 011). Node built-ins only; no dependency; read-only.
 // Run after `npm run build`:  npm run check:parity   (or: node scripts/check-parity.mjs [site-root] [--dist <dir>])
 // Per pair: counts of h1 h2 h3 section ol ul li p a dl dt dd time; the element-and-class skeleton; the heading levels; the
@@ -11,6 +11,8 @@ import { join } from 'node:path';
 const PAIRS = [
   ['index.html', 'en/index.html'],
   ['servizi/index.html', 'en/services/index.html'],
+  ['servizi/ai-aziendale-on-premise-o-cloud/index.html', 'en/services/on-premise-or-cloud-ai/index.html'],
+  ['servizi/sviluppo-software-su-misura/index.html', 'en/services/custom-software-development/index.html'],
   ['formazione/index.html', 'en/training/index.html'],
   ['chi-sono/index.html', 'en/about/index.html'],
   ['contatti/index.html', 'en/contact/index.html'],
@@ -39,7 +41,7 @@ run('check:parity', () => {
     return mainOf(readText(path), path);
   };
   let total = 0;
-  const mains = PAIRS.map(([A, B]) => [load(A), load(B)]); // read all twelve pages first: a page that cannot be read stops the script before any output
+  const mains = PAIRS.map(([A, B]) => [load(A), load(B)]); // read all sixteen pages first: a page that cannot be read stops the script before any output
   PAIRS.forEach(([A, B], idx) => {
     const [a, b] = mains[idx];
     let bad = 0;

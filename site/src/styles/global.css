@@ -703,3 +703,24 @@ main > section + section {
   min-height: 2.75rem;
   font-weight: 600;
 }
+
+/* Search pages under Servizi (task 026) */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.link-list {
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.card .more {
+  margin-top: 1rem;
+}

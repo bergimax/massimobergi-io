@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SearchPageBody from '../../../../components/SearchPageBody.astro';
+import SearchPageJsonLd from '../../../../components/SearchPageJsonLd.astro';
+import { serviziSoftware as c } from '../../../../content/en/servizi-software';
+import { site } from '../../../../content/site';
+
+// Search page under Servizi (task 026); its alternate is /servizi/sviluppo-software-su-misura/. Italian is the x-default (D-012). Servizi is the parent menu item.
+const path = '/en/services/custom-software-development/';
+---
+
+<BaseLayout
+  lang={c.lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  ogLocale={c.meta.ogLocale}
+  chrome={c.chrome}
+  alternates={[{ lang: 'it', path: '/servizi/sviluppo-software-su-misura/' }]}
+  xDefaultPath="/servizi/sviluppo-software-su-misura/"
+  homePath="/en/"
+  parentPath="/en/services/"
+>
+  <SearchPageJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/en/" />
+  <SearchPageBody content={c} />
+</BaseLayout>

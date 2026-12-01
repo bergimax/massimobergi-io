@@ -20,9 +20,11 @@ interface Props {
   xDefaultPath?: string;
   /** Home of this language (brand link). */
   homePath?: string;
+  /** Menu page of the parent section, for child pages that are not menu items (task 026). */
+  parentPath?: string;
 }
 
-const { lang, title, description, path, ogLocale, chrome, alternates = [], xDefaultPath = path, homePath = '/' } = Astro.props;
+const { lang, title, description, path, ogLocale, chrome, alternates = [], xDefaultPath = path, homePath = '/', parentPath } = Astro.props;
 const canonical = new URL(path, site.origin).href;
 const abs = (p: string) => new URL(p, site.origin).href;
 const ogImage = abs(site.ogImage.path);
@@ -68,7 +70,7 @@ const ogImage = abs(site.ogImage.path);
   </head>
   <body>
     <a class="skip-link" href="#main">{chrome.skipLink}</a>
-    <Header chrome={chrome} lang={lang} currentPath={path} homePath={homePath} alternates={alternates} />
+    <Header chrome={chrome} lang={lang} currentPath={path} homePath={homePath} alternates={alternates} parentPath={parentPath} />
     <main id="main">
       <slot />
     </main>

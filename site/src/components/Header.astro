@@ -17,9 +17,11 @@ interface Props {
   /** Path of the Home of this language (brand link). */
   homePath?: string;
   alternates?: Alternate[];
+  /** Menu page that is the parent section of the current page (task 026): shown with aria-current="true". */
+  parentPath?: string;
 }
 
-const { chrome, lang, currentPath, homePath = '/', alternates = [] } = Astro.props;
+const { chrome, lang, currentPath, homePath = '/', alternates = [], parentPath } = Astro.props;
 const onHome = currentPath === homePath;
 const brandLabel = onHome ? chrome.brandLabel : chrome.brandHomeLabel;
 // Switcher items in a fixed order (Italian first), so the two names never swap places.
@@ -41,7 +43,7 @@ const switcherItems = (Object.keys(languages) as Lang[])
           {
             chrome.nav.map((item) => (
               <li>
-                <a href={item.page} aria-current={item.page === currentPath ? 'page' : undefined}>
+                <a href={item.page} aria-current={item.page === currentPath ? 'page' : item.page === parentPath ? 'true' : undefined}>
                   {item.label}
                 </a>
               </li>

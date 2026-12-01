@@ -1,0 +1,47 @@
+---
+import type { SearchPageContent } from '../content/types';
+import PageIntro from './PageIntro.astro';
+import Services from './Services.astro';
+import Cases from './Cases.astro';
+import RequestCta from './RequestCta.astro';
+
+interface Props {
+  content: SearchPageContent;
+}
+
+// Body of the two search pages under Servizi (task 026): lead, sections in the order of the content file, call to action.
+// One h1 (the lead), one h2 per section.
+const { content } = Astro.props;
+---
+
+<PageIntro content={content.intro} />
+{
+  content.sections.map((s) => {
+    if (s.kind === 'service') return <Services content={{ ...s.heading, items: [s.item] }} />;
+    if (s.kind === 'case') return <Cases content={s.cases} />;
+    return (
+      <section id={s.section.id} aria-labelledby={`${s.section.id}-title`}>
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id={`${s.section.id}-title`}>{s.section.title}</h2>
+          </div>
+          <div class="prose">
+            {s.section.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {s.section.links && (
+              <ul class="link-list">
+                {s.section.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  })
+}
+<RequestCta content={content.request} />

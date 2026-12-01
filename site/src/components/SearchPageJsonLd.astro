@@ -1,0 +1,58 @@
+---
+import type { SearchPageContent } from '../content/types';
+import { site } from '../content/site';
+
+interface Props {
+  content: SearchPageContent;
+  /** Absolute canonical URL of the page. */
+  url: string;
+  /** Path of the Home of this language, with trailing slash (its WebSite node is `<home>#website`). */
+  homePath: string;
+}
+
+// Structured data of a search page (task 026): WebPage about the one Service, the minimal Person (shared @id) and that
+// Service. Name and description come from the visible service block. No offers, no price, no image, areaServed only on the page that
+// shows a territory sentence (R-011 Q4), no FAQ (the page has none).
+const { content, url, homePath } = Astro.props;
+const personId = `${site.origin}/#person`;
+const serviceId = `${url}#service`;
+const block = content.sections.find((s) => s.kind === 'service');
+if (!block || block.kind !== 'service') throw new Error('SearchPageJsonLd: the page has no service section');
+const item = block.item;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: content.intro.title,
+      inLanguage: content.lang,
+      isPartOf: { '@id': `${site.origin}${homePath}#website` },
+      about: { '@id': serviceId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      jobTitle: content.structured.jobTitle,
+      url: `${site.origin}${homePath}`,
+    },
+    {
+      '@type': 'Service',
+      '@id': serviceId,
+      name: item.name,
+      description: [item.include, ...(item.includeList ?? []), item.delivery].join(' '),
+      url,
+      provider: { '@id': personId },
+      ...(content.structured.areaServed
+        ? { areaServed: content.structured.areaServed.map((a) => ({ '@type': a.type, name: a.name })) }
+        : {}),
+    },
+  ],
+};
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />
