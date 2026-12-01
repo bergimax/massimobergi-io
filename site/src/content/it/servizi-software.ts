@@ -6,7 +6,7 @@ import { home } from './home';
 // Italian page /servizi/sviluppo-software-su-misura/ (task 026). Search target (D-037): "sviluppo software su misura Brescia".
 // The service block (D-021, D-033, D-044) and case 2 (D-030) are the approved Servizi texts, reused unchanged.
 // Everything else is new copy marked `provisional` (D-040) and waits for the review R-011.
-// No territory sentence beyond the lead (so no areaServed in the JSON-LD), no technology outside D-021.
+// Territory sentence in "Come lavoro" (R-011 Q4), so areaServed is in the JSON-LD; no technology outside D-021.
 
 const { link: _link, ...service }: ServiceItem = servizi.services.items[2];
 
