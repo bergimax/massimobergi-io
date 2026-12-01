@@ -30,11 +30,11 @@ session at the end of the queue; nothing is published before it.
 | 020d | Close-out: preview.caddy aligned, AD-009, docs and task 020 closed (`task/020d-closeout`) | ops | ready-for-review | PR to `main`, the maintainer merges |
 | 022 | Multi-page structure: light Home + Servizi, Chi sono, Contatti (D-046, D-047; `tasks/022-multipage-structure.md`) | build | done (published 2026-12-01) | PR #4 merged; Tester PASS, SEO, GEO, Reviewer (only blocker was the missing Tester report, now recorded); provisional copy in R-010; the Umami task was renumbered 025 |
 | R-010 | Review: multipage provisional copy and decisions (`tasks/R-010-review-multipage.md`) | review | answered | maintainer answered 7/7 in chat; Q7 applied in PR #4; Q6 opens a new task (two search pages), not started |
-| 026 | Two search pages: "AI aziendale on-premise o cloud" and "sviluppo software su misura Brescia" (`tasks/026-search-pages.md`; IT+EN, D-046/D-047 structure) | build | in-progress | Planner done; implementer works on the Planner's provisional recommendations (nested slugs, no pros/cons guide, Home unchanged); copy, slugs and Servizi links wait in R-011; not published without approval |
+| 026 | Two search pages (`tasks/026-search-pages.md`; IT+EN, D-048) | build | done (published 2026-12-01) | PR #7; Tester PASS x2, SEO, GEO, Reviewer APPROVE; 16 pages live; Q5 (thin/duplicate content) to watch in Search Console |
 | 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | planned, not started | needs the maintainer (VPS, secrets, Gmail app password) |
 | 025 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | planned, not started | needs the maintainer (DNS, secrets) |
 | 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | planned, not started | needs the maintainer (VPS, secrets) |
-| 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | planned, not started | needs the maintainer (DNS) |
+| 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | in-progress | Google TXT live in DNS 2026-12-01; maintainer verifies and submits the sitemap; Bing method to confirm |
 | R-009 | Final end check: remaining copy and design decisions after 009-017, then the single publish approval (`tasks/R-009-final-end-check.md`) | review | decided (fix 019) | |
 | R-001 | Review: Home copy and provisional choices (`tasks/R-001-review-home-it.md`) | review | decided (fix 011) | |
 | R-002 | Review: Formazione copy and provisional choices (`tasks/R-002-review-formazione-it.md`) | review | decided (fix 012) | |
@@ -43,10 +43,10 @@ session at the end of the queue; nothing is published before it.
 | R-007 | Review: English Formazione copy, provisional choices and publish gates (`tasks/R-007-review-english-formazione.md`) | review | decided (fix 015) | |
 | R-008 | Review: English Privacy copy, provisional choices and publish gates (`tasks/R-008-review-english-privacy.md`) | review | decided (fix 016) | |
 | R-005 | Review: sitemap, robots, llms.txt copy, favicons, deploy checks (`tasks/R-005-review-sitemap-llms.md`) | review | decided (fix 017) | |
-| R-011 | Review: search pages copy, slugs, Servizi links, `llms.txt` lines (to be written when 026 is implemented) | review | planned | the six questions listed in `tasks/026-search-pages.md` |
+| R-011 | Review: search pages copy, slugs, links (`tasks/R-011-review-search-pages.md`) | review | answered | Q1-Q4, Q5, Q7 answered in chat and applied |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
-**Published 2026-12-01:** PR #4 and #6 merged, production run green, 12 pages live (fix: footer count 6 -> 12 in `deploy.yml`). Next steps below are renumbered from there.
+**Published 2026-12-01:** PR #4, #6, #7 and #8 merged, 16 pages live (the footer-count check in `deploy.yml` now follows the built page count). Next steps below are renumbered from there.
 
 **Next steps (saved 2026-11-30, end of day; step 1 done):**
 1. PR #4 (task/022-multipage, commit fd41d83): check the CI on the last commit, look at the preview (Contatti without the second title), then the maintainer approves the merge; the merge creates a production run waiting for approval.
