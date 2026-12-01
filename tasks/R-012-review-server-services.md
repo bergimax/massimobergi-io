@@ -1,6 +1,6 @@
 # R-012 Review: server services (task 030), decisions
 Type: review
-Status: partly answered (maintainer, chat 2026-12-01: "procedi con le impostazioni consigliate")
+Status: answered except A4 (maintainer, chat 2026-12-01: "procedi con le impostazioni consigliate")
 Task: tasks/030-server-services.md (branch `task/030-server-services`)
 
 ## Answers (the Planner's recommendations, provisional per D-040)
@@ -16,9 +16,12 @@ Task: tasks/030-server-services.md (branch `task/030-server-services`)
 - Q1 Privacy already live: accepted until go-live; gap recorded.
 - Q5 Retention timer: silent, no email.
 
-## Still open (maintainer)
-- Q2 Gmail app password: confirm it is created only for this purpose and can be revoked.
-- Q3 Hostinger backup/snapshot included and tested (needed before the go-live approval).
-- Q4 Umami statistics retention (recommendation: state what Umami stores, keep it, unless a limit is wanted).
-- Q6 Uptime Kuma recipient and hours (set in its interface).
+## Confirmed (maintainer, chat 2026-12-01: "confermo tutto")
+- Q2 Gmail app password: created only for this purpose, revocable at any time.
+- Q3 Hostinger backup/snapshot: confirmed by the maintainer; the install runbook still asks for a snapshot before `--apply`.
+- Q4 Umami retention: no value given, so the Planner's recommendation applies: the Privacy page states what Umami actually stores and no limit is set; a limit in months can be added on request.
+- Q6 Uptime Kuma recipient and hours: set by the maintainer in its interface.
+
+## Still open
+- A4 Privacy edits: the implementer proposes the text with the real values; the maintainer approves before go-live.
 - Gates (blocked for agents): DNS `A` for `stats`, secrets, running the install script with `sudo`, merge and the two production approvals.
