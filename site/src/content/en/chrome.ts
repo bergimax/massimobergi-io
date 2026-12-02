@@ -7,6 +7,9 @@ export const chrome: Chrome = {
   skipLink: 'Skip to content',
   // provisional (D-040): the old label "Page sections" is no longer true, the menu now lists pages.
   navLabel: 'Main menu',
+  // provisional (D-040): side menu texts
+  menuButtonLabel: 'Menu',
+  menuCloseLabel: 'Close the menu',
   brandLabel: 'Massimo Bergi, top of page',
   brandHomeLabel: 'Massimo Bergi, back to home',
   nav: [

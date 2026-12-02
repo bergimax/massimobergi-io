@@ -195,6 +195,109 @@ a:hover {
   outline-offset: -1px;
 }
 
+/* Side menu (decision D-049): a left drawer built on the native popover (Escape, outside click and
+   focus handled by the browser, no JavaScript). Browsers without popover support keep the plain
+   inline list and never see the button. */
+.menu-button,
+.menu-close {
+  display: none;
+}
+
+@supports selector(:popover-open) {
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .menu-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .site-nav[popover] {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(19rem, 86vw);
+    height: 100dvh;
+    margin: 0;
+    padding: 1rem 1.25rem 2rem;
+    overflow-y: auto;
+    background: var(--bg);
+    color: var(--text);
+    border: 0;
+    border-right: 1px solid var(--border);
+    box-shadow: 0 0 2rem rgb(0 0 0 / 0.25);
+  }
+
+  .site-nav[popover]::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .site-nav[popover] ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .site-nav[popover] a {
+    width: 100%;
+    padding-inline: 0.5rem;
+    font-size: 1.125rem;
+    color: var(--text);
+  }
+
+  .menu-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menu-close:hover {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(:popover-open) {
+    .site-nav[popover] {
+      transform: translateX(-100%);
+      transition:
+        transform 0.22s ease-out,
+        overlay 0.22s allow-discrete,
+        display 0.22s allow-discrete;
+    }
+
+    .site-nav[popover]:popover-open {
+      transform: translateX(0);
+    }
+
+    @starting-style {
+      .site-nav[popover]:popover-open {
+        transform: translateX(-100%);
+      }
+    }
+  }
+}
+
 .header-tools {
   display: flex;
   flex-wrap: wrap;
@@ -276,6 +379,105 @@ main > section + section {
   margin-top: 1.5rem;
   max-width: var(--measure);
   font-size: 1.1875rem;
+}
+
+/* Illustrations (decision D-050) */
+.illustration {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.illustration-icon {
+  width: 3.5rem;
+  color: var(--accent);
+}
+
+.ill-icon-fill {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.ill-icon-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ill-icon-dot {
+  fill: currentColor;
+}
+
+.ill-icon-line-light {
+  stroke: var(--bg);
+}
+
+.illustration-hero {
+  width: 100%;
+  color: var(--accent);
+}
+
+.ill-panel {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.ill-window {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.illustration-hero .ill-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.ill-dot,
+.ill-core {
+  fill: currentColor;
+}
+
+.ill-core-ring {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.ill-core-dot {
+  fill: var(--bg);
+}
+
+.ill-core-line {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.hero-art {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-art {
+    display: block;
+  }
 }
 
 .actions {

@@ -36,6 +36,10 @@ export interface NavItem {
 export interface Chrome {
   skipLink: string;
   navLabel: string;
+  /** Visible and accessible name of the button that opens the side menu. */
+  menuButtonLabel: string;
+  /** Accessible name of the button that closes the side menu. */
+  menuCloseLabel: string;
   /** Brand link label on the Home. */
   brandLabel: string;
   /** Brand link label on the other pages (the link goes to the Home). */
