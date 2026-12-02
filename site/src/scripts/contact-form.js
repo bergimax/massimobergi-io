@@ -37,10 +37,12 @@
     }
     if (first) first.focus();
   };
+  // Same rule as the server (form-api/app/main.py EMAIL_RE): the browser must not accept what the server refuses.
+  const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
   const check = () => {
     const e = {};
     if (!val('name')) e.name = t.required;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) e.email = t.email;
+    if (!EMAIL_RE.test(val('email'))) e.email = t.email;
     if (val('phone') && !/^[0-9 +().\-/]{3,30}$/.test(val('phone'))) e.phone = t.phone;
     if (!sel.value) e.request_type = t.required;
     if (!val('message')) e.message = t.required;
@@ -61,7 +63,7 @@
         body: JSON.stringify({ name: val('name'), email: val('email'), organisation: val('organisation'), phone: val('phone'), request_type: sel.value, message: val('message'), consent: true, website: el('website').value }),
       });
       if (r.ok) { f.reset(); say(t.success); }
-      else if (r.status === 422) { say(t.invalid); const j = await r.json().catch(() => ({})); const e2 = {}; for (const n of j.fields || []) if (fields.includes(n)) e2[n] = t.invalid; show(e2); }
+      else if (r.status === 422) { say(t.invalid); const j = await r.json().catch(() => ({})); const e2 = {}; for (const n of j.fields || []) if (fields.includes(n)) e2[n] = n === 'email' ? t.email : n === 'phone' ? t.phone : t.invalid; show(e2); }
       else say(r.status === 429 ? t.limited : t.error, true);
     } catch { say(t.error, true); }
     btn.disabled = false;

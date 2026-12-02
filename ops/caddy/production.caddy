@@ -13,6 +13,10 @@ massimobergi.io {
 	# contact-api.snippet.caddy; the install script adds the import line (between markers).
 	# Written before file_server on purpose; `handle` blocks run before file_server anyway.
 	import contact_api
+	# Pages are revalidated on every visit (ETag), so a stale cached copy never hides a new release
+	# (the Contatti page without the form stayed in browser caches after the go-live). /api keeps its own no-store.
+	@pages not path /api/*
+	header @pages Cache-Control "no-cache"
 	file_server
 	header {
 		Strict-Transport-Security "max-age=31536000"
