@@ -397,30 +397,30 @@ check_listeners() { # the published port must listen on 127.0.0.1 only; nothing 
 }
 
 # ---- Caddy --------------------------------------------------------------------------------------------
-strip_blocks() { # remove both marked regions from stdin (and the one blank line written before the top-level region)
+strip_blocks() { # remove both marked regions from stdin (and the one blank line written after the top-level region)
   awk -v b1="$MARK_BEGIN" -v e1="$MARK_END" -v b2="$IMPORT_BEGIN" -v e2="$IMPORT_END" '
-    function flush() { if (held) { print ""; held = 0 } }
     { t = $0; sub(/^[ \t]+/, "", t) }
-    t == b1 || t == b2 { held = 0; skip = 1; next }
-    t == e1 || t == e2 { skip = 0; next }
+    t == b1 || t == b2 { skip = 1; next }
+    t == e1 || t == e2 { skip = 0; dropblank = (t == e1); next }
     skip { next }
-    $0 == "" { flush(); held = 1; next }
-    { flush(); print }
-    END { flush() }'
+    dropblank { dropblank = 0; if ($0 == "") next }
+    { print }'
 }
 build_caddyfile() { # prints the new Caddyfile built from the current one
+  # The region with the snippet and the stats block goes FIRST: Caddy must see the (contact_api)
+  # snippet before the site block that imports it ("File to import not found" otherwise).
   local cur=$1 form=0 stats=0
   [ -d "$FORM_CODE/app" ] && form=1
   [ -f "$UMAMI_DIR/docker-compose.yml" ] && stats=1
+  if [ "$form" = 1 ] || [ "$stats" = 1 ]; then
+    printf '%s\n' "$MARK_BEGIN"
+    [ "$form" = 1 ] && cat "$REPO_DIR/ops/caddy/contact-api.snippet.caddy"
+    [ "$stats" = 1 ] && { [ "$form" = 1 ] && printf '\n'; cat "$REPO_DIR/ops/caddy/stats.caddy"; }
+    printf '%s\n\n' "$MARK_END"
+  fi
   strip_blocks <"$cur" | awk -v form="$form" -v ib="$IMPORT_BEGIN" -v ie="$IMPORT_END" '
     { print }
     form == 1 && $0 == "massimobergi.io {" { print "\t" ib; print "\timport contact_api"; print "\t" ie }'
-  if [ "$form" = 1 ] || [ "$stats" = 1 ]; then
-    printf '\n%s\n' "$MARK_BEGIN"
-    [ "$form" = 1 ] && cat "$REPO_DIR/ops/caddy/contact-api.snippet.caddy"
-    [ "$stats" = 1 ] && { [ "$form" = 1 ] && printf '\n'; cat "$REPO_DIR/ops/caddy/stats.caddy"; }
-    printf '%s\n' "$MARK_END"
-  fi
 }
 step_caddy() {
   step "Step 8: Caddy blocks (between markers; validate before reload; automatic restore)"
