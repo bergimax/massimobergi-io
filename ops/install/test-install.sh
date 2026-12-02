@@ -176,6 +176,7 @@ check "second apply (secrets filled) exits 0" test "$RC" = 0
 check "form-api and timer started" test -e "$STATE/active-form-api.service" -a -e "$STATE/active-form-api-retention.timer"
 check "Umami and Kuma started" test -e "$STATE/up-umami" -a -e "$STATE/up-uptime-kuma"
 check "Caddyfile has the form import and the stats block" bash -c "grep -q 'import contact_api' '$ROOTD/etc/caddy/Caddyfile' && grep -q 'stats.massimobergi.io' '$ROOTD/etc/caddy/Caddyfile' && grep -q 'reverse_proxy 127.0.0.1:8001' '$ROOTD/etc/caddy/Caddyfile'"
+check "the (contact_api) snippet is defined before the line that imports it" bash -c "awk '/^\\(contact_api\\)/{d=NR} /import contact_api/{i=NR} END{exit !(d && i && d<i)}' '$ROOTD/etc/caddy/Caddyfile'"
 check "caddy reloaded once after validation" test "$(grep -c 'reload caddy' "$STATE/systemctl.log")" = 1
 check "a safety copy of the Caddyfile exists with a manifest" bash -c "ls '$ROOTD'/var/backups/massimobergi-services/*/MANIFEST && ls '$ROOTD'/var/backups/massimobergi-services/*/etc/caddy/Caddyfile"
 hash1=$(tree_hash)
