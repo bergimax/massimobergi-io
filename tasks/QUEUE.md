@@ -31,9 +31,10 @@ session at the end of the queue; nothing is published before it.
 | 022 | Multi-page structure: light Home + Servizi, Chi sono, Contatti (D-046, D-047; `tasks/022-multipage-structure.md`) | build | done (published 2026-12-01) | PR #4 merged; Tester PASS, SEO, GEO, Reviewer (only blocker was the missing Tester report, now recorded); provisional copy in R-010; the Umami task was renumbered 025 |
 | R-010 | Review: multipage provisional copy and decisions (`tasks/R-010-review-multipage.md`) | review | answered | maintainer answered 7/7 in chat; Q7 applied in PR #4; Q6 opens a new task (two search pages), not started |
 | 026 | Two search pages (`tasks/026-search-pages.md`; IT+EN, D-048) | build | done (published 2026-12-01) | PR #7; Tester PASS x2, SEO, GEO, Reviewer APPROVE; 16 pages live; Q5 (thin/duplicate content) to watch in Search Console |
-| 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | planned, not started | needs the maintainer (VPS, secrets, Gmail app password) |
-| 025 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | planned, not started | needs the maintainer (DNS, secrets) |
-| 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | planned, not started | needs the maintainer (VPS, secrets) |
+| 030 | Server services: form service, Umami, Uptime Kuma, install runbook (`tasks/030-server-services.md`; absorbs 021, 025, 023) | ops | done (published 2026-12-02) | PR #10 (code), PR #12 (go-live, flags on, Privacy values); installed on the VPS 2026-12-02; Privacy gates G1, G2, G4 met; G5 and the professional check open; PR #11 (Caddy snippet order fix) still to merge |
+| 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | merged into 030, done | live 2026-12-02 |
+| 025 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | merged into 030, done | live 2026-12-02 |
+| 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | merged into 030, done | three monitors; notification recipient and hours still to set by the maintainer (Q6) |
 | 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | in-progress | Google TXT live in DNS 2026-12-01; maintainer verifies and submits the sitemap; Bing method to confirm |
 | R-009 | Final end check: remaining copy and design decisions after 009-017, then the single publish approval (`tasks/R-009-final-end-check.md`) | review | decided (fix 019) | |
 | R-001 | Review: Home copy and provisional choices (`tasks/R-001-review-home-it.md`) | review | decided (fix 011) | |
@@ -46,13 +47,15 @@ session at the end of the queue; nothing is published before it.
 | R-011 | Review: search pages copy, slugs, links (`tasks/R-011-review-search-pages.md`) | review | answered | Q1-Q4, Q5, Q7 answered in chat and applied |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
+**Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).
+
 **Published 2026-12-01:** PR #4, #6, #7 and #8 merged, 16 pages live (the footer-count check in `deploy.yml` now follows the built page count). Next steps below are renumbered from there.
 
 **Next steps (saved 2026-11-30, end of day; step 1 done):**
 1. PR #4 (task/022-multipage, commit fd41d83): check the CI on the last commit, look at the preview (Contatti without the second title), then the maintainer approves the merge; the merge creates a production run waiting for approval.
 2. Task 026 (two search pages).
 3. 024 Search Console/Bing DNS `TXT` (maintainer adds the records, I verify with dig and submit the sitemap).
-4. 021 form, 025 Umami, 023 Uptime Kuma: each needs its own approval.
+4. ~~021 form, 025 Umami, 023 Uptime Kuma~~ done in 030 (2026-12-02). Still open: merge PR #11, remove the install SSH key from the VPS, set the Kuma notification (Q6), Privacy G5 and the professional check, delete `/root/umami-admin-password` and `/root/kuma-admin-password` after copying them.
 5. Optional: update `.claude/agents/release-ops.md`, which still describes the manual publish.
 
 Blocked (need the maintainer; not deferrable): none for 020. Open for the maintainer: the production publish approval (R-FINAL); the Q3/plan check is closed by AD-009.

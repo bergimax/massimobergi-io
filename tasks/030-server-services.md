@@ -1,5 +1,5 @@
 # 030 — Server services in one PR: contact form service, Umami, Uptime Kuma, one install runbook
-Status: review
+Status: done (published 2026-12-02)
 Type: ops
 Depends on: none to start (022 and 026 are merged or in review and do not conflict). Replaces and absorbs tasks 021, 025 and 023 of `tasks/QUEUE.md` (the orchestrator marks them "merged into 030"). Task 024 (Search Console TXT) stays separate.
 Labels: feature, ops, docs
@@ -250,3 +250,16 @@ Not run: `shellcheck` as a local binary (not installed; the Docker image was use
 
 
 **CI change (decision A6, maintainer-approved)**: `.github/workflows/ci.yml` only. The job `check` is untouched (the required status `ci / check` keeps its name and behaviour). Two new jobs, same pinned checkout, `contents: read`, no secrets, no `pull_request_target`, `deploy.yml` unchanged: `form-api` (virtualenv, `requirements-dev.txt`, `pytest -q`, `ruff check`) and `ops-checks` (`docker compose config -q` for Umami with `env.example` and for Uptime Kuma, which has no env file; `shellcheck -S warning` on `ops/install/*.sh`, `ops/deploy/*.sh`, `ops/check-private-data.sh` because two info-level notes (SC2016) exist in the private-data script's intentional single-quoted patterns; `ops/install/test-install.sh`, which needs no root). Validated locally with actionlint (clean), shellcheck, compose config and the install test (49 passed). The new jobs are not yet required statuses; adding them to branch protection is the maintainer's choice. The form-api job was not run locally on CI's Python (3.12 on ubuntu-24.04 vs 3.13 here).
+
+
+### Install and go-live report (2026-12-02, orchestrator session; no secret or personal value here)
+- **Order**: dry run (problems 0), Umami, Uptime Kuma, Caddy, form, verify, one real test request, go-live PR, production deploy.
+- **Defect found at the first real `--apply --only caddy`**: the marked region was appended after the `massimobergi.io` block, so Caddy answered `File to import not found: contact_api`; the script restored the Caddyfile and did not reload (rollback worked, the site stayed up). Fixed by writing the region first (PR #11, test added, 50 passed). The fake `caddy` stub of `test-install.sh` could not catch it. Until PR #11 is merged the VPS checkout carries the same diff as an uncommitted change (`git checkout . && git pull` after the merge).
+- **State on the VPS**: `form-api` and its retention timer active; Umami and Uptime Kuma listen on 127.0.0.1 only; PostgreSQL publishes nothing; `--verify` problems 0; `https://stats.massimobergi.io` has a certificate; journald `MaxRetentionSec=7day`; Caddy has no access log.
+- **Real test request** through `https://massimobergi.io/api/contact`: 200, the email reached the mailbox, the test row was deleted with the CLI.
+- **Umami**: default admin password changed (stored in a root-only file on the VPS, to be moved by the maintainer), website created, ID `0c1d1ad3-cffe-4d74-b879-2ceede0856be` (public). The session table has no IP column.
+- **Uptime Kuma**: first user created, three HTTP monitors (site, Umami heartbeat, form health). No notification yet (Q6, the maintainer sets it in the interface).
+- **Go-live** (PR #12): flags true, Privacy it/en paragraphs for Umami data and technical data, update date 2026-12-02. Live checks after the production deploy: pages 200, form present, Umami script with the ID, `/api/contact/health` 200, invalid body 422.
+- **Privacy gates (R-003)**: G1 (form live), G2 (Umami: no cookie, telemetry off, data categories, no IP stored; retention: no limit, Q4) and G4 (log fields and retention, rate-limit counter) met. **G5 open** (Hostinger snapshot cycle and one test restore; deleting Gmail copies at 12 months). Professional check of the Privacy page (Q2/Q5) still pending.
+- **Remote access note**: root login is disabled on the VPS (`PermitRootLogin no`, `AllowUsers bergimax deploy`); a temporary key for this session was installed for `bergimax` and is to be removed by the maintainer.
+- **CI note**: the deploy run of 2026-12-02 14:35 (merge of PR #9) failed once with an SSH connect timeout to port 22 during the preview upload; the next runs passed.
