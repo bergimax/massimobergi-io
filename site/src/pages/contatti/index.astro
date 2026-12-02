@@ -22,7 +22,7 @@ const path = '/contatti/';
   alternates={[{ lang: 'en', path: '/en/contact/' }]}
 >
   <ContattiJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/" />
-  <PageIntro content={c.intro} />
+  <PageIntro content={c.intro} art="scene-contact" />
   {contactFormLive && <ContactForm content={c.form} privacyHref="/privacy/" />}
   <Contact content={c.contact} label="Recapiti" />
 </BaseLayout>

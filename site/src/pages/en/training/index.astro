@@ -26,7 +26,7 @@ const path = '/en/training/';
   homePath="/en/"
 >
   <FormazioneJsonLd slot="jsonld" content={formazione} url={new URL(path, site.origin).href} homePath="/en/" />
-  <PageIntro content={formazione.intro} />
+  <PageIntro content={formazione.intro} art="scene-training" />
   <ProgrammeList content={formazione.programmes} />
   <PackagesSection content={formazione.packages} />
   <RequestCta content={formazione.request} />

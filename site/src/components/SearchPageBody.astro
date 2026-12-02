@@ -7,14 +7,15 @@ import RequestCta from './RequestCta.astro';
 
 interface Props {
   content: SearchPageContent;
+  art?: 'scene-ai' | 'scene-software';
 }
 
 // Body of the two search pages under Servizi (task 026): lead, sections in the order of the content file, call to action.
 // One h1 (the lead), one h2 per section.
-const { content } = Astro.props;
+const { content, art } = Astro.props;
 ---
 
-<PageIntro content={content.intro} />
+<PageIntro content={content.intro} art={art} />
 {
   content.sections.map((s) => {
     if (s.kind === 'service') return <Services content={{ ...s.heading, items: [s.item] }} />;
