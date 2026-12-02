@@ -48,3 +48,7 @@ The English `/en/privacy/` now exists (task 008, review in `tasks/R-008-review-e
 - **Q4: add a sentence** saying that emails written directly to the public address are also kept 12 months (confirm the wording with the 12-month rule of section 4/5).
 - **Q6: footer link stays "Privacy" (EN "Privacy").** **Q7: add a link "Come tratto i tuoi dati" (EN "How I handle your data") in the Home contact section** pointing to the Privacy page.
 Status: decided; fix task 013 (Italian and English together, EN-G14, EN-G19). Publish gates G1-G6 unchanged.
+
+
+## Gates after the install (2026-12-02)
+G1, G2 and G4 met (see the install report in `tasks/030-server-services.md`). G5 still open: Hostinger snapshot cycle and one test restore; Gmail copies at 12 months. Professional check pending.
