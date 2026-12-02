@@ -1,0 +1,29 @@
+---
+// Small decorative flag for the language switcher (Italy for Italian, United Kingdom for English,
+// matching the en_GB locale). Inline SVG: no request, same in every browser and OS. It carries no
+// meaning of its own (aria-hidden): the language name written next to it is the accessible label.
+import type { Lang } from '../content/types';
+
+interface Props {
+  code: Lang;
+}
+const { code } = Astro.props;
+---
+
+{
+  code === 'it' ? (
+    <svg class="flag" viewBox="0 0 3 2" aria-hidden="true" focusable="false">
+      <rect width="1" height="2" fill="#009246" />
+      <rect x="1" width="1" height="2" fill="#ffffff" />
+      <rect x="2" width="1" height="2" fill="#ce2b37" />
+    </svg>
+  ) : (
+    <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0 0 60 30M60 0 0 30" stroke="#ffffff" stroke-width="6" />
+      <path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="2" />
+      <path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10" />
+      <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+    </svg>
+  )
+}

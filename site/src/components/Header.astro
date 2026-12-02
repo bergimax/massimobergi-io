@@ -1,6 +1,7 @@
 ---
 import type { Chrome, Lang } from '../content/types';
 import { languages } from '../content/site';
+import Flag from './Flag.astro';
 
 export interface Alternate {
   lang: Lang;
@@ -59,10 +60,12 @@ const switcherItems = (Object.keys(languages) as Lang[])
                 <li>
                   {item.code === lang || !item.path ? (
                     <span aria-current="true" lang={item.code}>
+                      <Flag code={item.code} />
                       {item.name}
                     </span>
                   ) : (
                     <a href={item.path} hreflang={item.code} lang={item.code}>
+                      <Flag code={item.code} />
                       {item.name}
                     </a>
                   )}
