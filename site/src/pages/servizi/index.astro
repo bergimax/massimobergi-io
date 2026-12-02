@@ -23,7 +23,7 @@ const path = '/servizi/';
   alternates={[{ lang: 'en', path: '/en/services/' }]}
 >
   <ServiziJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/" />
-  <PageIntro content={c.intro} />
+  <PageIntro content={c.intro} art="scene-services" />
   <Services content={c.services} />
   <HowIWork content={c.howIWork} />
   <Cases content={c.cases} />

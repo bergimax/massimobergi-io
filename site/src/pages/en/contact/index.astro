@@ -24,7 +24,7 @@ const path = '/en/contact/';
   homePath="/en/"
 >
   <ContattiJsonLd slot="jsonld" content={c} url={new URL(path, site.origin).href} homePath="/en/" />
-  <PageIntro content={c.intro} />
+  <PageIntro content={c.intro} art="scene-contact" />
   {contactFormLive && <ContactForm content={c.form} privacyHref="/en/privacy/" />}
   <Contact content={c.contact} label="Contact details" />
 </BaseLayout>

@@ -3,7 +3,19 @@
 // no people. Inline SVG using the site colour tokens, so light and dark themes follow automatically.
 // They carry no information (aria-hidden): the text next to them says everything.
 interface Props {
-  name: 'hero' | 'ai' | 'training' | 'it-support' | 'software';
+  name:
+    | 'hero'
+    | 'ai'
+    | 'training'
+    | 'it-support'
+    | 'software'
+    | 'scene-services'
+    | 'scene-training'
+    | 'scene-about'
+    | 'scene-contact'
+    | 'scene-privacy'
+    | 'scene-ai'
+    | 'scene-software';
 }
 const { name } = Astro.props;
 ---
@@ -52,6 +64,107 @@ const { name } = Astro.props;
       <path class="ill-icon-line" d="M24 54h16M32 44v10" />
       <circle class="ill-icon-dot" cx="32" cy="28" r="9" />
       <path class="ill-icon-line ill-icon-line-light" d="M27 28l4 4 7-8" />
+    </svg>
+  ) : name === 'scene-services' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <path class="ill-line" d="M95 180v50M240 180v50M385 180v50" />
+      <rect class="ill-window" x="40" y="60" width="110" height="120" rx="10" />
+      <circle class="ill-dot" cx="95" cy="104" r="14" />
+      <path class="ill-line" d="M64 140h62M64 156h40" />
+      <rect class="ill-window" x="185" y="60" width="110" height="120" rx="10" />
+      <path class="ill-line" d="M208 150v-30M228 150v-48M248 150v-38M268 150v-58" />
+      <rect class="ill-window" x="330" y="60" width="110" height="120" rx="10" />
+      <path class="ill-line" d="M358 110l-16 14 16 14M412 110l16 14-16 14M390 104l-10 40" />
+      <rect class="ill-core-ring-line" x="60" y="230" width="360" height="70" rx="16" />
+      <circle class="ill-dot" cx="110" cy="265" r="9" />
+      <circle class="ill-dot" cx="240" cy="265" r="9" />
+      <circle class="ill-dot" cx="370" cy="265" r="9" />
+      <path class="ill-line" d="M130 265h90M260 265h90" />
+    </svg>
+  ) : name === 'scene-training' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <rect class="ill-window" x="50" y="50" width="250" height="170" rx="12" />
+      <path class="ill-line" d="M90 190v-40M130 190v-70M170 190v-55M210 190v-95M250 190v-75" />
+      <circle class="ill-dot" cx="276" cy="72" r="6" />
+      <path class="ill-core-ring-line" d="M326 130c22-8 46-8 66 4 20-12 44-12 66-4v104c-22-8-46-8-66 4-20-12-44-12-66-4z" />
+      <path class="ill-line" d="M392 134v104" />
+      <path class="ill-line" d="M340 160c14-3 30-3 40 3M340 182c14-3 30-3 40 3M404 163c10-6 26-6 40-3M404 185c10-6 26-6 40-3" />
+      <circle class="ill-core" cx="70" cy="266" r="10" />
+      <path class="ill-core-line" d="M65 266l4 4 7-8" />
+      <path class="ill-line" d="M92 266h120" />
+      <circle class="ill-core" cx="70" cy="302" r="10" />
+      <path class="ill-core-line" d="M65 302l4 4 7-8" />
+      <path class="ill-line" d="M92 302h160" />
+    </svg>
+  ) : name === 'scene-about' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <path class="ill-line" d="M50 190h380" />
+      <rect class="ill-window" x="60" y="70" width="110" height="80" rx="10" />
+      <path class="ill-line" d="M78 96h56M78 112h74M78 128h40" />
+      <rect class="ill-window" x="310" y="70" width="110" height="80" rx="10" />
+      <path class="ill-line" d="M330 112l-12 10 12 10M400 112l12 10-12 10M372 100l-10 44" />
+      <rect class="ill-window" x="185" y="230" width="110" height="80" rx="10" />
+      <path class="ill-line" d="M205 290v-24M225 290v-42M245 290v-30M265 290v-50" />
+      <path class="ill-line" d="M115 150v40M365 150v40M240 190v40" />
+      <circle class="ill-core-ring" cx="115" cy="190" r="12" />
+      <circle class="ill-core-ring" cx="365" cy="190" r="12" />
+      <circle class="ill-core" cx="240" cy="190" r="16" />
+    </svg>
+  ) : name === 'scene-contact' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <rect class="ill-window" x="110" y="130" width="260" height="170" rx="14" />
+      <path class="ill-line" d="M114 142l126 88 126-88" />
+      <rect class="ill-window" x="250" y="46" width="170" height="64" rx="12" />
+      <path class="ill-line" d="M274 70h100M274 88h64" />
+      <rect class="ill-window" x="60" y="70" width="110" height="48" rx="12" />
+      <path class="ill-line" d="M80 94h70" />
+      <circle class="ill-core" cx="240" cy="258" r="20" />
+      <path class="ill-core-line" d="M231 258l7 7 13-14" />
+    </svg>
+  ) : name === 'scene-privacy' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <rect class="ill-window" x="50" y="80" width="110" height="150" rx="10" />
+      <path class="ill-line" d="M72 114h66M72 136h66M72 158h44M72 180h58" />
+      <path class="ill-core-ring-line" d="M240 50l110 40v100c0 60-50 100-110 120-60-20-110-60-110-120V90z" />
+      <circle class="ill-core" cx="240" cy="168" r="38" />
+      <path class="ill-core-line" d="M222 168l14 14 26-30" />
+      <rect class="ill-window" x="350" y="230" width="84" height="60" rx="10" />
+      <path class="ill-line" d="M376 230v-14c0-9 7-16 16-16s16 7 16 16v14" />
+      <circle class="ill-dot" cx="392" cy="258" r="6" />
+    </svg>
+  ) : name === 'scene-ai' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <path class="ill-line" d="M160 130h28M160 230h28M292 180h28" />
+      <rect class="ill-window" x="40" y="90" width="120" height="80" rx="10" />
+      <path class="ill-line" d="M58 116h60M58 134h84M58 152h40" />
+      <rect class="ill-window" x="40" y="200" width="120" height="80" rx="10" />
+      <path class="ill-line" d="M58 226h84M58 244h50M58 262h70" />
+      <rect class="ill-core-ring-line" x="200" y="120" width="80" height="120" rx="14" />
+      <path class="ill-line" d="M220 108v12M240 108v12M260 108v12M220 240v12M240 240v12M260 240v12" />
+      <circle class="ill-core" cx="240" cy="180" r="22" />
+      <circle class="ill-core-dot" cx="232" cy="174" r="4" />
+      <circle class="ill-core-dot" cx="248" cy="174" r="4" />
+      <circle class="ill-core-dot" cx="240" cy="190" r="4" />
+      <rect class="ill-window" x="320" y="130" width="120" height="100" rx="10" />
+      <path class="ill-line" d="M344 160h72M344 180h50M344 200h62" />
+      <circle class="ill-dot" cx="420" cy="150" r="5" />
+    </svg>
+  ) : name === 'scene-software' ? (
+    <svg class="illustration illustration-hero" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="ill-panel" x="2" y="2" width="476" height="356" rx="20" />
+      <rect class="ill-window" x="130" y="46" width="320" height="200" rx="12" />
+      <path class="ill-line" d="M154 74h120M154 94h80" />
+      <rect class="ill-window" x="50" y="100" width="320" height="220" rx="12" />
+      <path class="ill-line" d="M50 136h320" />
+      <circle class="ill-dot" cx="72" cy="118" r="5" />
+      <circle class="ill-dot" cx="92" cy="118" r="5" />
+      <path class="ill-line" d="M120 200l-30 26 30 26M300 200l30 26-30 26M218 184l-26 84" />
     </svg>
   ) : (
     <svg class="illustration illustration-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">

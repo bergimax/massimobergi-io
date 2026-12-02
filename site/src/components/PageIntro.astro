@@ -1,17 +1,29 @@
 ---
 import type { PageIntro } from '../content/types';
+import Illustration from './Illustration.astro';
 
 interface Props {
   content: PageIntro;
+  /** Optional decorative scene shown beside the title from 60rem up. */
+  art?: 'scene-services' | 'scene-training' | 'scene-contact' | 'scene-privacy' | 'scene-ai' | 'scene-software';
 }
 
-const { content } = Astro.props;
+const { content, art } = Astro.props;
 ---
 
 <section class="page-intro" aria-labelledby={`${content.id}-title`}>
-  <div class="wrap">
-    <h1 id={`${content.id}-title`}>{content.title}</h1>
-    <p class="lead">{content.text}</p>
-    {content.credibility && <p class="lead-note">{content.credibility}</p>}
+  <div class:list={['wrap', { 'intro-grid': Boolean(art) }]}>
+    <div>
+      <h1 id={`${content.id}-title`}>{content.title}</h1>
+      <p class="lead">{content.text}</p>
+      {content.credibility && <p class="lead-note">{content.credibility}</p>}
+    </div>
+    {
+      art && (
+        <div class="page-intro-art">
+          <Illustration name={art} />
+        </div>
+      )
+    }
   </div>
 </section>

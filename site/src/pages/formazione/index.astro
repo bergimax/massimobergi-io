@@ -24,7 +24,7 @@ const path = '/formazione/';
   alternates={[{ lang: 'en', path: '/en/training/' }]}
 >
   <FormazioneJsonLd slot="jsonld" content={formazione} url={new URL(path, site.origin).href} homePath="/" />
-  <PageIntro content={formazione.intro} />
+  <PageIntro content={formazione.intro} art="scene-training" />
   <ProgrammeList content={formazione.programmes} />
   <PackagesSection content={formazione.packages} />
   <RequestCta content={formazione.request} />

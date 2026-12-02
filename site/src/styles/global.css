@@ -452,6 +452,13 @@ main > section + section {
   stroke-width: 3;
 }
 
+.ill-core-ring-line {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
 .ill-core-dot {
   fill: var(--bg);
 }
@@ -604,6 +611,30 @@ main > section + section {
 /* Page intro (inner pages) */
 .page-intro {
   padding-block: clamp(3rem, 9vw, 6rem);
+}
+
+.page-intro-art,
+.about-art {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .page-intro-art {
+    display: block;
+  }
+
+  .about-art {
+    display: block;
+    max-width: 24rem;
+    margin-bottom: 2rem;
+  }
 }
 
 .page-intro h1 {
