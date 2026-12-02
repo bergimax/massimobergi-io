@@ -1,5 +1,8 @@
 ---
 import type { Services } from '../content/types';
+import Illustration from './Illustration.astro';
+
+const ICONS = ['ai', 'it-support', 'software'] as const;
 
 interface Props {
   content: Services;
@@ -16,8 +19,9 @@ const { content } = Astro.props;
     </div>
     <ul class="cards">
       {
-        content.items.map((item) => (
+        content.items.map((item, i) => (
           <li class="card">
+            {ICONS[i] && <Illustration name={ICONS[i]} />}
             <h3>{item.name}</h3>
             <dl>
               <div>

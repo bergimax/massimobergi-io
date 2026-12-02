@@ -1,5 +1,8 @@
 ---
 import type { ServiceCards } from '../content/types';
+import Illustration from './Illustration.astro';
+
+const ICONS = ['ai', 'training', 'software'] as const;
 
 interface Props {
   content: ServiceCards;
@@ -16,8 +19,9 @@ const { content } = Astro.props;
     </div>
     <ul class="cards">
       {
-        content.items.map((item) => (
+        content.items.map((item, i) => (
           <li class="card">
+            {ICONS[i] && <Illustration name={ICONS[i]} />}
             <h3>{item.title}</h3>
             <p>{item.text}</p>
             <a class="card-link" href={item.link.href}>
