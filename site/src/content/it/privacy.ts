@@ -123,7 +123,7 @@ export const privacy: PrivacyContent = {
         {
           type: 'p',
           parts: [
-            'Umami registra dati di visita come la pagina vista, il sito da cui arrivi, il tipo di browser e di dispositivo e il Paese di provenienza. Non li uso per identificarti e non li collego ai dati del modulo.',
+            'Umami registra dati di visita come la pagina vista, il sito da cui arrivi, il tipo di browser, il sistema operativo e il dispositivo, la dimensione dello schermo, la lingua e il luogo di provenienza (Paese, regione e città). Non conserva il tuo indirizzo IP: lo usa solo nel momento della visita per ricavare il luogo. Non uso questi dati per identificarti e non li collego ai dati del modulo. Se nel tuo browser è attivo \"Non tracciare\" (Do Not Track), la visita non viene registrata. Non ho fissato un limite di tempo per le statistiche: restano finché non decido di cancellarle.',
           ],
         },
         {
@@ -139,7 +139,7 @@ export const privacy: PrivacyContent = {
         {
           type: 'p',
           parts: [
-            "Quando apri una pagina il server web registra in automatico alcuni dati tecnici, come l'indirizzo IP, la data e l'ora e la pagina richiesta. Li uso solo per far funzionare il sito e proteggerlo da abusi, e li conservo per un periodo limitato. Il programma che riceve il modulo non scrive nei suoi registri il tuo messaggio né i tuoi dati personali.",
+            "Il server web non tiene un registro di tutte le visite. Se qualcosa va storto, per esempio un errore, nel registro di sistema del server finiscono alcuni dati tecnici, come l'indirizzo IP, la data e l'ora e la pagina richiesta. Li uso solo per far funzionare il sito e proteggerlo da abusi, e il sistema li cancella da solo dopo 7 giorni. Il programma che riceve il modulo non scrive nei suoi registri il tuo messaggio né i tuoi dati personali.",
           ],
         },
       ],
@@ -269,7 +269,7 @@ export const privacy: PrivacyContent = {
         },
       ],
       // Draft date. Release/Ops sets the final date on the day the maintainer approves the text (P13, G6).
-      updated: { label: 'Ultimo aggiornamento', date: '2026-11-29' },
+      updated: { label: 'Ultimo aggiornamento', date: '2026-12-02' },
     },
   ],
 };

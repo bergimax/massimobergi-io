@@ -8,9 +8,9 @@
 // Local checks only: `PUBLIC_FEATURES_TEST=live npm run build` builds with both flags on and a dummy
 // website ID. It is never set in CI, in the deploy workflow or on the maintainer's machine.
 const committed = {
-  contactFormLive: false,
-  analyticsLive: false,
-  websiteId: '', // go-live PR: the UUID of the website created in Umami
+  contactFormLive: true,
+  analyticsLive: true,
+  websiteId: '0c1d1ad3-cffe-4d74-b879-2ceede0856be', // the website created in Umami on 2026-12-02 (a public identifier, not a secret)
 };
 
 const testLive = import.meta.env.PUBLIC_FEATURES_TEST === 'live';

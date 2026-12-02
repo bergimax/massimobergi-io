@@ -123,7 +123,7 @@ export const privacy: PrivacyContent = {
         {
           type: 'p',
           parts: [
-            'Umami records visit data such as the page viewed, the site you come from, the type of browser and device and the country you come from. I do not use it to identify you and I do not link it to the form data.',
+            'Umami records visit data such as the page viewed, the site you come from, the type of browser, the operating system and the device, the screen size, the language and where you come from (country, region and city). It does not keep your IP address: it uses it only at the moment of the visit to work out the location. I do not use this data to identify you and I do not link it to the form data. If \"Do Not Track\" is turned on in your browser, the visit is not recorded. I have not set a time limit for the statistics: they stay until I decide to delete them.',
           ],
         },
         {
@@ -139,7 +139,7 @@ export const privacy: PrivacyContent = {
         {
           type: 'p',
           parts: [
-            'When you open a page the web server automatically records some technical data, such as the IP address, the date and time and the page requested. I use it only to keep the site running and to protect it from abuse, and I keep it for a limited period. The program that receives the form does not write your message or your personal data in its logs.',
+            'The web server does not keep a log of every visit. If something goes wrong, for example an error, some technical data such as the IP address, the date and time and the page requested ends up in the system log of the server. I use it only to keep the site running and to protect it from abuse, and the system deletes it by itself after 7 days. The program that receives the form does not write your message or your personal data in its logs.',
           ],
         },
       ],
@@ -270,7 +270,7 @@ export const privacy: PrivacyContent = {
       ],
       // Draft date, equal to the Italian one. Release/Ops sets the final date in both files on the
       // day the maintainer approves the text (P8, G6).
-      updated: { label: 'Last updated', date: '2026-11-29' },
+      updated: { label: 'Last updated', date: '2026-12-02' },
     },
   ],
 };
