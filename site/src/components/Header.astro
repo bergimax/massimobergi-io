@@ -73,12 +73,12 @@ const switcherItems = (Object.keys(languages) as Lang[])
                 {item.code === lang || !item.path ? (
                   <span aria-current="true" lang={item.code}>
                     <Flag code={item.code} />
-                    {item.name}
+                    <span class="lang-name">{item.name}</span>
                   </span>
                 ) : (
                   <a href={item.path} hreflang={item.code} lang={item.code}>
                     <Flag code={item.code} />
-                    {item.name}
+                    <span class="lang-name">{item.name}</span>
                   </a>
                 )}
               </li>
