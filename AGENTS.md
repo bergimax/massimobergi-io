@@ -29,7 +29,7 @@ served from a Hostinger VPS.
 | `.github/` | Workflows `ci.yml` and `deploy.yml`, Dependabot (change only through a PR the maintainer reads) |
 | `ops/` | Private-data scan, `deploy/` (server wrapper and post-deploy checks), `caddy/` (preview block, placeholders only) |
 | `docs/` | Process, roles, architecture, checks, deployment, SEO/GEO playbook |
-| `.claude/agents/` | Agent definitions: orchestrator, planner, implementer, tester, seo-expert, geo-expert, reviewer, release-ops |
+| `.claude/agents/` | Agent definitions: orchestrator, planner, implementer, tester, seo-expert, geo-expert, seo-tester, geo-tester, reviewer, release-ops |
 | `tasks/` | One file per task (`NNN-slug.md`): goal, criteria, reports, approvals |
 | `site/` | Astro project: `src/` (pages, layouts, content), `scripts/` (checks), `dist/` = build output to deploy |
 | `build/` | Private, generated: `facts.md` (public facts extract). Never commit |
