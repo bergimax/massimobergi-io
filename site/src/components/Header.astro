@@ -37,8 +37,7 @@ const switcherItems = (Object.keys(languages) as Lang[])
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={homePath} aria-label={brandLabel}>Massimo Bergi</a>
-    <div class="header-tools">
+    <div class="header-menu">
       <button class="menu-button" type="button" popovertarget="site-menu" aria-label={chrome.menuButtonLabel}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
           <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -63,29 +62,30 @@ const switcherItems = (Object.keys(languages) as Lang[])
           }
         </ul>
       </nav>
-      {
-        alternates.length > 0 && (
-          <nav class="lang-switch" aria-label={chrome.languageSwitcherLabel}>
-            <ul>
-              {switcherItems.map((item) => (
-                <li>
-                  {item.code === lang || !item.path ? (
-                    <span aria-current="true" lang={item.code}>
-                      <Flag code={item.code} />
-                      {item.name}
-                    </span>
-                  ) : (
-                    <a href={item.path} hreflang={item.code} lang={item.code}>
-                      <Flag code={item.code} />
-                      {item.name}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
     </div>
+    <a class="brand" href={homePath} aria-label={brandLabel}>Massimo Bergi</a>
+    {
+      alternates.length > 0 && (
+        <nav class="lang-switch" aria-label={chrome.languageSwitcherLabel}>
+          <ul>
+            {switcherItems.map((item) => (
+              <li>
+                {item.code === lang || !item.path ? (
+                  <span aria-current="true" lang={item.code}>
+                    <Flag code={item.code} />
+                    {item.name}
+                  </span>
+                ) : (
+                  <a href={item.path} hreflang={item.code} lang={item.code}>
+                    <Flag code={item.code} />
+                    {item.name}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
   </div>
 </header>
