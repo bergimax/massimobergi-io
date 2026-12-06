@@ -9,7 +9,7 @@ const services: Services = {
   id: 'servizi',
   title: 'Servizi per le aziende',
   intro:
-    "Lavoro con le aziende in tre ambiti: AI, assistenza e consulenza IT, sviluppo software su misura. Per ogni servizio ti dico subito cosa include e cosa ricevi alla fine.",
+    "Lavoro con le aziende in tre ambiti: AI, consulenza IT e revamping, sviluppo software su misura. Per ogni servizio ti dico subito cosa include e cosa ricevi alla fine.",
   items: [
     {
       name: 'Implementazione AI',
@@ -26,11 +26,12 @@ const services: Services = {
       link: { label: 'Approfondisci: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/' },
     },
     {
-      name: 'Assistenza e consulenza IT',
+      name: 'Consulenza IT e revamping',
       includeLabel: 'Cosa include',
-      include: 'Gestione dei sistemi, delle reti e della sicurezza informatica.',
+      include:
+        'Consulenza su sistemi Linux e Windows, reti e sicurezza informatica, e revamping: l\'aggiornamento di sistemi obsoleti verso le tecnologie più recenti.',
       deliveryLabel: 'Cosa ricevi',
-      delivery: 'Un intervento risolto o un sistema configurato, con report e documentazione.',
+      delivery: 'Un sistema configurato o aggiornato, con report e documentazione.',
       forLabel: 'Per',
       forWho: 'Aziende',
       note: 'Preventivo gratuito.',
@@ -118,12 +119,12 @@ const cases: Cases = {
 export const servizi: ServiziContent = {
   lang: 'it',
 
-  // provisional: title and description of the page (search target "assistenza IT aziende Brescia", D-037).
+  // provisional: title and description of the page (search target "consulenza IT aziende Brescia", D-037, D-051).
   meta: {
     title:
       'Servizi AI, IT e software a Brescia — Massimo Bergi',
     description:
-      'Implementazione AI, assistenza e consulenza IT e sviluppo software su misura per le aziende di Brescia e provincia. Preventivo gratuito.',
+      'Implementazione AI, consulenza IT e revamping dei sistemi e sviluppo software su misura per le aziende di Brescia e provincia. Preventivo gratuito.',
     ogLocale: 'it_IT',
   },
 

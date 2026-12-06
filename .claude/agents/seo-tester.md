@@ -25,7 +25,7 @@ from `site/dist/`, so you see what a crawler gets.
 3. **Structured data and sharing**: JSON-LD parses, matches the visible text, has no price;
    Open Graph and `twitter:` tags, `og:image` answers 200 with the right size.
 4. **Query tests** (WebSearch): the six target searches of D-037 ("consulente AI Brescia",
-   "formazione informatica scuole Brescia", "assistenza IT aziende Brescia", "sviluppo
+   "formazione informatica scuole Brescia", "consulenza IT aziende Brescia", "sviluppo
    software su misura Brescia", "corsi sicurezza informatica aziende", "AI aziendale
    on-premise o cloud"), plus `site:massimobergi.io` and the brand name. Record whether the
    site appears, at what position, with what snippet, and which pages rank above it. Search

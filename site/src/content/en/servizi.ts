@@ -9,7 +9,7 @@ const services: Services = {
   id: 'services',
   title: 'Services for companies',
   intro:
-    "I work with companies in three areas: AI, IT support and consulting, and custom software development. For each service I tell you up front what's included and what you receive at the end.",
+    "I work with companies in three areas: AI, IT consulting and revamping, and custom software development. For each service I tell you up front what's included and what you receive at the end.",
   items: [
     {
       name: 'AI implementation',
@@ -25,11 +25,12 @@ const services: Services = {
       link: { label: 'Read more: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/' },
     },
     {
-      name: 'IT support and consulting',
+      name: 'IT consulting and system revamping',
       includeLabel: "What's included",
-      include: 'Management of systems, networks and IT security.',
+      include:
+        'Consulting on Linux and Windows systems, networks and IT security, and revamping: upgrading obsolete systems to newer technologies.',
       deliveryLabel: 'What you receive',
-      delivery: 'A solved issue or a configured system, with a report and documentation.',
+      delivery: 'A configured or upgraded system, with a report and documentation.',
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
@@ -117,12 +118,12 @@ const cases: Cases = {
 export const servizi: ServiziContent = {
   lang: 'en',
 
-  // provisional: title and description of the page (search target "assistenza IT aziende Brescia", D-037).
+  // provisional: title and description of the page (search target "consulenza IT aziende Brescia", D-037, D-051).
   meta: {
     title:
-      'AI, IT support and custom software services in Brescia',
+      'AI, IT consulting and custom software services in Brescia',
     description:
-      'AI implementation, IT support and consulting and custom software development for companies in Brescia and its province. Free quote.',
+      'AI implementation, IT consulting and system revamping and custom software development for companies in Brescia and its province. Free quote.',
     ogLocale: 'en_GB',
   },
 

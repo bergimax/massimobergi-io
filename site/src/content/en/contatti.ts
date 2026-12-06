@@ -35,7 +35,7 @@ const form: ContactFormContent = {
   optional: ' (optional)',
   optionalPhone: ' (optional)',
   chooseType: 'Choose a topic',
-  requestTypes: { ai: 'AI', 'it-support': 'IT support', development: 'Software development', training: 'Training', other: 'Other' },
+  requestTypes: { ai: 'AI', 'it-support': 'IT consulting', development: 'Software development', training: 'Training', other: 'Other' },
   consentBefore: 'I have read the ',
   consentLink: 'privacy policy',
   consentAfter: ' and agree to my data being used to contact me back.',

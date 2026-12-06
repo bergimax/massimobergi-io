@@ -297,7 +297,7 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
     [/in Lombardia e nelle zone limitrofe solo saltuariamente/, /in Lombardy and neighbouring areas only occasionally/],
     [/da remoto in tutta Italia/, /remotely across Italy/],
     [/implementazione AI/, /AI implementation/],
-    [/assistenza e consulenza IT/, /IT support and consulting/],
+    [/consulenza IT e revamping/, /IT consulting and system revamping/],
     [/sviluppo software su misura/, /custom software development/],
     [/Informatica di base/, /Basic IT skills/],
     [/Sicurezza informatica di base/, /Cybersecurity basics/],
@@ -359,8 +359,8 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   // names of services and programmes exist on the built pages of the same language
   const text = (u) => pages[u].html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
   const onPage = (u, names) => names.forEach((n) => text(u).includes(n.toLowerCase()) || fail(`"${n}" not found on ${u}`));
-  if (pages[`${ORIGIN}/servizi/`]) onPage(`${ORIGIN}/servizi/`, ['implementazione AI', 'assistenza e consulenza IT', 'sviluppo software su misura']);
-  if (pages[`${ORIGIN}/en/services/`]) onPage(`${ORIGIN}/en/services/`, ['AI implementation', 'IT support and consulting', 'custom software development']);
+  if (pages[`${ORIGIN}/servizi/`]) onPage(`${ORIGIN}/servizi/`, ['implementazione AI', 'consulenza IT e revamping', 'sviluppo software su misura']);
+  if (pages[`${ORIGIN}/en/services/`]) onPage(`${ORIGIN}/en/services/`, ['AI implementation', 'IT consulting and system revamping', 'custom software development']);
   if (pages[`${ORIGIN}/formazione/`]) onPage(`${ORIGIN}/formazione/`, ['Informatica di base', 'Sicurezza informatica di base', 'AI base', 'AI avanzata']);
   // the claims of llms.txt also exist on the built page that carries them (see the map below)
   const homeTokens = (url, tokens) => {

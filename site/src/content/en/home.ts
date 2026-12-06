@@ -52,9 +52,9 @@ export const home: HomeContent = {
         link: { label: 'See the training', href: '/en/training/' },
       },
       {
-        title: 'IT support and software development',
+        title: 'IT consulting and software development',
         text: `${servizi.services.items[1].include} ${servizi.services.items[2].delivery}`,
-        link: { label: 'Explore IT support and development', href: '/en/services/' },
+        link: { label: 'Explore IT consulting and development', href: '/en/services/' },
       },
     ],
   },

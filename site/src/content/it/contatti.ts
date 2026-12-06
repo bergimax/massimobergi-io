@@ -35,7 +35,7 @@ const form: ContactFormContent = {
   optional: ' (facoltativa)',
   optionalPhone: ' (facoltativo)',
   chooseType: 'Scegli un argomento',
-  requestTypes: { ai: 'AI', 'it-support': 'Assistenza IT', development: 'Sviluppo software', training: 'Formazione', other: 'Altro' },
+  requestTypes: { ai: 'AI', 'it-support': 'Consulenza IT', development: 'Sviluppo software', training: 'Formazione', other: 'Altro' },
   consentBefore: "Ho letto l'",
   consentLink: 'informativa sulla privacy',
   consentAfter: " e sono d'accordo che usi i miei dati per rispondermi.",
