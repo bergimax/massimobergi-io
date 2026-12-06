@@ -145,6 +145,35 @@ export const servizi: ServiziContent = {
   howIWork,
   cases,
 
+  // provisional (task 043, R-013 Q2, D-040): short FAQ, answers only from the facts (services, first call,
+  // territory, free quote); no price, no figure.
+  faq: {
+    id: 'domande-frequenti',
+    title: 'Domande frequenti sui servizi',
+    items: [
+      {
+        question: 'Che servizi offri alle aziende?',
+        answer:
+          'Sono Massimo Bergi e lavoro con le aziende in tre ambiti: implementazione AI, consulenza IT e revamping (l\'aggiornamento di sistemi obsoleti verso le tecnologie più recenti), sviluppo software su misura. Per ogni servizio ti dico subito cosa include e cosa ricevi alla fine.',
+      },
+      {
+        question: 'Come funziona la prima chiamata?',
+        answer:
+          'La prima chiamata è gratuita: ci sentiamo per capire di cosa hai bisogno. Poi ti scrivo una proposta con scopo, tempi e costo.',
+      },
+      {
+        question: 'Lavori anche fuori Brescia?',
+        answer:
+          'Sì. Lavoro in presenza a Brescia e provincia, e in Lombardia e nelle zone limitrofe solo saltuariamente. Da remoto lavoro con aziende in tutta Italia.',
+      },
+      {
+        question: 'Quanto costa un lavoro?',
+        answer:
+          'Il preventivo è gratuito: dopo la prima chiamata ricevi una proposta con scopo, tempi e costo.',
+      },
+    ],
+  },
+
   // provisional: lead sentence of the call to action, from the existing contact intro and "first call is free".
   // The button label is the existing "Parliamone".
   request: {

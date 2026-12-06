@@ -12,7 +12,7 @@ interface Props {
 
 // Structured data of the Servizi page: a minimal Person (same @id as the other pages) and one
 // `Service` per visible service. Name and description are built from the visible service text.
-// No offers, no price, no FAQ (the page has none).
+// No offers, no price. One `FAQPage` for the visible FAQ (task 043).
 const { content, url, homePath } = Astro.props;
 const personId = `${site.origin}/#person`;
 
@@ -33,7 +33,21 @@ const services = content.services.items.map((item, index) => ({
   provider: { '@id': personId },
 }));
 
-const graph = { '@context': 'https://schema.org', '@graph': [person, ...services] };
+const faq = {
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  url,
+  inLanguage: content.lang,
+  // The answers are in the first person: tie them to the same Person node.
+  author: { '@id': personId },
+  mainEntity: content.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const graph = { '@context': 'https://schema.org', '@graph': [person, ...services, faq] };
 const json = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 

@@ -191,6 +191,8 @@ export interface ServiziContent {
   services: Services;
   howIWork: HowIWork;
   cases: Cases;
+  /** Short visible FAQ (task 043); also written as `FAQPage` structured data. */
+  faq: FaqSection;
   /** Call to action to Contatti; no email line (the email is on Contatti). */
   request: RequestSection;
 }
