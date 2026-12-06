@@ -50,7 +50,7 @@ export const formazione: FormazioneContent = {
   lang: 'en',
 
   meta: {
-    title: 'IT and AI Training for Schools and Companies — Massimo Bergi',
+    title: 'IT and AI Training for Schools and Companies',
     description:
       'IT, cybersecurity and AI courses for schools and companies: online or in person in Brescia and its province, Italy. Materials included.',
     ogLocale: 'en_GB',
@@ -200,7 +200,7 @@ export const formazione: FormazioneContent = {
       },
       {
         question: 'Is there a cybersecurity course for employees?',
-        answer: `Yes: ${pSec.name} is for all employees. It lasts ${pSec.duration} and needs no prior knowledge.`,
+        answer: `Yes: ${pSec.name} is the cybersecurity course for companies, for all employees. It lasts ${pSec.duration} and needs no prior knowledge.`,
       },
       {
         question: 'Are the courses online or in person, and where are they held?',
