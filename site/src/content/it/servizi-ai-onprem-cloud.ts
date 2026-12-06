@@ -1,6 +1,6 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
-import { servizi } from './servizi';
+import { servizi, casesFull } from './servizi';
 
 // Italian page /servizi/ai-aziendale-on-premise-o-cloud/ (task 026). Search target (D-037): "AI aziendale on-premise o cloud".
 // The service block and the case are the approved Servizi texts, reused unchanged (D-033, D-034). Everything else is
@@ -61,7 +61,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
         id: 'caso',
         title: 'Un caso reale',
         intro: "Un lavoro raccontato senza nomi: il cliente è un'azienda.",
-        items: [servizi.cases.items[0]],
+        items: [casesFull.items[0]],
       },
     },
     {

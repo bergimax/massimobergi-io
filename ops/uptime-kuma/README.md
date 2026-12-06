@@ -29,3 +29,17 @@ The first visit asks you to create the admin user (the maintainer does it; nothi
 
 Email through Gmail SMTP, configured **in the Kuma interface** (Settings > Notifications): the SMTP
 password is typed there and is never in a file of the repository or in the compose file.
+
+### Settings chosen for Q6 (decided by the Planner on the maintainer's delegation, 2026-12-06)
+
+| Setting | Value | Why |
+|---|---|---|
+| Recipient | the maintainer's own Gmail address, the one that already receives the contact form (typed in the interface, never in git) | one inbox to watch; no new account |
+| Events | down and back up (Kuma default) | one mail when it breaks, one when it recovers |
+| Hours | always, no quiet hours | email does not wake anyone; a night outage is better known in the morning than not at all |
+| Check interval | 300 s (5 minutes), retries 2, retry interval 60 s | an alert after about 7 minutes, so a single failed request does not send a mail |
+| Repeat alert while down | off | one mail per outage, no flood |
+| Certificate expiry | alert at 14 days (as in the table) | Caddy renews on its own, so the alert only fires if renewal is broken |
+| Default notification | on for every monitor, "apply to all existing monitors" | the three monitors and the certificate check are covered |
+
+After saving, press "Test" in the notification dialog and confirm the mail arrives. Remember the known limit: Kuma cannot report the VPS being down.

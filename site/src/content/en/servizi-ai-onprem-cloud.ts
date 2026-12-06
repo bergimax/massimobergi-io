@@ -1,6 +1,6 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
-import { servizi } from './servizi';
+import { servizi, casesFull } from './servizi';
 
 // English page /en/services/on-premise-or-cloud-ai/ (task 026). Same content as the Italian page
 // (src/content/it/servizi-ai-onprem-cloud.ts); the service block and the case are the approved Servizi texts.
@@ -59,7 +59,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
         id: 'case',
         title: 'A real case',
         intro: 'A project told without names: the client is a company.',
-        items: [servizi.cases.items[0]],
+        items: [casesFull.items[0]],
       },
     },
     {
