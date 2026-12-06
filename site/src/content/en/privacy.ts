@@ -3,9 +3,9 @@ import { site } from '../site';
 import { chrome } from './chrome';
 
 // English privacy policy: a block-by-block mirror of the Italian policy (src/content/it/privacy.ts),
-// with the same sections, paragraphs, list items and links. AI-drafted, not legally reviewed: the
-// maintainer approves it (ideally after a professional check, together with the Italian text)
-// before publishing (D-020, D-040, task 008). If the Italian text changes, this file is re-synced
+// with the same sections, paragraphs, list items and links. AI-drafted, not legally reviewed: approved by the
+// maintainer on 2026-12-06 together with the Italian text, who waived the professional check
+// (D-020, D-040, task 008). If the Italian text changes, this file is re-synced
 // in the same task. It adds nothing the Italian text does not say: no article numbers, no
 // "compliant", no country after the town, no statement about which version prevails.
 // Tone D-035: first person singular, a direct "you", British spelling.
@@ -270,7 +270,7 @@ export const privacy: PrivacyContent = {
       ],
       // Draft date, equal to the Italian one. Release/Ops sets the final date in both files on the
       // day the maintainer approves the text (P8, G6).
-      updated: { label: 'Last updated', date: '2026-12-02' },
+      updated: { label: 'Last updated', date: '2026-12-06' },
     },
   ],
 };
