@@ -141,8 +141,25 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1rem;
+}
+
+/* Header order (task 048): menu button on the left, then the name, the language switcher on the right.
+   Without popover support the plain list sits below the row instead. */
+.header-menu {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.lang-switch {
+  margin-left: auto;
+}
+
+@supports selector(:popover-open) {
+  .header-menu {
+    order: 0;
+    flex-basis: auto;
+  }
 }
 
 .brand {
@@ -296,13 +313,6 @@ a:hover {
       }
     }
   }
-}
-
-.header-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 1rem;
 }
 
 .site-nav a[aria-current='page'],
