@@ -71,6 +71,8 @@ export const home: HomeContent = {
     catalogName: 'Servizi e formazione',
     areaServed: [
       { type: 'AdministrativeArea', name: 'Brescia e provincia' },
+      // provisional (task 060): visible in the intro as "da remoto in tutta Italia". Lombardia is not listed ("solo saltuariamente").
+      { type: 'Country', name: 'Italia' },
     ],
     locality: 'Lumezzane',
     region: 'BS',

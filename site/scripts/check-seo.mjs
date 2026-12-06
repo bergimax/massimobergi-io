@@ -728,7 +728,7 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
     '/servizi/sviluppo-software-su-misura/': ['WebPage', 'Person', 'Service'],
     '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
     '/chi-sono/': ['AboutPage', 'Person'],
-    '/contatti/': ['ContactPage', 'Person'],
+    '/contatti/': ['ContactPage', 'Person', 'ProfessionalService'],
   };
   const jobTitle = { it: 'Consulente IT e AI', en: 'IT and AI Consultant' };
   const visible = (html) => unescapeHtml(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
@@ -764,6 +764,13 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
       if (n['@type'] === 'Service' && n.description) mustShow.push(...n.description.split(/(?<=[.:)])\s+/).slice(0, 1));
     }
     for (const v of mustShow) if (!text.includes(v)) fail(`${path}: JSON-LD value "${String(v).slice(0, 50)}" is not visible on the page`);
+    // task 060: every areaServed name is visible on the same page; Lombardia/Lombardy is never a served area
+    for (const n of nodes) for (const a of [].concat(n.areaServed ?? [])) {
+      const name = typeof a === 'string' ? a : a?.name;
+      if (!name || !text.includes(name)) fail(`${path}: areaServed "${name}" is not visible on the page`);
+      if (/lombard/i.test(name ?? '')) fail(`${path}: areaServed names Lombardia/Lombardy`);
+      if (a?.['@type'] === 'Country' && !(lang === 'it' ? /da remoto in tutta Italia/ : /remotely across Italy/).test(text)) fail(`${path}: areaServed Country without the visible remote-work sentence`);
+    }
     // forbidden keys
     const walkKeys = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walkKeys(x, f)); else if (o && typeof o === 'object') for (const [k, x] of Object.entries(o)) { f(k, x); walkKeys(x, f); } };
     walkKeys(ld, (k) => {

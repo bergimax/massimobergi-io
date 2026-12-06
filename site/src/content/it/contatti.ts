@@ -1,5 +1,6 @@
 import type { Contact, ContactFormContent, ContattiContent } from '../types';
 import { chrome } from './chrome';
+import { home } from './home';
 import { programmeCore } from './programmes';
 
 // Italian copy of the Contatti page (D-046): the former Contact section of the Home, moved unchanged.
@@ -71,6 +72,7 @@ export const contatti: ContattiContent = {
 
   structured: {
     jobTitle: 'Consulente IT e AI',
+    areaServed: home.structured.areaServed,
   },
 
   // provisional: h1 and one-sentence lead, built from the existing button label and the free first call.
@@ -78,6 +80,8 @@ export const contatti: ContattiContent = {
     id: 'intro',
     title: "Contattami",
     text: "Scrivimi due righe su cosa ti serve: la prima chiamata è gratuita.",
+    // provisional (task 060): territory line under the intro, same meaning as `contact.area`.
+    credibility: 'Lavoro in presenza a Brescia e provincia (in Lombardia e nelle zone limitrofe solo saltuariamente) e da remoto in tutta Italia.',
   },
 
   contact,

@@ -60,7 +60,8 @@ const services: Services = {
 const howIWork: HowIWork = {
   id: 'come-lavoro',
   title: 'Come lavoro',
-  intro: 'Quattro passi, dalla prima chiamata al supporto dopo la consegna.',
+  // provisional (task 060): territory sentence added to the intro.
+  intro: 'Quattro passi, dalla prima chiamata al supporto dopo la consegna. Lavoro in presenza a Brescia e provincia (in Lombardia e nelle zone limitrofe solo saltuariamente) e da remoto in tutta Italia.',
   steps: [
     { title: 'Chiamata iniziale gratuita', text: 'Ci sentiamo per capire di cosa hai bisogno.' },
     {

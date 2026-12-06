@@ -59,7 +59,8 @@ const services: Services = {
 const howIWork: HowIWork = {
   id: 'how-i-work',
   title: 'How I work',
-  intro: 'Four steps, from the first call to support after delivery.',
+  // provisional (task 060): territory sentence added to the intro.
+  intro: 'Four steps, from the first call to support after delivery. I work in person in Brescia and its province (in Lombardy and neighbouring areas only occasionally) and remotely across Italy.',
   steps: [
     { title: 'Free initial call', text: 'We talk so that I can understand what you need.' },
     {
