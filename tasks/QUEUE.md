@@ -52,6 +52,15 @@ session at the end of the queue; nothing is published before it.
 | R-005 | Review: sitemap, robots, llms.txt copy, favicons, deploy checks (`tasks/R-005-review-sitemap-llms.md`) | review | decided (fix 017) | |
 | R-011 | Review: search pages copy, slugs, links (`tasks/R-011-review-search-pages.md`) | review | answered | Q1-Q4, Q6, Q7 answered in chat and applied; Q5 (duplicate text) fixed in task 036 |
 | 037 | Close Privacy: professional check waived, G6 met (`updated.date` 2026-12-06 in both languages, sitemap `lastmod` follows) | build | ready-for-review | branch `task/037-close-privacy` |
+| 039 | Visibility check 2026-12-06 (seo-tester + geo-tester): report filed (`tasks/039-visibility-2026-12-06.md`), GEO table in `docs/geo-log.md` | visibility | done | |
+| 040 | Maintainer: verify Google Search Console and Bing Webmaster (DNS TXT), submit sitemap, request indexing of /, /servizi/, /formazione/, the two child pages; re-run tests in 2-4 weeks (same as step 2 below) | seo/geo | blocked (DNS, maintainer) | P1 of 039 |
+| 041 | Maintainer: GitHub bio, e.g. "Consulente IT e AI · Brescia · massimobergi.io" + site URL; align LinkedIn headline and About | geo | waiting-maintainer | no site change |
+| 042 | Home: standalone first sentence, IT and EN | geo | ready-for-review | applied in PR (task 046 branch) on the maintainer's "apply" of 2026-12-06; replaces the hero subtitle |
+| 043 | /servizi/ and /en/services/: short visible FAQ + FAQPage | geo | waiting-maintainer | R-013 Q2: not applied; the geo-expert writes the exact text from the facts first, then the maintainer reads it |
+| 044 | /formazione/ title "Formazione informatica per scuole e aziende — Brescia" | seo | ready-for-review | applied in the same PR |
+| 045 | /formazione/ security phrase in the FAQ answer; /en/training/ title shortened to 44 characters | seo | ready-for-review | applied in the same PR |
+| 046 | Markup/ops from 039 | seo/geo | done (nothing to change) | canonical on `/contatti/?tipo=...` is already `/contatti/` (checked live); www is a single hop over HTTPS; Course `inLanguage` stays `it` (D-042); `lastmod` stays on the Privacy pair only (honest by design, check-seo); `no-cache` on pages stays (Contatti stale-cache incident), longer cache for static assets is an optional ops change on the VPS, not done |
+| R-013 | Review: visibility proposals with visible copy (`tasks/R-013-review-visibility-2026-12-06.md`) | review | answered in part | Q1, Q3, Q4, Q5 applied (recommended options) on the maintainer's instruction; Q2 (FAQ) open |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
 **Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).

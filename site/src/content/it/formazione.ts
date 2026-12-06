@@ -46,7 +46,7 @@ export const formazione: FormazioneContent = {
   lang: 'it',
 
   meta: {
-    title: 'Formazione informatica e AI a Brescia — Massimo Bergi',
+    title: 'Formazione informatica per scuole e aziende — Brescia',
     description:
       'Corsi di informatica, sicurezza informatica e AI per scuole e aziende: online o in presenza a Brescia e provincia, Italia. Materiali inclusi.',
     ogLocale: 'it_IT',
@@ -194,7 +194,7 @@ export const formazione: FormazioneContent = {
       },
       {
         question: 'C\'è un corso di sicurezza informatica per i dipendenti?',
-        answer: `Sì: ${pSec.name} è per tutti i dipendenti. Dura ${pSec.duration} e non richiede nessuna conoscenza di partenza.`,
+        answer: `Sì: ${pSec.name} è il corso di sicurezza informatica per aziende, per tutti i dipendenti. Dura ${pSec.duration} e non richiede nessuna conoscenza di partenza.`,
       },
       {
         question: 'I corsi sono online o in presenza, e dove si tengono?',
