@@ -4,6 +4,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import Services from '../../components/Services.astro';
 import HowIWork from '../../components/HowIWork.astro';
 import Cases from '../../components/Cases.astro';
+import Faq from '../../components/Faq.astro';
 import RequestCta from '../../components/RequestCta.astro';
 import ServiziJsonLd from '../../components/ServiziJsonLd.astro';
 import { servizi as c } from '../../content/it/servizi';
@@ -27,5 +28,6 @@ const path = '/servizi/';
   <Services content={c.services} />
   <HowIWork content={c.howIWork} />
   <Cases content={c.cases} />
+  <Faq content={c.faq} />
   <RequestCta content={c.request} />
 </BaseLayout>

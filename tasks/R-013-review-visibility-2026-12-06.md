@@ -1,6 +1,6 @@
 # R-013 — Review: visibility proposals that change visible copy
 
-Type: review. Status: answered in part (maintainer, chat 2026-12-06: "leggi gli esiti e applica le modifiche"). Q1, Q3, Q4, Q5 applied with the recommended options and the exact wording above (task 046 branch); Q2 not applied: the FAQ text still has to be written from the facts and read. Public copy must come from the facts sheet only.
+Type: review. Status: answered in part (maintainer, chat 2026-12-06: "leggi gli esiti e applica le modifiche"). Q1, Q3, Q4, Q5 applied with the recommended options and the exact wording above (task 046 branch); Q2 applied afterwards (task 043, 2026-12-06): four answers written from the facts, in the PR for reading. Public copy must come from the facts sheet only.
 
 ## Q1 Home: standalone first sentence (task 042, geo)
 Proposal, IT: "Sono Massimo Bergi, consulente IT e AI freelance a Brescia: aiuto aziende e scuole con consulenza, sviluppo e formazione, in presenza a Brescia e provincia e da remoto in tutta Italia."

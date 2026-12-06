@@ -144,6 +144,35 @@ export const servizi: ServiziContent = {
   howIWork,
   cases,
 
+  // provisional (task 043, R-013 Q2, D-040): short FAQ, answers only from the facts (services, first call,
+  // territory, free quote); no price, no figure.
+  faq: {
+    id: 'faq',
+    title: 'Frequently asked questions about the services',
+    items: [
+      {
+        question: 'What services do you offer to companies?',
+        answer:
+          "I'm Massimo Bergi and I work with companies in three areas: AI implementation, IT consulting and revamping (upgrading obsolete systems to newer technologies), and custom software development. For each service I tell you up front what's included and what you receive at the end.",
+      },
+      {
+        question: 'How does the first call work?',
+        answer:
+          "The first call is free: we talk to understand what you need. Then I write you a proposal with scope, timing and cost.",
+      },
+      {
+        question: 'Do you work outside Brescia?',
+        answer:
+          'Yes. I work in person in Brescia and its province, and in Lombardy and neighbouring areas only occasionally. Remotely I work with companies across Italy.',
+      },
+      {
+        question: 'How much does a project cost?',
+        answer:
+          'The quote is free: after the first call you receive a proposal with scope, timing and cost.',
+      },
+    ],
+  },
+
   // provisional: lead sentence of the call to action, from the existing contact intro and "first call is free".
   // The button label is the existing "Let's talk".
   request: {

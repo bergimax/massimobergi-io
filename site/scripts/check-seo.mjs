@@ -723,7 +723,7 @@ group('Home is light: no Servizi, Come lavoro, Casi, Chi sono or Contatti sectio
 group('JSON-LD: expected node types per page, one Person (same @id, name, jobTitle), only visible values, urls resolve to built pages and ids, no offers/price/image', (fail) => {
   const wantTypes = {
     '/': ['Person', 'ProfessionalService', 'WebSite'],
-    '/servizi/': ['Person', 'Service', 'Service', 'Service'],
+    '/servizi/': ['Person', 'Service', 'Service', 'Service', 'FAQPage'],
     '/servizi/ai-aziendale-on-premise-o-cloud/': ['WebPage', 'Person', 'Service'],
     '/servizi/sviluppo-software-su-misura/': ['WebPage', 'Person', 'Service'],
     '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
