@@ -73,6 +73,8 @@ export const home: HomeContent = {
     catalogName: 'Services and training',
     areaServed: [
       { type: 'AdministrativeArea', name: 'Brescia and its province' },
+      // provisional (task 060): visible in the intro as "remotely across Italy". Lombardy is not listed ("only occasionally").
+      { type: 'Country', name: 'Italy' },
     ],
     locality: 'Lumezzane',
     region: 'BS',

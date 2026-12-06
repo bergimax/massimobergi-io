@@ -73,6 +73,8 @@ session at the end of the queue; nothing is published before it.
 | 058 | Distinct og images | seo | deferred | not applied: new image design (D-045) and per-page alt texts, low priority (R-014 Q6) |
 | R-014 | Review: second visibility run (`tasks/R-014-review-visibility-second-run.md`) | review | answered in part | Q1, Q2, Q3 applied (maintainer, chat 2026-12-06); Q4 needs a fact; Q5 blocked by D-051; Q6 deferred |
 | 059 | Re-run seo-tester and geo-tester with Search Console and Bing data | visibility | planned for 2026-12-20 | same 8 + 9 queries |
+| 060 | Local visibility Brescia: schema audit, territory wording on Contatti and parity (`tasks/060-local-visibility-brescia.md`; competitor findings) | seo + geo | ready-for-review | provisional copy; reviews, aggregateRating, case study, address blocked (see C table) |
+| R-015 | Review: local visibility, Google Business Profile and reviews (`tasks/R-015-review-local-visibility.md`) | review | waiting-maintainer | maintainer has no Google reviews yet (2026-12-06); Q1-Q3 decide the profile work |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
 **Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).

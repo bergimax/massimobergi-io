@@ -258,6 +258,8 @@ export interface ContattiContent {
   chrome: Chrome;
   structured: {
     jobTitle: string;
+    /** Same areaServed as the Home ProfessionalService; every name is visible on the page (task 060). */
+    areaServed: { type: 'AdministrativeArea' | 'Country'; name: string }[];
   };
   intro: PageIntro;
   contact: Contact;
