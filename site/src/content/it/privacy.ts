@@ -2,8 +2,8 @@ import type { PrivacyContent } from '../types';
 import { site } from '../site';
 import { chrome } from './chrome';
 
-// Italian privacy policy. AI-drafted, not legally reviewed: the maintainer approves it
-// (ideally after a professional check) before publishing (D-020, D-040, task 003).
+// Italian privacy policy. AI-drafted, not legally reviewed. Approved by the maintainer on 2026-12-06, who
+// waived the professional check (D-020, D-040, task 003); `updated.date` is that approval day (gate G6).
 // It describes the planned system of specs.md (form AD-003, Gmail D-029, Umami AD-004,
 // retention D-027, backups AD-007). Tone D-035: informal "tu", first person singular.
 // Never write that the site is compliant; no article numbers; no price; no private data.
@@ -269,7 +269,7 @@ export const privacy: PrivacyContent = {
         },
       ],
       // Draft date. Release/Ops sets the final date on the day the maintainer approves the text (P13, G6).
-      updated: { label: 'Ultimo aggiornamento', date: '2026-12-02' },
+      updated: { label: 'Ultimo aggiornamento', date: '2026-12-06' },
     },
   ],
 };

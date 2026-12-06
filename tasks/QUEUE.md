@@ -51,6 +51,7 @@ session at the end of the queue; nothing is published before it.
 | R-008 | Review: English Privacy copy, provisional choices and publish gates (`tasks/R-008-review-english-privacy.md`) | review | decided (fix 016) | |
 | R-005 | Review: sitemap, robots, llms.txt copy, favicons, deploy checks (`tasks/R-005-review-sitemap-llms.md`) | review | decided (fix 017) | |
 | R-011 | Review: search pages copy, slugs, links (`tasks/R-011-review-search-pages.md`) | review | answered | Q1-Q4, Q6, Q7 answered in chat and applied; Q5 (duplicate text) fixed in task 036 |
+| 037 | Close Privacy: professional check waived, G6 met (`updated.date` 2026-12-06 in both languages, sitemap `lastmod` follows) | build | ready-for-review | branch `task/037-close-privacy` |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
 **Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).
@@ -63,7 +64,7 @@ session at the end of the queue; nothing is published before it.
 3. Uptime Kuma: the maintainer enters the notification with the settings in `ops/uptime-kuma/README.md` (Q6 decided 2026-12-06) and presses "Test".
 4. Watch Search Console for the two child pages of Servizi (duplicate content, R-011 Q5).
 5. Last, by the maintainer's choice: SSH. Remove the install SSH key from the VPS and delete `/root/umami-admin-password` and `/root/kuma-admin-password` after copying them.
-6. Open question: whether the Privacy page still needs the professional check (Q2/Q5); the maintainer approved the copy on 2026-12-06 but did not mention the check.
+6. ~~Privacy professional check~~ waived by the maintainer 2026-12-06; Privacy closed (task 037).
 7. Gallo S.p.A.: the name stays out until written permission (D-023).
 
 Blocked (need the maintainer; not deferrable): none. The publish approval is the `production` environment click on each run.

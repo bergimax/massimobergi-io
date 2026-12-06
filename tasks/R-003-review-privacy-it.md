@@ -1,5 +1,5 @@
 # R-003 — Maintainer review: Italian Privacy policy (task 003)
-Status: decided-fix-pending
+Status: closed (2026-12-06)
 Type: review
 Depends on: 003 (done, Reviewer APPROVE for the build)
 Labels: docs
@@ -51,4 +51,4 @@ Status: decided; fix task 013 (Italian and English together, EN-G14, EN-G19). Pu
 
 
 ## Gates after the install (2026-12-02)
-G1, G2 and G4 met (see the install report in `tasks/030-server-services.md`). G5 still open: Hostinger snapshot cycle and one test restore; Gmail copies at 12 months. Professional check pending.
+G1, G2 and G4 met (see the install report in `tasks/030-server-services.md`). G5 still open: Hostinger snapshot cycle and one test restore; Gmail copies at 12 months. **Closed 2026-12-06** (maintainer, chat): G5 closed (backups confirmed), the Privacy copy approved, the professional check (Q2, Q5) **waived**, G6 met: `updated.date` set to 2026-12-06 in both languages (task 037). The text stays AI-drafted and the page makes no compliance claim.
