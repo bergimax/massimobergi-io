@@ -23,10 +23,9 @@ export const home: HomeContent = {
   hero: {
     eyebrow: 'Consulente IT e AI · Brescia',
     title: 'Massimo Bergi, Consulente IT e AI',
-    // R-013 Q1 (approved by the maintainer 2026-12-06): standalone first sentence, quotable on its own.
-    subtitle: 'Sono Massimo Bergi, consulente IT e AI freelance a Brescia: aiuto aziende e scuole con consulenza, sviluppo e formazione, in presenza a Brescia e provincia e da remoto in tutta Italia.',
-    valueSentence:
-      "Porto l'AI e le competenze tecniche nelle aziende e nelle scuole, e faccio in modo che l'infrastruttura funzioni.",
+    // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
+    subtitle:
+      "Sono Massimo Bergi, consulente IT e AI freelance. Affianco aziende e scuole con servizi di consulenza, sviluppo e formazione, garantendo che l'infrastruttura tecnologica funzioni in modo solido e affidabile. Opero in presenza a Brescia e provincia, e da remoto in tutta Italia.",
     primaryCta: { label: 'Parliamone', href: '/contatti/' },
     secondaryCta: { label: 'Scopri la formazione', href: '/formazione/' },
   },

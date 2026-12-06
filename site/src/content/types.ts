@@ -60,7 +60,7 @@ export interface Hero {
   eyebrow: string;
   title: string; // the h1
   subtitle: string;
-  valueSentence: string;
+  valueSentence?: string;
   primaryCta: Link;
   secondaryCta: Link;
 }
