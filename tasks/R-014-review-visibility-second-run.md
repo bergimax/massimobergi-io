@@ -1,6 +1,6 @@
 # R-014 — Review: visibility proposals, second run (2026-12-06)
 
-Type: review. Status: waiting-maintainer. Nothing here is applied. Wording below uses only facts already on the site.
+Type: review. Status: answered in part (maintainer, chat 2026-12-06: "applica tutte le modifiche suggerite"). Applied: Q1, Q2, Q3 (task PR). Not applied: Q4 (needs a true fact), Q5 (conflicts with D-051), Q6 (deferred, new image design). Wording below uses only facts already on the site.
 
 ## Q1 Servizi title (task 053, seo)
 Now: "Servizi AI, IT e software a Brescia — Massimo Bergi" (51). Proposed: "Consulenza IT, AI e software a Brescia — Massimo Bergi" (53); EN "IT consulting, AI and software in Brescia — Massimo Bergi" (56, within the 60 limit). Reason: the target "consulenza IT aziende Brescia" is only in the description today. Recommended: yes. Alternative: keep.
