@@ -50,9 +50,9 @@ export const home: HomeContent = {
         link: { label: 'Vedi la formazione', href: '/formazione/' },
       },
       {
-        title: 'Assistenza IT e sviluppo software',
+        title: 'Consulenza IT e sviluppo software',
         text: `${servizi.services.items[1].include} ${servizi.services.items[2].delivery}`,
-        link: { label: 'Scopri assistenza e sviluppo', href: '/servizi/' },
+        link: { label: 'Scopri consulenza e sviluppo', href: '/servizi/' },
       },
     ],
   },

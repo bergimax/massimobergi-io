@@ -7,7 +7,7 @@
 ## Pagine (italiano)
 
 - [Home](https://massimobergi.io/): chi è Massimo Bergi e cosa fa: AI, formazione, IT e software.
-- [Servizi](https://massimobergi.io/servizi/): i tre servizi (implementazione AI, assistenza e consulenza IT, sviluppo software su misura), come lavora e casi descritti senza nomi di clienti. La prima chiamata è gratuita.
+- [Servizi](https://massimobergi.io/servizi/): i tre servizi (implementazione AI, consulenza IT e revamping, sviluppo software su misura), come lavora e casi descritti senza nomi di clienti. La prima chiamata è gratuita.
 - [AI aziendale, on-premise o cloud](https://massimobergi.io/servizi/ai-aziendale-on-premise-o-cloud/): AI interna, on-premise o cloud.
 - [Sviluppo software su misura](https://massimobergi.io/servizi/sviluppo-software-su-misura/): automazioni, applicazioni, web app e dashboard.
 - [Formazione](https://massimobergi.io/formazione/): quattro programmi per scuole e aziende (Informatica di base, Sicurezza informatica di base, AI base, AI avanzata), online e/o in presenza (in presenza sempre presso la sede del cliente o della scuola); materiali inclusi. I corsi si tengono in italiano, in inglese su richiesta.
@@ -21,7 +21,7 @@
 ## Pages (English)
 
 - [Home](https://massimobergi.io/en/): who Massimo Bergi is and what he does: AI, training, IT and software.
-- [Services](https://massimobergi.io/en/services/): the three services (AI implementation, IT support and consulting, custom software development), how he works and projects described without client names. The first call is free.
+- [Services](https://massimobergi.io/en/services/): the three services (AI implementation, IT consulting and system revamping, custom software development), how he works and projects described without client names. The first call is free.
 - [AI for companies, on-premise or cloud](https://massimobergi.io/en/services/on-premise-or-cloud-ai/): in-house AI, on-premise or cloud.
 - [Custom software development](https://massimobergi.io/en/services/custom-software-development/): automations, applications, web apps and dashboards.
 - [Training](https://massimobergi.io/en/training/): four programmes for schools and companies (Basic IT skills, Cybersecurity basics, AI basics, Advanced AI), online and/or in person (in person always at the client's or school's premises); materials included. Courses are taught in Italian, in English on request.

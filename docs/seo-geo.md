@@ -29,7 +29,7 @@ territory, tone) come from the **facts sheet**
 | Audience | Companies and schools |
 | Territory | Brescia and province in person; Lombardy occasionally; all Italy remotely |
 | Languages | Italian and English, **informal "tu"** in Italian copy |
-| Offer | AI implementation, IT support/consulting, custom software; training: Informatica di base, Sicurezza informatica di base, AI base, AI avanzata |
+| Offer | AI implementation, IT consulting and revamping (Linux and Windows systems; not helpdesk or ticketing), custom software; training: Informatica di base, Sicurezza informatica di base, AI base, AI avanzata |
 
 **Never use** "Ingegnere" / "Ing." (no state licence). Use "laureato in Ingegneria
 informatica". Prices are not public: no price in copy, schema or `llms.txt`. No client
@@ -68,7 +68,7 @@ Recommend: single page at launch with stable anchors, then split.
 
 **Candidate queries** (Ipotesi, validate with Search Console data): consulente AI
 Brescia; formazione AI per aziende Brescia; corso sicurezza informatica dipendenti;
-formazione informatica scuole Brescia; automazioni AI per PMI; assistenza IT aziende
+formazione informatica scuole Brescia; automazioni AI per PMI; consulenza IT aziende
 Brescia. Map each to one page; do not stuff keywords.
 
 **Measurement**: Search Console and Bing Webmaster Tools (domain verification by DNS

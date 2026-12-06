@@ -54,7 +54,7 @@ export const privacy: PrivacyContent = {
             ['email;'],
             ['organisation, only if you want to give it (it is optional);'],
             ['phone, only if you want to give it (it is optional);'],
-            ['type of request (AI, IT support, development, training, other);'],
+            ['type of request (AI, IT consulting, development, training, other);'],
             ['your message.'],
           ],
         },

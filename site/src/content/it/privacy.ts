@@ -52,7 +52,7 @@ export const privacy: PrivacyContent = {
             ['email;'],
             ['organizzazione, solo se vuoi indicarla (è facoltativa);'],
             ['telefono, solo se vuoi indicarlo (è facoltativo);'],
-            ['tipo di richiesta (AI, assistenza IT, sviluppo, formazione, altro);'],
+            ['tipo di richiesta (AI, consulenza IT, sviluppo, formazione, altro);'],
             ['il tuo messaggio.'],
           ],
         },
