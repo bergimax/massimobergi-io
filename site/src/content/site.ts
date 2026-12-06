@@ -8,6 +8,8 @@ export const site = {
   email: 'massimo.bergi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/massimobergi/',
   github: 'https://github.com/bergimax',
+  // Google Business Profile (task 062; the maintainer's share link, used as given on his instruction, 2026-12-06).
+  googleProfile: 'https://share.google/kwo9dVdmBYMW78Dnu',
   // Open Graph card shared by both languages (a text card, generated once; public/og-image.png).
   ogImage: { path: '/og-image.png', width: 1200, height: 630, type: 'image/png' },
 } as const;

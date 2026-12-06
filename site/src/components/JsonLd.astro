@@ -40,6 +40,7 @@ const graph = {
       // `inLanguage` do not belong to it, so the person is linked with `founder` and the
       // services are listed in a catalog of Service items (no offers, no prices).
       founder: { '@id': personId },
+      sameAs: [site.googleProfile],
       areaServed: structured.areaServed.map((area) => ({ '@type': area.type, name: area.name })),
       address: {
         '@type': 'PostalAddress',

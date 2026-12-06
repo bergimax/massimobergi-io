@@ -42,6 +42,7 @@ const graph = {
       name: `${site.name} — ${content.structured.jobTitle}`,
       url: `${site.origin}${homePath}`,
       founder: { '@id': personId },
+      sameAs: [site.googleProfile],
       areaServed: content.structured.areaServed.map((area) => ({ '@type': area.type, name: area.name })),
     },
   ],
