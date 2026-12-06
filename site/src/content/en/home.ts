@@ -24,10 +24,10 @@ export const home: HomeContent = {
 
   hero: {
     eyebrow: 'IT and AI Consultant · Brescia',
-    title: 'Massimo Bergi, IT and AI Consultant',
+    title: 'Massimo Bergi, IT and AI Consultant in Brescia',
     // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
     subtitle:
-      "I'm Massimo Bergi, a freelance IT and AI consultant. I work alongside companies and schools with consulting, development and training services, making sure the technology infrastructure works solidly and reliably. I operate in person in Brescia and its province, and remotely across Italy.",
+      "I'm Massimo Bergi, a freelance IT and AI consultant. I work alongside companies and schools with consulting, development and training services, making sure the technology infrastructure works solidly and reliably. I operate in person in Brescia and its province (in Lombardy only occasionally) and remotely across Italy.",
     primaryCta: { label: "Let's talk", href: '/en/contact/' },
     secondaryCta: { label: 'Explore the training', href: '/en/training/' },
   },

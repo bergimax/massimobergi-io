@@ -121,7 +121,7 @@ export const servizi: ServiziContent = {
   // provisional: title and description of the page (search target "consulenza IT aziende Brescia", D-037, D-051).
   meta: {
     title:
-      'AI, IT consulting and custom software services in Brescia',
+      'IT consulting, AI and software in Brescia — Massimo Bergi',
     description:
       'AI implementation, IT consulting and system revamping and custom software development for companies in Brescia and its province. Free quote.',
     ogLocale: 'en_GB',
