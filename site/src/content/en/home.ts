@@ -25,10 +25,9 @@ export const home: HomeContent = {
   hero: {
     eyebrow: 'IT and AI Consultant · Brescia',
     title: 'Massimo Bergi, IT and AI Consultant',
-    // R-013 Q1 (approved by the maintainer 2026-12-06): standalone first sentence, quotable on its own.
-    subtitle: "I'm Massimo Bergi, a freelance IT and AI consultant in Brescia, Italy: I help companies and schools with consulting, development and training, in person in Brescia and its province and remotely across Italy.",
-    valueSentence:
-      'I bring AI and technical skills to companies and schools, and I make sure the infrastructure works.',
+    // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
+    subtitle:
+      "I'm Massimo Bergi, a freelance IT and AI consultant. I work alongside companies and schools with consulting, development and training services, making sure the technology infrastructure works solidly and reliably. I operate in person in Brescia and its province, and remotely across Italy.",
     primaryCta: { label: "Let's talk", href: '/en/contact/' },
     secondaryCta: { label: 'Explore the training', href: '/en/training/' },
   },
