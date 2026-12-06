@@ -35,7 +35,7 @@ session at the end of the queue; nothing is published before it.
 | 021 | Form service (FastAPI, SQLite, systemd, Caddy `/api/contact`; D-017, D-027, D-029, AD-003) | ops | merged into 030, done | live 2026-12-02 |
 | 025 | Umami (Docker, `stats.` subdomain; D-019, AD-004) | ops | merged into 030, done | live 2026-12-02 |
 | 023 | Uptime Kuma (Docker, SSH tunnel; AD-008) | ops | merged into 030, done | three monitors; notification recipient and hours still to set by the maintainer (Q6) |
-| 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | in-progress (maintainer) | Google TXT live in DNS 2026-12-01; maintainer verifies and submits the sitemap; Bing method to confirm |
+| 024 | Search Console and Bing verification, DNS `TXT` (D-026) | ops | done (maintainer, 2026-12-06) | Google TXT live in DNS 2026-12-01; maintainer verifies and submits the sitemap; Bing method to confirm |
 | 031 | Language switcher: small flags (Italy, United Kingdom) | build | done (published 2026-12-02) | PR #14 |
 | 032 | Side menu on the left and a family of SVG illustrations (D-049, D-050) | build | done (published 2026-12-02) | PR #15 |
 | 033 | Install script: define the `contact_api` snippet before the site block that imports it | ops | done (published 2026-12-02) | PR #16 |
@@ -70,13 +70,13 @@ session at the end of the queue; nothing is published before it.
 
 **Published 2026-12-01:** PR #4, #6, #7 and #8 merged, 16 pages live (the footer-count check in `deploy.yml` now follows the built page count). Next steps below are renumbered from there.
 
-**Next steps (updated 2026-12-06):**
-1. Merge the task 036 PR (the maintainer reads it); the merge creates a production run waiting for the maintainer's approval.
-2. 024 Search Console and Bing: the maintainer verifies the Google property, submits the sitemap and picks the Bing method.
-3. Uptime Kuma: the maintainer enters the notification with the settings in `ops/uptime-kuma/README.md` (Q6 decided 2026-12-06) and presses "Test".
-4. Watch Search Console for the two child pages of Servizi (duplicate content, R-011 Q5).
-5. Last, by the maintainer's choice: SSH. Remove the install SSH key from the VPS and delete `/root/umami-admin-password` and `/root/kuma-admin-password` after copying them.
-6. ~~Privacy professional check~~ waived by the maintainer 2026-12-06; Privacy closed (task 037).
-7. Gallo S.p.A.: the name stays out until written permission (D-023).
+**Done 2026-12-06:** Kuma notification set and tested (Gmail SMTP, settings in `ops/uptime-kuma/README.md`); the two admin password files in `/root` shredded after the maintainer copied them; the install SSH key removed from the VPS (access closed); Search Console and Bing submitted by the maintainer; GitHub bio set; facts sheet updated.
 
-Blocked (need the maintainer; not deferrable): none. The publish approval is the `production` environment click on each run.
+**Next steps (updated 2026-12-06):**
+1. Search Console and Bing (024/040): wait for the first data, then re-run the seo-tester and geo-tester in 2-4 weeks (`docs/geo-log.md`).
+2. FAQ on Servizi (R-013 Q2, task 043): the geo-expert writes the text from the facts, the maintainer reads it.
+3. Optional ops: the form mail label still says "assistenza IT" (needs a form-api update on the VPS); longer cache for static assets in Caddy.
+4. Watch Search Console for the two child pages of Servizi (duplicate content, R-011 Q5).
+5. Gallo S.p.A.: the name stays out until written permission (D-023).
+
+Blocked (need the maintainer; not deferrable): none. The publish approval is the `production` environment click on each run. Server access for agents is closed; a new key is needed for any future server task.
