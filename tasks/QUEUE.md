@@ -64,6 +64,15 @@ session at the end of the queue; nothing is published before it.
 | 047 | IT consulting service rewritten: "Consulenza IT e revamping", Linux and Windows, revamping, not ticketing (D-051); Servizi, Home card, form label, llms.txt, Privacy list, checks | build | ready-for-review | PR on branch `task/047-consulenza-it-revamping`; the facts sheet still has the old service wording: the maintainer updates it |
 | 048 | Header: Menu button on the left, name, language switcher on the right (D-052) | build | ready-for-review | `Header.astro` and `global.css`; checked on desktop width in the browser; narrow phone width not checked |
 | 050 | Home hero: one paragraph written by the maintainer replaces the subtitle and the value sentence (IT; EN is a faithful translation, to be read) | build | ready-for-review | branch `task/050-home-intro` |
+| 052 | Visibility check 2026-12-06, second run (seo-tester + geo-tester): report `tasks/052-visibility-2026-12-06-second-run.md`, GEO table in `docs/geo-log.md` | visibility | done | no P1/P2 defect; site not yet indexed |
+| 053 | Servizi title with "consulenza IT" | seo | waiting-maintainer | R-014 Q1 |
+| 054 | Home H1 with the city | seo | waiting-maintainer | R-014 Q2, recommended no |
+| 055 | Home territory sentence | geo | waiting-maintainer | R-014 Q3, recommended no |
+| 056 | Example of revamping | geo | waiting-maintainer | R-014 Q4, needs a fact from the maintainer |
+| 057 | Explicit "not helpdesk" sentence | geo | waiting-maintainer | R-014 Q5, recommended no |
+| 058 | Distinct og images | seo | waiting-maintainer | R-014 Q6, low priority |
+| R-014 | Review: second visibility run (`tasks/R-014-review-visibility-second-run.md`) | review | waiting-maintainer | |
+| 059 | Re-run seo-tester and geo-tester with Search Console and Bing data | visibility | planned for 2026-12-20 | same 8 + 9 queries |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
 **Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).
