@@ -74,7 +74,7 @@ const howIWork: HowIWork = {
   ],
 };
 
-const cases: Cases = {
+export const casesFull: Cases = {
   id: 'casi',
   title: 'Casi',
   intro: "Due lavori, raccontati senza nomi: in entrambi i casi si tratta di un'azienda.",
@@ -102,6 +102,16 @@ const cases: Cases = {
       statusLabel: 'Stato',
       status: 'In fase di test.',
     },
+  ],
+};
+
+// Compact cards for the Servizi page (task 036): the full cases live on the two child pages, so the
+// text is not repeated. Summaries only reuse words of the approved cases (D-030, D-034).
+const cases: Cases = {
+  ...casesFull,
+  items: [
+    { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, installato su cloud dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
+    { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In fase di test.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
   ],
 };
 

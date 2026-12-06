@@ -73,7 +73,7 @@ const howIWork: HowIWork = {
   ],
 };
 
-const cases: Cases = {
+export const casesFull: Cases = {
   id: 'cases',
   title: 'Projects',
   intro: 'Two projects, told without names: in both cases the client is a company.',
@@ -101,6 +101,16 @@ const cases: Cases = {
       statusLabel: 'Status',
       status: 'In testing.',
     },
+  ],
+};
+
+// Compact cards for the Servizi page (task 036): the full cases live on the two child pages, so the
+// text is not repeated. Summaries only reuse words of the approved cases (D-030, D-034).
+const cases: Cases = {
+  ...casesFull,
+  items: [
+    { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, installed in the cloud after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
+    { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In testing.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
   ],
 };
 

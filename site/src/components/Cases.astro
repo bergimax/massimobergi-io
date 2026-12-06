@@ -20,6 +20,16 @@ const { content } = Astro.props;
           <li class="card">
             <h3>{item.title}</h3>
             {item.meta && <p class="meta">{item.meta}</p>}
+            {item.summary ? (
+              <>
+                <p>{item.summary}</p>
+                {item.link && (
+                  <p class="more">
+                    <a href={item.link.href}>{item.link.label}</a>
+                  </p>
+                )}
+              </>
+            ) : (
             <dl>
               <div>
                 <dt>{item.problemLabel}</dt>
@@ -34,6 +44,7 @@ const { content } = Astro.props;
                 <dd>{item.status}</dd>
               </div>
             </dl>
+            )}
           </li>
         ))
       }

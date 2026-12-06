@@ -101,6 +101,9 @@ export interface CaseItem {
   solution: string;
   statusLabel: string;
   status: string;
+  /** Compact card (Servizi page): when set, shown instead of problem/solution/status, with `link` to the full case. */
+  summary?: string;
+  link?: Link;
 }
 
 export interface Cases extends SectionHeading {

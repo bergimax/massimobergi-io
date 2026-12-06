@@ -1,6 +1,6 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
-import { servizi } from './servizi';
+import { servizi, casesFull } from './servizi';
 import { home } from './home';
 
 // Italian page /servizi/sviluppo-software-su-misura/ (task 026). Search target (D-037): "sviluppo software su misura Brescia".
@@ -49,7 +49,7 @@ export const serviziSoftware: SearchPageContent = {
         id: 'esempio',
         title: 'Un esempio',
         intro: "Un lavoro raccontato senza nomi: il cliente è un'azienda.",
-        items: [servizi.cases.items[1]],
+        items: [casesFull.items[1]],
       },
     },
     {

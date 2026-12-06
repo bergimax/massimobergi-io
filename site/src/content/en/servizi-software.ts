@@ -1,6 +1,6 @@
 import type { SearchPageContent, ServiceItem } from '../types';
 import { chrome } from './chrome';
-import { servizi } from './servizi';
+import { servizi, casesFull } from './servizi';
 import { home } from './home';
 
 // English page /en/services/custom-software-development/ (task 026). Same content as the Italian page
@@ -48,7 +48,7 @@ export const serviziSoftware: SearchPageContent = {
         id: 'example',
         title: 'An example',
         intro: 'A project told without names: the client is a company.',
-        items: [servizi.cases.items[1]],
+        items: [casesFull.items[1]],
       },
     },
     {
