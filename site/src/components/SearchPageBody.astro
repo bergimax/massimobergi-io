@@ -3,6 +3,7 @@ import type { SearchPageContent } from '../content/types';
 import PageIntro from './PageIntro.astro';
 import Services from './Services.astro';
 import Cases from './Cases.astro';
+import HowIWork from './HowIWork.astro';
 import RequestCta from './RequestCta.astro';
 
 interface Props {
@@ -20,6 +21,7 @@ const { content, art } = Astro.props;
   content.sections.map((s) => {
     if (s.kind === 'service') return <Services content={{ ...s.heading, items: [s.item] }} />;
     if (s.kind === 'case') return <Cases content={s.cases} />;
+    if (s.kind === 'how') return <HowIWork content={s.content} />;
     return (
       <section id={s.section.id} aria-labelledby={`${s.section.id}-title`}>
         <div class="wrap">

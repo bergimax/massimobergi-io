@@ -28,7 +28,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
   intro: {
     id: 'intro',
     title: 'AI aziendale: on-premise o cloud?',
-    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia: aiuto le aziende ad avere un assistente AI interno, con tutti i componenti ospitati in proprio, e a decidere se installarlo on-premise o su cloud. In un lavoro recente l\'analisi costi-benefici ha portato a un\'installazione su cloud con componenti auto-ospitati.',
+    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia: aiuto le aziende ad avere un assistente AI interno, con tutti i componenti ospitati in proprio, e a decidere se installarlo on-premise o su cloud. In un lavoro recente la scelta tra le due soluzioni è arrivata dopo aver analizzato attentamente i costi e i benefici di entrambe.',
   },
 
   sections: [
@@ -65,14 +65,9 @@ export const serviziAiOnPremCloud: SearchPageContent = {
       },
     },
     {
-      kind: 'text',
-      // provisional: one-line pointer to Come lavoro on Servizi (facts: D-032).
-      section: {
-        id: 'come-lavoro',
-        title: 'Come lavoro',
-        paragraphs: ['Si parte da una chiamata iniziale gratuita e da una proposta con scopo, tempi e costo.'],
-        links: [{ label: 'I quattro passi, nella pagina Servizi', href: '/servizi/#come-lavoro' }],
-      },
+      kind: 'how',
+      // The same "Come lavoro" block as on the Servizi page (intro and four steps), reused unchanged.
+      content: servizi.howIWork,
     },
     {
       kind: 'text',

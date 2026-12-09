@@ -44,7 +44,7 @@ export const serviziSoftware: SearchPageContent = {
     },
     {
       kind: 'case',
-      // provisional: h2 and intro; the card is the approved case 2 of the Servizi page ("in fase di test", no result).
+      // provisional: h2 and intro; the card is the approved case 2 of the Servizi page ("in produzione").
       cases: {
         id: 'esempio',
         title: 'Un esempio',
@@ -65,17 +65,9 @@ export const serviziSoftware: SearchPageContent = {
       },
     },
     {
-      kind: 'text',
-      // provisional: one-line pointer to Come lavoro on Servizi (facts: D-032).
-      section: {
-        id: 'come-lavoro',
-        title: 'Come lavoro',
-        paragraphs: [
-          'Si parte da una chiamata iniziale gratuita e da una proposta con scopo, tempi e costo.',
-          'Lavoro in presenza a Brescia e provincia e da remoto in tutta Italia.',
-        ],
-        links: [{ label: 'I quattro passi, nella pagina Servizi', href: '/servizi/#come-lavoro' }],
-      },
+      kind: 'how',
+      // The same "Come lavoro" block as on the Servizi page (intro and four steps), reused unchanged.
+      content: servizi.howIWork,
     },
     {
       kind: 'text',

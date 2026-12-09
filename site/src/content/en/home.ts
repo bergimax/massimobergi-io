@@ -47,7 +47,7 @@ export const home: HomeContent = {
       },
       {
         title: 'Training',
-        text: 'Four courses for schools and companies. Teacher of electrical engineering, electrical safety and computer science.',
+        text: 'Five courses for schools and companies. Teacher of electrical engineering, electrical safety and computer science.',
         link: { label: 'See the training', href: '/en/training/' },
       },
       {

@@ -15,9 +15,9 @@ const services: Services = {
       name: 'AI implementation',
       includeLabel: "What's included",
       include:
-        'Internal AI assistants, automations (repetitive tasks that the computer does on its own) and integrations with the systems the company already uses (getting different programs to talk to each other).',
+        'Internal AI assistants, automations and, where needed, integrations with the systems the company already uses.',
       deliveryLabel: 'What you receive',
-      delivery: 'A working, documented assistant or automation, with training on how to use it.',
+      delivery: 'A working, documented assistant or automation, with training on how to use it and, if needed, support after delivery.',
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
@@ -40,13 +40,13 @@ const services: Services = {
       includeLabel: "What's included",
       include: 'Four types of project:',
       includeList: [
-        'Automations and integrations: getting the computer to do repetitive tasks and getting programs to talk to each other (Python, n8n or Make, API: the connections that let different programs exchange data).',
-        'AI applications and agents: programs that use AI to complete a task (Claude, Claude Agent SDK).',
-        'Web apps and APIs: applications you use from the browser and the connections with other systems (Python, JavaScript, SQL databases: data stores organised in tables).',
+        'Automations and integrations: getting the computer to do repetitive tasks and getting programs to talk to each other (Python, n8n or Make, API).',
+        'AI applications and agents: programs that use AI to complete a task (Claude, Claude Agent SDK, ChatGPT, Gemini).',
+        'Web apps and APIs: applications you use from the browser and the connections with other systems (Python, JavaScript, SQL databases).',
         "Data analysis and dashboards: the company's data read and summarised in clear pages (Python, SQL).",
       ],
       deliveryLabel: 'What you receive',
-      delivery: 'The software delivered with its code, documentation and initial support.',
+      delivery: 'The software delivered with its code, documentation, and support at the start and in production.',
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
@@ -60,17 +60,17 @@ const howIWork: HowIWork = {
   id: 'how-i-work',
   title: 'How I work',
   // provisional (task 060): territory sentence added to the intro.
-  intro: 'Four steps, from the first call to support after delivery. I work in person in Brescia and its province (in Lombardy and neighbouring areas only occasionally) and remotely across Italy.',
+  intro: 'Four steps: from the first call to support after delivery. I work in person in Brescia and its province and remotely across Italy.',
   steps: [
-    { title: 'Free initial call', text: 'We talk so that I can understand what you need.' },
+    { title: 'Free initial call', text: 'We talk so that I can understand what you need and how that request currently works.' },
     {
       title: 'Proposal with scope, timing and cost',
-      text: "I write up what I'll do, how long it will take and what it will cost.",
+      text: "I write up what I'll do, how I'll do it, how long it will take and what it will cost.",
     },
     { title: 'Delivery', text: 'I do the work we agreed on.' },
     {
       title: 'Support after delivery',
-      text: 'After delivery I stay available for support.',
+      text: 'After delivery I stay available for support, either on call or under a contract.',
     },
   ],
 };
@@ -85,12 +85,12 @@ export const casesFull: Cases = {
       meta: 'Two-month collaboration as an AI Engineer, October-November 2026',
       problemLabel: 'Problem',
       problem:
-        'A company wanted an internal AI assistant, with all components self-hosted (no external AI service), and had to decide whether to install it on-premises, that is on its own servers, or in the cloud.',
+        'A company wanted an internal AI assistant, with all components self-hosted (no external AI service), and had to decide whether to install it on-premises, that is on its own servers, or in the cloud, with a solution designed to scale.',
       solutionLabel: 'Solution',
       solution:
-        'I did a cost-benefit analysis of on-premises versus cloud, then developed the assistant with Open WebUI, with the language models running locally with Ollama and with the Qdrant vector database (a store that lets you search documents by meaning). It is installed in the cloud, with all components self-hosted, and is designed to scale.',
+        'I did a cost-benefit analysis of on-premises versus cloud, then developed the assistant with Open WebUI, with the language models running locally with Ollama and with the Qdrant vector database (a store that lets you search documents by meaning). Every critical choice was discussed and agreed with the company, and only then did I proceed with the setup along the chosen lines.',
       statusLabel: 'Status',
-      status: 'In production in the cloud, sized to scale up to about 40 employee users.',
+      status: 'In production, sized in both hardware and software to scale up to about 40 employee users.',
     },
     {
       title: 'Management software for staff shift rotation',
@@ -99,9 +99,9 @@ export const casesFull: Cases = {
         "A company needed to organise the rotation of its staff's working hours according to people's availability and the company's needs.",
       solutionLabel: 'Solution',
       solution:
-        'I built management software that creates the rotation starting from availability and needs.',
+        'I built management software that creates the rotation starting from availability and needs, in a dynamic and scalable way.',
       statusLabel: 'Status',
-      status: 'In testing.',
+      status: 'In production.',
     },
   ],
 };
@@ -111,8 +111,8 @@ export const casesFull: Cases = {
 const cases: Cases = {
   ...casesFull,
   items: [
-    { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, installed in the cloud after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
-    { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In testing.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
+    { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, chosen after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
+    { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In production.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
   ],
 };
 
@@ -138,7 +138,7 @@ export const servizi: ServiziContent = {
   intro: {
     id: 'intro',
     title: 'Services',
-    text: 'What I do for companies, how I work and two projects told without names.',
+    text: 'What I do for companies, how I work and two projects told anonymously.',
   },
 
   services,

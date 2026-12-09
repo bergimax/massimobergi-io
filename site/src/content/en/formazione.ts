@@ -44,7 +44,7 @@ const programme = (
   };
 };
 
-const [pInfo, pSec, pAi, pAdv] = programmeCore;
+const [pInfo, pSec, pAi, pAdv, pItAdv] = programmeCore;
 
 export const formazione: FormazioneContent = {
   lang: 'en',
@@ -67,15 +67,15 @@ export const formazione: FormazioneContent = {
 
   intro: {
     id: 'intro',
-    title: 'IT and AI training for schools and companies',
-    text: "I'm Massimo Bergi, an IT and AI (artificial intelligence) consultant in Brescia, Italy. I teach four practical courses for schools and companies in Brescia and its province: basic IT skills, cybersecurity basics, AI basics and advanced AI. I run them online and/or in person. In person, I always come to your company's or school's premises, and materials are included. Courses are taught in Italian; in English on request.",
+    title: 'Training for schools and companies',
+    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia and its province. I teach five practical courses for schools and companies: basic IT skills, advanced IT skills, cybersecurity basics, AI basics and advanced AI. I am currently teaching an electrical engineering course at a training centre, within the DDif courses. All courses are run online and/or in person. In person, I always come to your company's or school's premises. Courses are taught in Italian; in English on request.",
     credibility:
       'I taught for two years for training organisations: I explain things in plain words and with concrete examples.',
   },
 
   programmes: {
     id: 'programmes',
-    title: 'Four programmes for schools and companies',
+    title: 'Five programmes for schools and companies',
     intro:
       'For each programme you will find who it is for, what we cover, how long it lasts (the duration is a reference) and what you need to start.',
     programmes: [
@@ -141,6 +141,21 @@ export const formazione: FormazioneContent = {
           'Local models for confidential data: AI models that run on your own computers, without sending the data to outside services.',
         ],
       }),
+      programme(4, {
+        audience: [
+          { label: 'For companies', text: 'Employees and teams who already have the basics of IT and want to go further.' },
+          { label: 'For schools', text: 'Teachers and students who already have the basics of IT.' },
+        ],
+        contents: [
+          'Networks: how a company network and a home network work, Wi-Fi, VPN (a protected connection to a network from a distance) and firewalls (the filter that controls what enters and leaves the network).',
+          'Linux and the command line: using the most common operating system on servers.',
+          'Automating repetitive tasks with small Python programs.',
+          'Databases and SQL: the language for reading and managing data stored in tables.',
+          'Cloud and containers (Docker): running applications in separate environments.',
+          'Security beyond the basics: updates, account management and well-made backups.',
+          'Understanding and solving problems: how to look for the cause of a fault.',
+        ],
+      }),
     ],
   },
 
@@ -151,10 +166,10 @@ export const formazione: FormazioneContent = {
       'You can choose the format and the package you need. Materials are included in all packages, and every programme has three packages, with separate versions for schools and for companies.',
     formatsLabel: 'The formats',
     formats: [
-      'Half-day workshop (a practical session).',
+      'Half-day workshop: a practical session.',
       'Full day.',
       'Structured course in several sessions.',
-      'On-the-job support (I work alongside you while you work).',
+      'On-the-job support: I work alongside you while you work.',
     ],
     packagesLabel: 'The three packages',
     packages: [
@@ -214,11 +229,11 @@ export const formazione: FormazioneContent = {
       },
       {
         question: 'How long do the courses last?',
-        answer: `Each programme has a reference duration: ${pInfo.name} ${pInfo.duration}, ${pSec.name} ${pSec.duration}, ${pAi.name} ${pAi.duration}, ${pAdv.name} ${pAdv.duration}.`,
+        answer: `Each programme has a reference duration: ${pInfo.name} ${pInfo.duration}, ${pSec.name} ${pSec.duration}, ${pAi.name} ${pAi.duration}, ${pAdv.name} ${pAdv.duration}, ${pItAdv.name} ${pItAdv.duration}.`,
       },
       {
         question: 'Do I need any prior knowledge?',
-        answer: `For ${pInfo.name}, ${pSec.name} and ${pAi.name} you need no prior knowledge. For ${pAdv.name} you need some basic knowledge.`,
+        answer: `For ${pInfo.name}, ${pSec.name} and ${pAi.name} you need no prior knowledge. For ${pAdv.name} you need some basic knowledge. For ${pItAdv.name} you need the basics of IT, for example those of the ${pInfo.name} programme.`,
       },
       {
         question: 'In which language are the courses taught?',

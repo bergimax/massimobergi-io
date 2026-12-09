@@ -40,7 +40,7 @@ const programme = (
   };
 };
 
-const [pInfo, pSec, pAi, pAdv] = programmeCore;
+const [pInfo, pSec, pAi, pAdv, pItAdv] = programmeCore;
 
 export const formazione: FormazioneContent = {
   lang: 'it',
@@ -61,15 +61,15 @@ export const formazione: FormazioneContent = {
 
   intro: {
     id: 'intro',
-    title: 'Formazione informatica e AI per scuole e aziende',
-    text: 'Sono Massimo Bergi, consulente IT e AI (intelligenza artificiale) a Brescia, Italia. Tengo quattro corsi pratici per le scuole e per le aziende di Brescia e provincia: informatica di base, sicurezza informatica di base, AI base e AI avanzata. Li svolgo online e/o in presenza. In presenza vengo sempre presso la sede della tua azienda o della tua scuola, e i materiali sono inclusi. I corsi si tengono in italiano; in inglese su richiesta.',
+    title: 'Formazione per scuole e aziende',
+    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia e provincia. Tengo cinque corsi pratici per le scuole e per le aziende: informatica di base, informatica avanzata, sicurezza informatica di base, AI base e AI avanzata. Attualmente presso un centro di formazione sto svolgendo un corso di elettrotecnica nei corsi DDif. Tutti i corsi vengono svolti online e/o in presenza. In presenza vengo sempre presso la sede della tua azienda o della tua scuola. I corsi si tengono in italiano; in inglese su richiesta.',
     credibility:
       'Ho insegnato per due anni in enti di formazione: spiego le cose con parole semplici e con esempi concreti.',
   },
 
   programmes: {
     id: 'programmi',
-    title: 'Quattro programmi per scuole e aziende',
+    title: 'Cinque programmi per scuole e aziende',
     intro:
       'Per ogni programma trovi a chi è rivolto, di cosa parliamo, quanto dura (è una durata di riferimento) e cosa serve per partire.',
     programmes: [
@@ -135,6 +135,21 @@ export const formazione: FormazioneContent = {
           'Modelli locali per dati riservati: modelli AI che girano sui tuoi computer, senza mandare i dati a servizi esterni.',
         ],
       }),
+      programme(4, {
+        audience: [
+          { label: 'Per le aziende', text: 'Dipendenti e team che hanno già le basi dell\'informatica e vogliono andare oltre.' },
+          { label: 'Per le scuole', text: 'Docenti e studenti che hanno già le basi dell\'informatica.' },
+        ],
+        contents: [
+          'Reti: come funzionano una rete aziendale e una domestica, Wi-Fi, VPN (un collegamento protetto a una rete da remoto) e firewall (il filtro che controlla ciò che entra e esce dalla rete).',
+          'Linux e riga di comando: usare il sistema operativo più diffuso sui server.',
+          'Automatizzare i compiti ripetitivi con piccoli programmi in Python.',
+          'Database e SQL: il linguaggio per leggere e gestire i dati archiviati in tabelle.',
+          'Cloud e container (Docker): far funzionare le applicazioni in ambienti separati.',
+          'Sicurezza oltre le basi: aggiornamenti, gestione degli account e backup ben fatti.',
+          'Capire e risolvere i problemi: come cercare la causa di un guasto.',
+        ],
+      }),
     ],
   },
 
@@ -145,10 +160,10 @@ export const formazione: FormazioneContent = {
       'Puoi scegliere il formato e il pacchetto che ti servono. I materiali sono inclusi in tutti i pacchetti, e ogni programma ha tre pacchetti, con versioni separate per le scuole e per le aziende.',
     formatsLabel: 'I formati',
     formats: [
-      'Workshop di mezza giornata (un incontro pratico).',
+      'Workshop di mezza giornata: un incontro pratico.',
       'Giornata intera.',
       'Corso strutturato in più incontri.',
-      'Affiancamento (ti affianco mentre lavori).',
+      'Affiancamento: ti affianco mentre lavori.',
     ],
     packagesLabel: 'I tre pacchetti',
     packages: [
@@ -208,11 +223,11 @@ export const formazione: FormazioneContent = {
       },
       {
         question: 'Quanto durano i corsi?',
-        answer: `Ogni programma ha una durata di riferimento: ${pInfo.name} ${pInfo.duration}, ${pSec.name} ${pSec.duration}, ${pAi.name} ${pAi.duration}, ${pAdv.name} ${pAdv.duration}.`,
+        answer: `Ogni programma ha una durata di riferimento: ${pInfo.name} ${pInfo.duration}, ${pSec.name} ${pSec.duration}, ${pAi.name} ${pAi.duration}, ${pAdv.name} ${pAdv.duration}, ${pItAdv.name} ${pItAdv.duration}.`,
       },
       {
         question: 'Servono conoscenze di partenza?',
-        answer: `Per ${pInfo.name}, ${pSec.name} e ${pAi.name} non serve nessuna conoscenza di partenza. Per ${pAdv.name} serve qualche nozione di base.`,
+        answer: `Per ${pInfo.name}, ${pSec.name} e ${pAi.name} non serve nessuna conoscenza di partenza. Per ${pAdv.name} serve qualche nozione di base. Per ${pItAdv.name} servono le basi dell'informatica, per esempio quelle del programma ${pInfo.name}.`,
       },
       {
         question: 'In che lingua si tengono i corsi?',

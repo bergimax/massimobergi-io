@@ -398,7 +398,9 @@ export type SearchSection =
   /** One service block (the approved Servizi text, reused) under its own h2. */
   | { kind: 'service'; heading: SectionHeading; item: ServiceItem }
   /** One anonymous case (the approved Servizi text, reused) under its own h2. */
-  | { kind: 'case'; cases: Cases };
+  | { kind: 'case'; cases: Cases }
+  /** The "Come lavoro" block of the Servizi page (intro and four steps), reused. */
+  | { kind: 'how'; content: HowIWork };
 
 export interface SearchPageContent {
   lang: Lang;

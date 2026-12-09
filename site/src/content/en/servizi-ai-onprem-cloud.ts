@@ -26,7 +26,7 @@ export const serviziAiOnPremCloud: SearchPageContent = {
   intro: {
     id: 'intro',
     title: 'AI for companies: on-premise or cloud?',
-    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia: I help companies get an internal AI assistant, with all components self-hosted, and decide whether to install it on-premises or in the cloud. In a recent project, a cost-benefit analysis led to a cloud installation with self-hosted components.",
+    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia: I help companies get an internal AI assistant, with all components self-hosted, and decide whether to install it on-premises or in the cloud. In a recent project, the choice between the two solutions came after carefully analysing the costs and benefits of both.",
   },
 
   sections: [
@@ -63,14 +63,9 @@ export const serviziAiOnPremCloud: SearchPageContent = {
       },
     },
     {
-      kind: 'text',
-      // provisional: one-line pointer to How I work on Servizi.
-      section: {
-        id: 'how-i-work',
-        title: 'How I work',
-        paragraphs: ['It starts with a free initial call and a proposal with scope, timing and cost.'],
-        links: [{ label: 'The four steps, on the Services page', href: '/en/services/#how-i-work' }],
-      },
+      kind: 'how',
+      // The same "Come lavoro" block as on the Servizi page (intro and four steps), reused unchanged.
+      content: servizi.howIWork,
     },
     {
       kind: 'text',
