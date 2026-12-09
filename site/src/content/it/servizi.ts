@@ -15,10 +15,10 @@ const services: Services = {
       name: 'Implementazione AI',
       includeLabel: 'Cosa include',
       include:
-        "Assistenti AI interni, automazioni (compiti ripetitivi che il computer svolge da solo) e integrazioni con i sistemi che l'azienda usa già (far dialogare tra loro programmi diversi).",
+        "Assistenti AI interni, automazioni ed eventuali integrazioni con i sistemi che l'azienda usa già.",
       deliveryLabel: 'Cosa ricevi',
       delivery:
-        "Un assistente o un'automazione funzionante e documentata, con la formazione per usarla.",
+        "Un assistente o un'automazione funzionante e documentata, con la formazione per usarla ed eventuale assistenza dopo la consegna.",
       forLabel: 'Per',
       forWho: 'Aziende',
       note: 'Preventivo gratuito.',

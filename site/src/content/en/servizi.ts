@@ -15,9 +15,9 @@ const services: Services = {
       name: 'AI implementation',
       includeLabel: "What's included",
       include:
-        'Internal AI assistants, automations (repetitive tasks that the computer does on its own) and integrations with the systems the company already uses (getting different programs to talk to each other).',
+        'Internal AI assistants, automations and, where needed, integrations with the systems the company already uses.',
       deliveryLabel: 'What you receive',
-      delivery: 'A working, documented assistant or automation, with training on how to use it.',
+      delivery: 'A working, documented assistant or automation, with training on how to use it and, if needed, support after delivery.',
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
