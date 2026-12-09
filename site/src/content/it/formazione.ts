@@ -145,10 +145,10 @@ export const formazione: FormazioneContent = {
       'Puoi scegliere il formato e il pacchetto che ti servono. I materiali sono inclusi in tutti i pacchetti, e ogni programma ha tre pacchetti, con versioni separate per le scuole e per le aziende.',
     formatsLabel: 'I formati',
     formats: [
-      'Workshop di mezza giornata (un incontro pratico).',
+      'Workshop di mezza giornata: un incontro pratico.',
       'Giornata intera.',
       'Corso strutturato in più incontri.',
-      'Affiancamento (ti affianco mentre lavori).',
+      'Affiancamento: ti affianco mentre lavori.',
     ],
     packagesLabel: 'I tre pacchetti',
     packages: [

@@ -151,10 +151,10 @@ export const formazione: FormazioneContent = {
       'You can choose the format and the package you need. Materials are included in all packages, and every programme has three packages, with separate versions for schools and for companies.',
     formatsLabel: 'The formats',
     formats: [
-      'Half-day workshop (a practical session).',
+      'Half-day workshop: a practical session.',
       'Full day.',
       'Structured course in several sessions.',
-      'On-the-job support (I work alongside you while you work).',
+      'On-the-job support: I work alongside you while you work.',
     ],
     packagesLabel: 'The three packages',
     packages: [
