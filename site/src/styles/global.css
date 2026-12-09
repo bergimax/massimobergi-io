@@ -819,6 +819,35 @@ main > section + section {
   margin-top: 0.2rem;
 }
 
+@media (min-width: 60rem) {
+  .about-top.has-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .about-top .about-art {
+    max-width: 20rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Wide screens: bio on the left, details on the right, so the page is not one long column. */
+@media (min-width: 60rem) {
+  .about-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .about-body .about-lists {
+    max-width: none;
+    margin-top: 0.35rem;
+  }
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

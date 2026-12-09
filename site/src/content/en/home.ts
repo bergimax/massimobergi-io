@@ -24,7 +24,7 @@ export const home: HomeContent = {
 
   hero: {
     eyebrow: 'IT and AI Consultant · Brescia',
-    title: 'Massimo Bergi, IT and AI Consultant in Brescia',
+    title: 'Massimo Bergi, IT and AI Consultant',
     // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
     subtitle:
       "I'm Massimo Bergi, a freelance IT and AI consultant. I work alongside companies and schools with consulting, development and training services, making sure the technology infrastructure works solidly and reliably. I operate in person in Brescia and its province (in Lombardy only occasionally) and remotely across Italy.",
@@ -42,17 +42,17 @@ export const home: HomeContent = {
     items: [
       {
         title: servizi.services.items[0].name,
-        text: servizi.services.items[0].include,
+        text: 'Internal AI assistants, automations, ML models and integrations with the systems the company already uses.',
         link: { label: "Explore AI implementation", href: '/en/services/' },
       },
       {
         title: 'Training',
-        text: 'Four courses for schools and companies.',
+        text: 'Four courses for schools and companies. Teacher of electrical engineering, electrical safety and computer science.',
         link: { label: 'See the training', href: '/en/training/' },
       },
       {
         title: 'IT consulting and software development',
-        text: `${servizi.services.items[1].include} ${servizi.services.items[2].delivery}`,
+        text: 'Consulting on networks, cybersecurity and revamping: upgrading obsolete systems to the latest technologies. The software is delivered with its code, documentation and initial support.',
         link: { label: 'Explore IT consulting and development', href: '/en/services/' },
       },
     ],

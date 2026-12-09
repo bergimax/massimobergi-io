@@ -22,7 +22,7 @@ export const home: HomeContent = {
 
   hero: {
     eyebrow: 'Consulente IT e AI · Brescia',
-    title: 'Massimo Bergi, Consulente IT e AI a Brescia',
+    title: 'Massimo Bergi, Consulente IT e AI',
     // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
     subtitle:
       "Sono Massimo Bergi, consulente IT e AI freelance. Affianco aziende e scuole con servizi di consulenza, sviluppo e formazione, garantendo che l'infrastruttura tecnologica funzioni in modo solido e affidabile. Opero in presenza a Brescia e provincia (in Lombardia solo saltuariamente) e da remoto in tutta Italia.",
@@ -40,17 +40,17 @@ export const home: HomeContent = {
     items: [
       {
         title: servizi.services.items[0].name,
-        text: servizi.services.items[0].include,
+        text: "Assistenti AI interni, automazioni, modelli di ML ed integrazioni con i sistemi che l'azienda usa già.",
         link: { label: "Scopri l'implementazione AI", href: '/servizi/' },
       },
       {
         title: 'Formazione',
-        text: 'Quattro corsi per le scuole e per le aziende.',
+        text: 'Quattro corsi per le scuole e per le aziende. Docente di elettrotecnica, sicurezza elettrica e informatica.',
         link: { label: 'Vedi la formazione', href: '/formazione/' },
       },
       {
         title: 'Consulenza IT e sviluppo software',
-        text: `${servizi.services.items[1].include} ${servizi.services.items[2].delivery}`,
+        text: "Consulenza per reti, sicurezza informatica e revamping: l'aggiornamento di sistemi obsoleti verso le tecnologie più recenti. Il software viene consegnato con il codice, la documentazione e il supporto iniziale.",
         link: { label: 'Scopri consulenza e sviluppo', href: '/servizi/' },
       },
     ],

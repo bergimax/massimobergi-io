@@ -124,7 +124,8 @@ export interface About extends SectionHeading {
   skills: string[];
   skillsNote?: string;
   certificationsLabel: string;
-  certifications: string[];
+  /** Each entry may link to the public credential issued by the provider. */
+  certifications: { title: string; href?: string }[];
   languagesLabel: string;
   languages: string;
   profileLink: Link;
@@ -133,6 +134,8 @@ export interface About extends SectionHeading {
 
 export interface Contact extends SectionHeading {
   emailLabel: string;
+  phoneLabel: string;
+  pecLabel: string;
   replyTime: string;
   freeCall: string;
   areaLabel: string;

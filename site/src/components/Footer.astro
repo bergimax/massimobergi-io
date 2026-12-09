@@ -15,6 +15,8 @@ const { chrome } = Astro.props;
     <nav aria-label={chrome.footerLabel}>
       <ul class="inline-links">
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.pec}`}>{site.pec}</a></li>
         {chrome.privacyLink && <li><a href={chrome.privacyLink.href}>{chrome.privacyLink.label}</a></li>}
         <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
         <li><a href={site.github} rel="noopener">GitHub</a></li>
