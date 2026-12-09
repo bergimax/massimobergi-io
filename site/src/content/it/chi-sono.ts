@@ -8,7 +8,7 @@ const about: About = {
   id: 'chi-sono',
   title: 'Chi sono',
   lead: 'Sono Massimo Bergi, consulente IT e AI freelance a Brescia.',
-  bio: "Laureato magistrale in Ingegneria informatica, con oltre dieci anni di esperienza tecnica su sistemi complessi, reti e sviluppo software. Aiuto aziende e scuole a usare l'AI e la tecnologia in modo concreto, con consulenza, sviluppo e formazione.",
+  bio: "Laureato magistrale in Ingegneria informatica, con oltre dieci anni di esperienza tecnica su sistemi complessi, reti e sviluppo software. Aiuto le aziende e le scuole ad usare l'AI e la tecnologia in modo concreto, con adattamento al contesto, oltre a fare sviluppo e formazione.",
   facts: [
     {
       label: 'Studi',

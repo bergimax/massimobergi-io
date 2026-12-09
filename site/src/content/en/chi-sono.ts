@@ -8,7 +8,7 @@ const about: About = {
   id: 'about',
   title: 'About me',
   lead: "I'm Massimo Bergi, a freelance IT and AI consultant in Brescia.",
-  bio: "Master's graduate in Computer Engineering, with more than ten years of technical experience in complex systems, networks and software development. I help companies and schools use AI and technology in a practical way, with consulting, development and training.",
+  bio: "Master's graduate in Computer Engineering, with more than ten years of technical experience in complex systems, networks and software development. I help companies and schools use AI and technology in a practical way, adapting to their context, as well as doing development and training.",
   facts: [
     {
       label: 'Education',
