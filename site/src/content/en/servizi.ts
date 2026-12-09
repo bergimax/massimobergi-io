@@ -85,12 +85,12 @@ export const casesFull: Cases = {
       meta: 'Two-month collaboration as an AI Engineer, October-November 2026',
       problemLabel: 'Problem',
       problem:
-        'A company wanted an internal AI assistant, with all components self-hosted (no external AI service), and had to decide whether to install it on-premises, that is on its own servers, or in the cloud.',
+        'A company wanted an internal AI assistant, with all components self-hosted (no external AI service), and had to decide whether to install it on-premises, that is on its own servers, or in the cloud, with a solution designed to scale.',
       solutionLabel: 'Solution',
       solution:
-        'I did a cost-benefit analysis of on-premises versus cloud, then developed the assistant with Open WebUI, with the language models running locally with Ollama and with the Qdrant vector database (a store that lets you search documents by meaning). It is installed in the cloud, with all components self-hosted, and is designed to scale.',
+        'I did a cost-benefit analysis of on-premises versus cloud, then developed the assistant with Open WebUI, with the language models running locally with Ollama and with the Qdrant vector database (a store that lets you search documents by meaning). Every critical choice was discussed and agreed with the company, and only then did I proceed with the setup along the chosen lines.',
       statusLabel: 'Status',
-      status: 'In production in the cloud, sized to scale up to about 40 employee users.',
+      status: 'In production, sized in both hardware and software to scale up to about 40 employee users.',
     },
     {
       title: 'Management software for staff shift rotation',

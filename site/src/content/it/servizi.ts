@@ -86,12 +86,12 @@ export const casesFull: Cases = {
       meta: 'Collaborazione di due mesi come AI Engineer, ottobre-novembre 2026',
       problemLabel: 'Problema',
       problem:
-        "Un'azienda voleva un assistente AI interno, con tutti i componenti ospitati in proprio (nessun servizio AI esterno), e doveva decidere se installarlo on-premise, cioè sui propri server, o su cloud.",
+        "Un'azienda voleva un assistente AI interno, con tutti i componenti ospitati in proprio (nessun servizio AI esterno), e doveva decidere se installarlo on-premise, cioè sui propri server, o su cloud, con una soluzione pensata per scalare.",
       solutionLabel: 'Soluzione',
       solution:
-        "Ho fatto un'analisi costi-benefici tra on-premise e cloud, poi ho sviluppato l'assistente con Open WebUI, con i modelli linguistici eseguiti in locale con Ollama e con il database vettoriale Qdrant (un archivio che permette di cercare nei documenti per significato). È installato su cloud, con tutti i componenti auto-ospitati, ed è pensato per scalare.",
+        "Ho fatto un'analisi costi-benefici tra on-premise e cloud, poi ho sviluppato l'assistente con Open WebUI, con i modelli linguistici eseguiti in locale con Ollama e con il database vettoriale Qdrant (un archivio che permette di cercare nei documenti per significato). La scelta di ogni criticità è stata discussa e condivisa con l'azienda, per poi procedere con il setup seguendo le linee scelte.",
       statusLabel: 'Stato',
-      status: 'In produzione su cloud, dimensionato per scalare fino a circa 40 dipendenti utilizzatori.',
+      status: 'In produzione, dimensionato lato hardware e software per scalare fino a circa 40 dipendenti utilizzatori.',
     },
     {
       title: 'Gestionale per la rotazione degli orari del personale',
