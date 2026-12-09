@@ -40,17 +40,17 @@ export const home: HomeContent = {
     items: [
       {
         title: servizi.services.items[0].name,
-        text: servizi.services.items[0].include,
+        text: "Assistenti AI interni, automazioni, modelli di ML ed integrazioni con i sistemi che l'azienda usa già.",
         link: { label: "Scopri l'implementazione AI", href: '/servizi/' },
       },
       {
         title: 'Formazione',
-        text: 'Quattro corsi per le scuole e per le aziende.',
+        text: 'Quattro corsi per le scuole e per le aziende. Docente di elettrotecnica, sicurezza elettrica e informatica.',
         link: { label: 'Vedi la formazione', href: '/formazione/' },
       },
       {
         title: 'Consulenza IT e sviluppo software',
-        text: `${servizi.services.items[1].include} ${servizi.services.items[2].delivery}`,
+        text: "Consulenza per reti, sicurezza informatica e revamping: l'aggiornamento di sistemi obsoleti verso le tecnologie più recenti. Il software viene consegnato con il codice, la documentazione e il supporto iniziale.",
         link: { label: 'Scopri consulenza e sviluppo', href: '/servizi/' },
       },
     ],
