@@ -61,8 +61,8 @@ export const formazione: FormazioneContent = {
 
   intro: {
     id: 'intro',
-    title: 'Formazione informatica e AI per scuole e aziende',
-    text: 'Sono Massimo Bergi, consulente IT e AI (intelligenza artificiale) a Brescia, Italia. Tengo quattro corsi pratici per le scuole e per le aziende di Brescia e provincia: informatica di base, sicurezza informatica di base, AI base e AI avanzata. Li svolgo online e/o in presenza. In presenza vengo sempre presso la sede della tua azienda o della tua scuola, e i materiali sono inclusi. I corsi si tengono in italiano; in inglese su richiesta.',
+    title: 'Formazione per scuole e aziende',
+    text: 'Sono Massimo Bergi, consulente IT e AI a Brescia e provincia. Tengo quattro corsi pratici per le scuole e per le aziende: informatica di base, sicurezza informatica di base, AI base e AI avanzata. Attualmente presso un centro di formazione sto svolgendo un corso di elettrotecnica nei corsi DDif. Tutti i corsi vengono svolti online e/o in presenza. In presenza vengo sempre presso la sede della tua azienda o della tua scuola. I corsi si tengono in italiano; in inglese su richiesta.',
     credibility:
       'Ho insegnato per due anni in enti di formazione: spiego le cose con parole semplici e con esempi concreti.',
   },

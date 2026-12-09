@@ -67,8 +67,8 @@ export const formazione: FormazioneContent = {
 
   intro: {
     id: 'intro',
-    title: 'IT and AI training for schools and companies',
-    text: "I'm Massimo Bergi, an IT and AI (artificial intelligence) consultant in Brescia, Italy. I teach four practical courses for schools and companies in Brescia and its province: basic IT skills, cybersecurity basics, AI basics and advanced AI. I run them online and/or in person. In person, I always come to your company's or school's premises, and materials are included. Courses are taught in Italian; in English on request.",
+    title: 'Training for schools and companies',
+    text: "I'm Massimo Bergi, an IT and AI consultant in Brescia and its province. I teach four practical courses for schools and companies: basic IT skills, cybersecurity basics, AI basics and advanced AI. I am currently teaching an electrical engineering course at a training centre, within the DDif courses. All courses are run online and/or in person. In person, I always come to your company's or school's premises. Courses are taught in Italian; in English on request.",
     credibility:
       'I taught for two years for training organisations: I explain things in plain words and with concrete examples.',
   },
