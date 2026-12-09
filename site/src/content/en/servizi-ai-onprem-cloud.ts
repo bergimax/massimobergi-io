@@ -63,14 +63,9 @@ export const serviziAiOnPremCloud: SearchPageContent = {
       },
     },
     {
-      kind: 'text',
-      // provisional: one-line pointer to How I work on Servizi.
-      section: {
-        id: 'how-i-work',
-        title: 'How I work',
-        paragraphs: ['It starts with a free initial call and a proposal with scope, timing and cost.'],
-        links: [{ label: 'The four steps, on the Services page', href: '/en/services/#how-i-work' }],
-      },
+      kind: 'how',
+      // The same "Come lavoro" block as on the Servizi page (intro and four steps), reused unchanged.
+      content: servizi.howIWork,
     },
     {
       kind: 'text',
