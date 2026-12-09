@@ -68,7 +68,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
           <div>
             <p class="label">{content.certificationsLabel}</p>
             <ul class="plain-list">
-              {content.certifications.map((entry) => <li>{entry}</li>)}
+              {content.certifications.map((entry) => <li>{entry.href ? <a href={entry.href} rel="noopener">{entry.title}</a> : entry.title}</li>)}
             </ul>
           </div>
           <div>

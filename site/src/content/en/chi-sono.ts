@@ -43,12 +43,13 @@ const about: About = {
   // Titles are the original English names of the courses (Specialization is the
   // official Coursera spelling).
   certifications: [
-    'Google: Prompting Essentials (Specialization)',
-    'Google: Use AI Responsibly',
-    'Google: IT Automation with Python (Specialization)',
-    'Google: Architecting with Google Kubernetes Engine',
-    'MIT Open Learning: Machine Learning with Python',
-    'DataTalksClub: Machine Learning Zoomcamp',
+    { title: 'Google: Prompting Essentials (Specialization)', href: 'https://www.coursera.org/account/accomplishments/specialization/2DFWAFM7A74V' },
+    { title: 'Google: Use AI Responsibly', href: 'https://www.coursera.org/account/accomplishments/verify/55D05HIC5Z6J' },
+    { title: 'Google: IT Automation with Python (Specialization)', href: 'https://www.coursera.org/account/accomplishments/specialization/GL5SHL762CZ6' },
+    { title: 'Google: Architecting with Google Kubernetes Engine', href: 'https://www.skills.google/public_profiles/6a08f5d8-0b59-4a11-b21d-0fb78f7dbfd2/badges/6912131' },
+    { title: 'MIT Open Learning: Machine Learning with Python', href: 'https://learn.mit.edu/certificate/course/0f270757-663d-4cb1-b36b-b9c850a8b46f' },
+    { title: 'DataTalksClub: Machine Learning Zoomcamp', href: 'https://certificate.datatalks.club/ml-zoomcamp/2023/4214a3075560d1bc8ea6d124c9ef4930df8fc83e.pdf' },
+    { title: 'DataTalksClub: AI Dev Tools Zoomcamp', href: 'https://certificate.datatalks.club/ai-dev-tools/2026/4214a3075560d1bc8ea6d124c9ef4930df8fc83e.pdf' },
   ],
   languagesLabel: 'Languages',
   languages: 'Italian native, English professional, Spanish elementary.',

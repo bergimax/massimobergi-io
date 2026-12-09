@@ -604,6 +604,8 @@ group('built pages: no price, no certificate wording, no "Ingegnere"/"Ing.", no 
   const allowed = { [`${ORIGIN}/chi-sono/`]: ['Certificazioni principali'], [`${ORIGIN}/en/about/`]: ['Main certifications'] };
   for (const [url, p] of Object.entries(pages)) {
     let h = p.html.replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    // The credential links of the two Chi sono pages (task 063): the word is only inside a third-party URL.
+    if (url in allowed) h = h.replace(/href="https:\/\/(?:learn\.mit\.edu|certificate\.datatalks\.club|www\.coursera\.org|www\.skills\.google)\/[^"]*"/g, 'href=""');
     for (const a of allowed[url] ?? []) {
       if (count(h, new RegExp(a, 'g')) !== 1) fail(`${url}: the allowed label "${a}" should appear exactly once`);
       h = h.replace(a, ' ');
