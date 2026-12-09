@@ -43,7 +43,7 @@ export const serviziSoftware: SearchPageContent = {
     },
     {
       kind: 'case',
-      // provisional: h2 and intro; the card is the approved case 2 of the Servizi page ("In testing", no result).
+      // provisional: h2 and intro; the card is the approved case 2 of the Servizi page ("In production").
       cases: {
         id: 'example',
         title: 'An example',

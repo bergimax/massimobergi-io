@@ -99,9 +99,9 @@ export const casesFull: Cases = {
         "A company needed to organise the rotation of its staff's working hours according to people's availability and the company's needs.",
       solutionLabel: 'Solution',
       solution:
-        'I built management software that creates the rotation starting from availability and needs.',
+        'I built management software that creates the rotation starting from availability and needs, in a dynamic and scalable way.',
       statusLabel: 'Status',
-      status: 'In testing.',
+      status: 'In production.',
     },
   ],
 };
@@ -112,7 +112,7 @@ const cases: Cases = {
   ...casesFull,
   items: [
     { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, chosen after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
-    { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In testing.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
+    { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In production.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
   ],
 };
 

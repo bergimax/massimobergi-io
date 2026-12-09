@@ -100,9 +100,9 @@ export const casesFull: Cases = {
         "Un'azienda doveva organizzare la rotazione degli orari del personale in base alla disponibilità delle persone e alle necessità dell'azienda.",
       solutionLabel: 'Soluzione',
       solution:
-        'Ho creato un software gestionale che costruisce la rotazione partendo dalla disponibilità e dalle necessità.',
+        'Ho creato un software gestionale che costruisce la rotazione partendo dalla disponibilità e dalle necessità in modo dinamico e scalabile.',
       statusLabel: 'Stato',
-      status: 'In fase di test.',
+      status: 'In produzione.',
     },
   ],
 };
@@ -113,7 +113,7 @@ const cases: Cases = {
   ...casesFull,
   items: [
     { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, scelto dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
-    { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In fase di test.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
+    { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In produzione.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
   ],
 };
 
