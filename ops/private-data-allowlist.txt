@@ -1,3 +1,6 @@
 # allow-list for ops/check-private-data.sh: one "path|rule" per line, no values.
 # Each entry must be reviewed by the Reviewer and justified in the task file.
 # (none needed: the scan skips the obviously fake test values itself)
+# task 063 / D-054: the maintainer published his phone on purpose; only site.ts holds it
+site/src/content/site.ts|phone-intl
+site/src/content/site.ts|phone-tel-link

@@ -37,6 +37,14 @@ const { content, label } = Astro.props;
         </dd>
       </div>
       <div>
+        <dt class="label">{content.phoneLabel}</dt>
+        <dd><a href={site.phoneHref}>{site.phone}</a></dd>
+      </div>
+      <div>
+        <dt class="label">{content.pecLabel}</dt>
+        <dd><a href={`mailto:${site.pec}`}>{site.pec}</a></dd>
+      </div>
+      <div>
         <dt class="label">{content.areaLabel}</dt>
         <dd>{content.area}</dd>
       </div>

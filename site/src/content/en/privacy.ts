@@ -10,6 +10,8 @@ import { chrome } from './chrome';
 // "compliant", no country after the town, no statement about which version prevails.
 // Tone D-035: first person singular, a direct "you", British spelling.
 
+const phone = { text: site.phone, href: site.phoneHref };
+const pec = { text: site.pec, href: `mailto:${site.pec}` };
 const mail = { text: site.email, href: `mailto:${site.email}` };
 
 export const privacy: PrivacyContent = {
@@ -36,6 +38,10 @@ export const privacy: PrivacyContent = {
           parts: [
             'The data controller, that is the person who decides how and why your personal data is used, is me: Massimo Bergi, freelance IT and AI consultant in Lumezzane (province of Brescia, Italy). You can write to me at ',
             mail,
+            ', call me on ',
+            phone,
+            ' or use the PEC ',
+            pec,
             '.',
           ],
         },

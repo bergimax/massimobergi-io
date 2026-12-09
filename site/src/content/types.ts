@@ -133,6 +133,8 @@ export interface About extends SectionHeading {
 
 export interface Contact extends SectionHeading {
   emailLabel: string;
+  phoneLabel: string;
+  pecLabel: string;
   replyTime: string;
   freeCall: string;
   areaLabel: string;

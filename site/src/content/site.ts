@@ -5,7 +5,11 @@ export const site = {
   name: 'Massimo Bergi',
   domain: 'massimobergi.io',
   origin: 'https://massimobergi.io',
-  email: 'massimo.bergi@gmail.com',
+  email: 'info@massimobergi.io',
+  // Public phone and PEC, published on the maintainer's explicit instruction (task 063, D-054).
+  phone: '+39 352 256 3039',
+  phoneHref: 'tel:+393522563039',
+  pec: 'massimo.bergi@spidmail.it',
   linkedin: 'https://www.linkedin.com/in/massimobergi/',
   github: 'https://github.com/bergimax',
   // Google Business Profile (task 062; the maintainer's share link, used as given on his instruction, 2026-12-06).

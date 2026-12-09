@@ -8,6 +8,8 @@ import { chrome } from './chrome';
 // retention D-027, backups AD-007). Tone D-035: informal "tu", first person singular.
 // Never write that the site is compliant; no article numbers; no price; no private data.
 
+const phone = { text: site.phone, href: site.phoneHref };
+const pec = { text: site.pec, href: `mailto:${site.pec}` };
 const mail = { text: site.email, href: `mailto:${site.email}` };
 
 export const privacy: PrivacyContent = {
@@ -34,6 +36,10 @@ export const privacy: PrivacyContent = {
           parts: [
             'Il titolare del trattamento, cioè chi decide come e perché si usano i tuoi dati personali, sono io: Massimo Bergi, consulente IT e AI freelance a Lumezzane (BS). Puoi scrivermi a ',
             mail,
+            ', chiamarmi al ',
+            phone,
+            ' o usare la PEC ',
+            pec,
             '.',
           ],
         },

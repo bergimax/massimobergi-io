@@ -22,7 +22,7 @@ export const home: HomeContent = {
 
   hero: {
     eyebrow: 'Consulente IT e AI · Brescia',
-    title: 'Massimo Bergi, Consulente IT e AI a Brescia',
+    title: 'Massimo Bergi, Consulente IT e AI',
     // Maintainer's own text (chat 2026-12-06), replaces the R-013 Q1 sentence and the value sentence.
     subtitle:
       "Sono Massimo Bergi, consulente IT e AI freelance. Affianco aziende e scuole con servizi di consulenza, sviluppo e formazione, garantendo che l'infrastruttura tecnologica funzioni in modo solido e affidabile. Opero in presenza a Brescia e provincia (in Lombardia solo saltuariamente) e da remoto in tutta Italia.",

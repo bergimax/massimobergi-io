@@ -11,6 +11,8 @@ const contact: Contact = {
   id: 'contatti',
   title: '',
   emailLabel: 'Email',
+  phoneLabel: 'Telefono',
+  pecLabel: 'PEC',
   replyTime: 'Ti rispondo entro 24 ore lavorative.',
   freeCall: 'La prima chiamata è gratuita.',
   areaLabel: 'Dove lavoro',
