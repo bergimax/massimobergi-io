@@ -60,17 +60,17 @@ const howIWork: HowIWork = {
   id: 'how-i-work',
   title: 'How I work',
   // provisional (task 060): territory sentence added to the intro.
-  intro: 'Four steps, from the first call to support after delivery. I work in person in Brescia and its province (in Lombardy and neighbouring areas only occasionally) and remotely across Italy.',
+  intro: 'Four steps: from the first call to support after delivery. I work in person in Brescia and its province and remotely across Italy.',
   steps: [
-    { title: 'Free initial call', text: 'We talk so that I can understand what you need.' },
+    { title: 'Free initial call', text: 'We talk so that I can understand what you need and how that request currently works.' },
     {
       title: 'Proposal with scope, timing and cost',
-      text: "I write up what I'll do, how long it will take and what it will cost.",
+      text: "I write up what I'll do, how I'll do it, how long it will take and what it will cost.",
     },
     { title: 'Delivery', text: 'I do the work we agreed on.' },
     {
       title: 'Support after delivery',
-      text: 'After delivery I stay available for support.',
+      text: 'After delivery I stay available for support, either on call or under a contract.',
     },
   ],
 };

@@ -61,17 +61,17 @@ const howIWork: HowIWork = {
   id: 'come-lavoro',
   title: 'Come lavoro',
   // provisional (task 060): territory sentence added to the intro.
-  intro: 'Quattro passi, dalla prima chiamata al supporto dopo la consegna. Lavoro in presenza a Brescia e provincia (in Lombardia e nelle zone limitrofe solo saltuariamente) e da remoto in tutta Italia.',
+  intro: 'Quattro passi: dalla prima chiamata al supporto dopo la consegna. Lavoro in presenza a Brescia e provincia e da remoto in tutta Italia.',
   steps: [
-    { title: 'Chiamata iniziale gratuita', text: 'Ci sentiamo per capire di cosa hai bisogno.' },
+    { title: 'Chiamata iniziale gratuita', text: "Ci sentiamo per capire di cosa hai bisogno e qual è l'attuale stato di funzionamento di quella richiesta." },
     {
       title: 'Proposta con scopo, tempi e costo',
-      text: 'Ti scrivo cosa farò, in quanto tempo e a che costo.',
+      text: 'Ti scrivo cosa farò, come lo farò, in quanto tempo e a che costo.',
     },
     { title: 'Realizzazione', text: 'Faccio il lavoro che abbiamo concordato.' },
     {
       title: 'Supporto dopo la consegna',
-      text: 'Dopo la consegna resto a disposizione per il supporto.',
+      text: 'Dopo la consegna resto a disposizione per il supporto, sia a chiamata che a contratto.',
     },
   ],
 };
