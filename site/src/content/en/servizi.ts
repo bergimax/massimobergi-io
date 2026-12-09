@@ -40,13 +40,13 @@ const services: Services = {
       includeLabel: "What's included",
       include: 'Four types of project:',
       includeList: [
-        'Automations and integrations: getting the computer to do repetitive tasks and getting programs to talk to each other (Python, n8n or Make, API: the connections that let different programs exchange data).',
-        'AI applications and agents: programs that use AI to complete a task (Claude, Claude Agent SDK).',
-        'Web apps and APIs: applications you use from the browser and the connections with other systems (Python, JavaScript, SQL databases: data stores organised in tables).',
+        'Automations and integrations: getting the computer to do repetitive tasks and getting programs to talk to each other (Python, n8n or Make, API).',
+        'AI applications and agents: programs that use AI to complete a task (Claude, Claude Agent SDK, ChatGPT, Gemini).',
+        'Web apps and APIs: applications you use from the browser and the connections with other systems (Python, JavaScript, SQL databases).',
         "Data analysis and dashboards: the company's data read and summarised in clear pages (Python, SQL).",
       ],
       deliveryLabel: 'What you receive',
-      delivery: 'The software delivered with its code, documentation and initial support.',
+      delivery: 'The software delivered with its code, documentation, and support at the start and in production.',
       forLabel: 'For',
       forWho: 'Companies',
       note: 'Free quote.',
@@ -111,7 +111,7 @@ export const casesFull: Cases = {
 const cases: Cases = {
   ...casesFull,
   items: [
-    { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, installed in the cloud after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
+    { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, chosen after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
     { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In testing.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
   ],
 };

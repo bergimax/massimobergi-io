@@ -41,13 +41,13 @@ const services: Services = {
       includeLabel: 'Cosa include',
       include: 'Quattro tipi di progetto:',
       includeList: [
-        'Automazioni e integrazioni: far svolgere al computer i compiti ripetitivi e far dialogare i programmi (Python, n8n o Make, API: i collegamenti che permettono a programmi diversi di scambiarsi dati).',
-        'Applicazioni e agenti AI: programmi che usano l\'AI per portare a termine un compito (Claude, Claude Agent SDK).',
-        'Web app e API: applicazioni che si usano dal browser e i collegamenti con gli altri sistemi (Python, JavaScript, database SQL: archivi di dati organizzati in tabelle).',
+        'Automazioni e integrazioni: far svolgere al computer i compiti ripetitivi e far dialogare i programmi (Python, n8n o Make, API).',
+        'Applicazioni e agenti AI: programmi che usano l\'AI per portare a termine un compito (Claude, Claude Agent SDK, ChatGPT, Gemini).',
+        'Web app e API: applicazioni che si usano dal browser e i collegamenti con gli altri sistemi (Python, JavaScript, database SQL).',
         'Analisi dati e dashboard: i dati dell\'azienda letti e riassunti in pagine chiare (Python, SQL).',
       ],
       deliveryLabel: 'Cosa ricevi',
-      delivery: 'Il software consegnato con il codice, la documentazione e il supporto iniziale.',
+      delivery: 'Il software consegnato con il codice, la documentazione e il supporto iniziale e in produzione.',
       forLabel: 'Per',
       forWho: 'Aziende',
       note: 'Preventivo gratuito.',
@@ -112,7 +112,7 @@ export const casesFull: Cases = {
 const cases: Cases = {
   ...casesFull,
   items: [
-    { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, installato su cloud dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
+    { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, scelto dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
     { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In fase di test.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
   ],
 };
