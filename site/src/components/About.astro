@@ -18,16 +18,18 @@ const Heading = asPageTitle ? 'h1' : 'h2';
 
 <section id={content.id} aria-labelledby={`${content.id}-title`}>
   <div class="wrap">
-    <div class="section-head">
-      <Heading id={`${content.id}-title`}>{content.title}</Heading>
+    <div class:list={['about-top', { 'has-art': showScene }]}>
+      <div class="section-head">
+        <Heading id={`${content.id}-title`}>{content.title}</Heading>
+      </div>
+      {
+        showScene && (
+          <div class="about-art">
+            <Illustration name="scene-about" />
+          </div>
+        )
+      }
     </div>
-    {
-      showScene && (
-        <div class="about-art">
-          <Illustration name="scene-about" />
-        </div>
-      )
-    }
     <div class:list={['about-grid', { 'has-portrait': Boolean(portrait) }]}>
       {
         portrait && (
@@ -42,9 +44,11 @@ const Heading = asPageTitle ? 'h1' : 'h2';
           />
         )
       }
-      <div>
-        {content.lead && <p class="bio">{content.lead}</p>}
-        <p class="bio">{content.bio}</p>
+      <div class="about-body">
+        <div>
+          {content.lead && <p class="bio">{content.lead}</p>}
+          <p class="bio">{content.bio}</p>
+        </div>
         <div class="about-lists">
           {
             content.facts.map((fact) => (
