@@ -302,6 +302,7 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
     [/Informatica di base/, /Basic IT skills/],
     [/Sicurezza informatica di base/, /Cybersecurity basics/],
     [/AI base/, /AI basics/],
+    [/Informatica avanzata/, /Advanced IT skills/],
     [/AI avanzata/, /Advanced AI/],
     [/online e\/o in presenza/, /online and\/or in person/],
     [/sempre presso la sede del cliente o della scuola/, /always at the client's or school's premises/],
@@ -361,7 +362,7 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   const onPage = (u, names) => names.forEach((n) => text(u).includes(n.toLowerCase()) || fail(`"${n}" not found on ${u}`));
   if (pages[`${ORIGIN}/servizi/`]) onPage(`${ORIGIN}/servizi/`, ['implementazione AI', 'consulenza IT e revamping', 'sviluppo software su misura']);
   if (pages[`${ORIGIN}/en/services/`]) onPage(`${ORIGIN}/en/services/`, ['AI implementation', 'IT consulting and system revamping', 'custom software development']);
-  if (pages[`${ORIGIN}/formazione/`]) onPage(`${ORIGIN}/formazione/`, ['Informatica di base', 'Sicurezza informatica di base', 'AI base', 'AI avanzata']);
+  if (pages[`${ORIGIN}/formazione/`]) onPage(`${ORIGIN}/formazione/`, ['Informatica di base', 'Sicurezza informatica di base', 'AI base', 'AI avanzata', 'Informatica avanzata']);
   // the claims of llms.txt also exist on the built page that carries them (see the map below)
   const homeTokens = (url, tokens) => {
     if (!pages[url]) return;
@@ -383,7 +384,7 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
   homeTokens(`${ORIGIN}/en/services/custom-software-development/`, ['automations', 'web apps', 'dashboards']);
   homeTokens(`${ORIGIN}/contatti/`, ['entro 24 ore lavorative', 'solo saltuariamente']);
   homeTokens(`${ORIGIN}/en/contact/`, ['within 24 working hours', 'only occasionally']);
-  if (pages[`${ORIGIN}/en/training/`]) onPage(`${ORIGIN}/en/training/`, ['Basic IT skills', 'Cybersecurity basics', 'AI basics', 'Advanced AI']);
+  if (pages[`${ORIGIN}/en/training/`]) onPage(`${ORIGIN}/en/training/`, ['Basic IT skills', 'Cybersecurity basics', 'AI basics', 'Advanced AI', 'Advanced IT skills']);
   // the course-language sentence is visible on each Formazione page, and every Course node says inLanguage "it"
   homeTokens(`${ORIGIN}/formazione/`, ['I corsi si tengono in italiano; in inglese su richiesta.']);
   homeTokens(`${ORIGIN}/en/training/`, ['Courses are taught in Italian; in English on request.']);
@@ -391,7 +392,7 @@ group('llms.txt: both language blocks carry the same facts; spoken languages onl
     if (!pages[u]) continue;
     const ld = pages[u].html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)?.[1];
     const courses = (ld ? JSON.parse(ld)['@graph'] : []).filter((n) => n['@type'] === 'Course');
-    if (courses.length !== 4 || courses.some((c) => c.inLanguage !== 'it')) fail(`${u}: expected 4 Course nodes, each with inLanguage "it" (found ${courses.map((c) => c.inLanguage).join(',')})`);
+    if (courses.length !== 5 || courses.some((c) => c.inLanguage !== 'it')) fail(`${u}: expected 5 Course nodes, each with inLanguage "it" (found ${courses.map((c) => c.inLanguage).join(',')})`);
   }
 });
 
@@ -728,7 +729,7 @@ group('JSON-LD: expected node types per page, one Person (same @id, name, jobTit
     '/servizi/': ['Person', 'Service', 'Service', 'Service', 'FAQPage'],
     '/servizi/ai-aziendale-on-premise-o-cloud/': ['WebPage', 'Person', 'Service'],
     '/servizi/sviluppo-software-su-misura/': ['WebPage', 'Person', 'Service'],
-    '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
+    '/formazione/': ['Person', 'Course', 'Course', 'Course', 'Course', 'Course', 'FAQPage'],
     '/chi-sono/': ['AboutPage', 'Person'],
     '/contatti/': ['ContactPage', 'Person', 'ProfessionalService'],
   };
@@ -957,7 +958,7 @@ group('form and analytics flags: dist matches src/content/features.ts; off = no 
   for (const [path, tipo] of [['/formazione/', 'formazione'], ['/en/training/', 'training']]) {
     const html = pages[`${ORIGIN}${path}`]?.html ?? '';
     const n = (html.match(new RegExp(`href="[^"]*\\?tipo=${tipo}&#38;programma=[a-z-]+"|href="[^"]*\\?tipo=${tipo}&amp;programma=[a-z-]+"`, 'g')) ?? []).length;
-    if (n !== 4) fail(`${path}: ${n} programme links with ?tipo=${tipo}&programma=... (expected 4)`);
+    if (n !== 5) fail(`${path}: ${n} programme links with ?tipo=${tipo}&programma=... (expected 5)`);
     if (!new RegExp(`href="${path.startsWith('/en/') ? '/en/contact/' : '/contatti/'}\\?tipo=${tipo}"`).test(html)) fail(`${path}: the call to action has no ?tipo=${tipo}`);
   }
 });

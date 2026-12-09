@@ -45,7 +45,7 @@ export const home: HomeContent = {
       },
       {
         title: 'Formazione',
-        text: 'Quattro corsi per le scuole e per le aziende. Docente di elettrotecnica, sicurezza elettrica e informatica.',
+        text: 'Cinque corsi per le scuole e per le aziende. Docente di elettrotecnica, sicurezza elettrica e informatica.',
         link: { label: 'Vedi la formazione', href: '/formazione/' },
       },
       {

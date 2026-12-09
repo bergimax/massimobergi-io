@@ -138,7 +138,7 @@ export const servizi: ServiziContent = {
   intro: {
     id: 'intro',
     title: 'Services',
-    text: 'What I do for companies, how I work and two projects told without names.',
+    text: 'What I do for companies, how I work and two projects told anonymously.',
   },
 
   services,
