@@ -7,7 +7,7 @@ export const site = {
   origin: 'https://massimobergi.io',
   email: 'info@massimobergi.io',
   // Public phone and PEC, published on the maintainer's explicit instruction (task 063, D-054).
-  phone: '+39 352 256 3039',
+  phone: '+39\u00A0352\u00A0256\u00A03039',
   phoneHref: 'tel:+393522563039',
   pec: 'massimo.bergi@spidmail.it',
   linkedin: 'https://www.linkedin.com/in/massimobergi/',
