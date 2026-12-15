@@ -78,7 +78,7 @@ const howIWork: HowIWork = {
 export const casesFull: Cases = {
   id: 'cases',
   title: 'Projects',
-  intro: 'Two projects, told without names: in both cases the client is a company.',
+  intro: 'Two projects for companies, told without names, and a personal project with public code.',
   items: [
     {
       title: 'Internal AI assistant with Open WebUI, Ollama and Qdrant',
@@ -103,6 +103,22 @@ export const casesFull: Cases = {
       statusLabel: 'Status',
       status: 'In production.',
     },
+    {
+      // provisional: personal project taken from the public repository README (task 063); copy awaits the maintainer's approval (D-040).
+      title: 'Predictive maintenance with machine learning',
+      meta: 'Personal project, with public code on GitHub',
+      problemLabel: 'Problem',
+      problem:
+        'Unplanned machine downtime is one of the main causes of loss in manufacturing: the goal was to estimate in advance the probability of failure of an industrial milling machine from sensor data.',
+      solutionLabel: 'Solution',
+      solution:
+        'I analysed a public predictive-maintenance dataset, compared several models and chose an XGBoost model, evaluated on imbalanced data with suitable metrics such as PR-AUC, recall and precision. The model is served by a web service (a Flask REST API) in a Docker container, deployed in the cloud.',
+      statusLabel: 'Status',
+      status: 'Completed and online, with service tests and a deployment guide.',
+      summary:
+        'Machine learning model that estimates the failure probability of an industrial machine from sensor data, served as a web service in a Docker container and put online.',
+      link: { label: 'The code on GitHub', href: 'https://github.com/bergimax/MLzoomcamp2026/tree/main/Capstone%20project%201' },
+    },
   ],
 };
 
@@ -113,6 +129,7 @@ const cases: Cases = {
   items: [
     { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, chosen after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
     { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In production.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
+    casesFull.items[2],
   ],
 };
 
@@ -138,7 +155,7 @@ export const servizi: ServiziContent = {
   intro: {
     id: 'intro',
     title: 'Services',
-    text: 'What I do for companies, how I work and two projects told anonymously.',
+    text: 'What I do for companies, how I work two projects for companies told anonymously and a personal project.',
   },
 
   services,
