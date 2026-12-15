@@ -18,3 +18,6 @@ Public email `info@massimobergi.io`; phone and PEC published too, on the maintai
 ## Added in the same task (maintainer, chat 2026-12-09)
 - Home h1 without "a Brescia"; new texts of the three service cards and of the short bio; Chi sono two-column layout and links to the credentials (AI Dev Tools Zoomcamp added); Formazione intro and formats; Servizi lead "raccontati in modo anonimizzato".
 - Fifth programme Informatica avanzata (D-055): topics are a draft to review.
+
+## Added in the same task (maintainer, chat 2026-12-15)
+- Servizi: third case card, predictive-maintenance ML project (personal, public GitHub repo), IT/EN; intro and lead updated. See D-057. Copy provisional.

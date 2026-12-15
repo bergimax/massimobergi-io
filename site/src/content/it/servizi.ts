@@ -79,7 +79,7 @@ const howIWork: HowIWork = {
 export const casesFull: Cases = {
   id: 'casi',
   title: 'Casi',
-  intro: "Due lavori, raccontati senza nomi: in entrambi i casi si tratta di un'azienda.",
+  intro: "Due lavori per aziende, raccontati senza nomi, e un progetto personale con il codice pubblico.",
   items: [
     {
       title: 'Assistente AI interno con Open WebUI, Ollama e Qdrant',
@@ -104,6 +104,22 @@ export const casesFull: Cases = {
       statusLabel: 'Stato',
       status: 'In produzione.',
     },
+    {
+      // provisional: personal project taken from the public repository README (task 063); copy awaits the maintainer's approval (D-040).
+      title: 'Manutenzione predittiva con machine learning',
+      meta: 'Progetto personale, con codice pubblico su GitHub',
+      problemLabel: 'Problema',
+      problem:
+        'Il fermo macchina imprevisto è una delle principali cause di perdita in produzione: si voleva stimare in anticipo la probabilità di guasto di una fresatrice industriale a partire dai dati dei sensori.',
+      solutionLabel: 'Soluzione',
+      solution:
+        'Ho analizzato un dataset pubblico di manutenzione predittiva, confrontato diversi modelli e scelto un modello XGBoost, valutato su dati sbilanciati con metriche adatte come PR-AUC, recall e precision. Il modello è esposto da un servizio web (API REST in Flask) in un container Docker, messo online su cloud.',
+      statusLabel: 'Stato',
+      status: 'Completato e online, con test del servizio e guida alla pubblicazione.',
+      summary:
+        'Modello di machine learning che stima la probabilità di guasto di una macchina industriale dai dati dei sensori, esposto come servizio web in un container Docker e messo online.',
+      link: { label: 'Il codice su GitHub', href: 'https://github.com/bergimax/MLzoomcamp2026/tree/main/Capstone%20project%201' },
+    },
   ],
 };
 
@@ -114,6 +130,7 @@ const cases: Cases = {
   items: [
     { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, scelto dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
     { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In produzione.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
+    casesFull.items[2],
   ],
 };
 
@@ -139,7 +156,7 @@ export const servizi: ServiziContent = {
   intro: {
     id: 'intro',
     title: 'Servizi',
-    text: 'Cosa faccio per le aziende, come lavoro e due progetti raccontati in modo anonimizzato.',
+    text: 'Cosa faccio per le aziende, come lavoro due progetti per aziende raccontati in modo anonimizzato e un progetto personale.',
   },
 
   services,
