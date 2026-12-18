@@ -78,7 +78,7 @@ const howIWork: HowIWork = {
 export const casesFull: Cases = {
   id: 'cases',
   title: 'Projects',
-  intro: 'Two projects for companies, told without names, and a personal project with public code.',
+  intro: 'Two projects for companies, told without names, and two personal projects with public code.',
   items: [
     {
       title: 'Internal AI assistant with Open WebUI, Ollama and Qdrant',
@@ -117,7 +117,23 @@ export const casesFull: Cases = {
       status: 'Completed and online, with service tests and a deployment guide.',
       summary:
         'Machine learning model that estimates the failure probability of an industrial machine from sensor data, served as a web service in a Docker container and put online.',
-      link: { label: 'The code on GitHub', href: 'https://github.com/bergimax/MLzoomcamp2026/tree/main/Capstone%20project%201' },
+      link: { label: 'The code on GitHub', href: 'https://github.com/bergimax/ml-zoomcamp-predictive-maintenance' },
+    },
+    {
+      // provisional: personal project taken from the public repository README (task 063, D-058); copy awaits the maintainer's approval (D-040).
+      title: 'Futures volatility forecasting with machine learning',
+      meta: 'Personal project, with public code on GitHub',
+      problemLabel: 'Problem',
+      problem:
+        'Volatility, that is how much a price moves in a day, is the starting point of risk management: sizing positions and setting stops requires knowing in advance how wide the next session will be.',
+      solutionLabel: 'Solution',
+      solution:
+        'I collected the daily data of four futures (the S&P 500 index, the Nasdaq 100 index, WTI crude oil and gold), built the features and compared simple and machine learning models with a strictly temporal validation. The chosen model is served by a web service (a Flask REST API) in a Docker container, with Kubernetes manifests.',
+      statusLabel: 'Status',
+      status: 'Completed: service tested locally with Docker and Kubernetes.',
+      summary:
+        'Machine learning model that forecasts the next-session volatility of four futures, served as a web service in a Docker container.',
+      link: { label: 'The code on GitHub', href: 'https://github.com/bergimax/futures-volatility-forecast' },
     },
   ],
 };
@@ -130,6 +146,7 @@ const cases: Cases = {
     { ...casesFull.items[0], summary: 'Internal AI assistant with all components self-hosted, chosen after a cost-benefit analysis of on-premises versus cloud.', link: { label: 'The full case: AI for companies, on-premise or cloud', href: '/en/services/on-premise-or-cloud-ai/#case' } },
     { ...casesFull.items[1], summary: 'Management software that builds the staff shift rotation starting from availability and needs. In production.', link: { label: 'The full case: custom software development', href: '/en/services/custom-software-development/#example' } },
     casesFull.items[2],
+    casesFull.items[3],
   ],
 };
 
