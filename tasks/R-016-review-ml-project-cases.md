@@ -9,6 +9,7 @@ Context: D-057 and D-058 add two personal-project cards to the Servizi cases (it
 ## Q1 Predictive maintenance card (it, en)
 Problem, solution and status as published provisionally. The link now points to `github.com/bergimax/ml-zoomcamp-predictive-maintenance`. Check: wording, "Completato e online, con test del servizio e guida alla pubblicazione", and that the card may say the service is online (the README gives a live Render URL, which the site does not name).
 Recommendation: approve.
+**Answered 2026-12-18 (maintainer, chat): approved as is, including "online"; `provisional` marker removed.** Q2-Q4 still open.
 
 ## Q2 Futures volatility forecasting card (it, en)
 Provisional text: four futures named (S&P 500 index, Nasdaq 100 index, WTI crude oil, gold), strictly temporal validation, Flask API in Docker with Kubernetes manifests, status "Completato: servizio provato in locale con Docker e Kubernetes". The cloud deployment is not mentioned because the README says it was documented but not run.

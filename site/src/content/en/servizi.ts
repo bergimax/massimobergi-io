@@ -104,7 +104,7 @@ export const casesFull: Cases = {
       status: 'In production.',
     },
     {
-      // provisional: personal project taken from the public repository README (task 063); copy awaits the maintainer's approval (D-040).
+      // approved by the maintainer 2026-12-18 (R-016 Q1).
       title: 'Predictive maintenance with machine learning',
       meta: 'Personal project, with public code on GitHub',
       problemLabel: 'Problem',
