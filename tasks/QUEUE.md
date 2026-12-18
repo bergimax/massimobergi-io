@@ -77,7 +77,7 @@ session at the end of the queue; nothing is published before it.
 | R-015 | Review: local visibility, Google Business Profile and reviews (`tasks/R-015-review-local-visibility.md`) | review | waiting-maintainer | maintainer has no Google reviews yet (2026-12-06); Q1-Q3 decide the profile work |
 | 061 | EU funding disclosure: page, footer block and poster duties for the FSE+ incentive (`tasks/061-eu-funding-disclosure.md`) | compliance | waiting-maintainer | needs facts row, official logo block, project title and aims; new page needs a Decided row in specs.md |
 | 062 | Link the Google Business Profile from footer, Contatti and `sameAs` (`tasks/062-google-profile-link.md`) | seo + geo | ready-for-review | share link used as given (maintainer, 2026-12-06); R-015 Q1-Q2 answered |
-| R-016 | Review: copy of the two personal ML project cards on Servizi (`tasks/R-016-review-ml-project-cases.md`) | review | waiting-maintainer | D-057/D-058 copy is provisional (task 063, commit ba7c722); 4 questions |
+| R-016 | Review: copy of the two personal ML project cards on Servizi (`tasks/R-016-review-ml-project-cases.md`) | review | answered | Q1-Q3 approved in chat 2026-12-18, markers removed; Q4 (GitHub repo description/topics) is the maintainer's own action |
 | R-FINAL | Review session: all R-NNN one question at a time, then the single publish approval | review | in-progress | all seven reviews answered 2026-11-30; fix tasks done; the pipeline is ready: the **single publish approval** (production environment) is the only approval still to be given |
 
 **Published 2026-12-02:** PR #10 and #12 merged; the contact form (`/api/contact`) and the Umami statistics are live; Privacy updated with the verified values (update date 2026-12-02).

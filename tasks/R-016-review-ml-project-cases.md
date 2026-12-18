@@ -1,5 +1,5 @@
 # R-016 — Review: copy of the two personal ML project cards on Servizi (2026-12-18)
-Status: waiting-maintainer
+Status: answered (Q1-Q3 approved 2026-12-18; Q4 is the maintainer's GitHub action, no site change)
 Type: review
 Depends on: task 063 (the build proceeds with the provisional copy; commit ba7c722)
 Labels: copy, cases
@@ -18,6 +18,7 @@ Recommendation: approve. Alternative: drop the four asset names and keep "quattr
 
 ## Q3 Intro of the cases
 "Due lavori per aziende, raccontati senza nomi, e due progetti personali con il codice pubblico." / English equivalent. Recommendation: approve.
+**Answered 2026-12-18 (maintainer, chat): approved as is.** Q4 is the maintainer's own GitHub action.
 
 ## Q4 Repository description (not site copy)
 The predictive-maintenance repo has an empty description and no topics on GitHub; adding them helps visibility (task 041 area). Your action on GitHub, no site change.
