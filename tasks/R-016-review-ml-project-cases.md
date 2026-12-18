@@ -14,6 +14,7 @@ Recommendation: approve.
 ## Q2 Futures volatility forecasting card (it, en)
 Provisional text: four futures named (S&P 500 index, Nasdaq 100 index, WTI crude oil, gold), strictly temporal validation, Flask API in Docker with Kubernetes manifests, status "Completato: servizio provato in locale con Docker e Kubernetes". The cloud deployment is not mentioned because the README says it was documented but not run.
 Recommendation: approve. Alternative: drop the four asset names and keep "quattro future".
+**Answered 2026-12-18 (maintainer, chat): approved as is; `provisional` marker removed.** Q3-Q4 still open.
 
 ## Q3 Intro of the cases
 "Due lavori per aziende, raccontati senza nomi, e due progetti personali con il codice pubblico." / English equivalent. Recommendation: approve.

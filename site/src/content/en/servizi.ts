@@ -120,7 +120,7 @@ export const casesFull: Cases = {
       link: { label: 'The code on GitHub', href: 'https://github.com/bergimax/ml-zoomcamp-predictive-maintenance' },
     },
     {
-      // provisional: personal project taken from the public repository README (task 063, D-058); copy awaits the maintainer's approval (D-040).
+      // approved by the maintainer 2026-12-18 (R-016 Q2).
       title: 'Futures volatility forecasting with machine learning',
       meta: 'Personal project, with public code on GitHub',
       problemLabel: 'Problem',
