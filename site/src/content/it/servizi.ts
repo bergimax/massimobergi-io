@@ -79,7 +79,7 @@ const howIWork: HowIWork = {
 export const casesFull: Cases = {
   id: 'casi',
   title: 'Casi',
-  intro: "Due lavori per aziende, raccontati senza nomi, e un progetto personale con il codice pubblico.",
+  intro: "Due lavori per aziende, raccontati senza nomi, e due progetti personali con il codice pubblico.",
   items: [
     {
       title: 'Assistente AI interno con Open WebUI, Ollama e Qdrant',
@@ -105,7 +105,7 @@ export const casesFull: Cases = {
       status: 'In produzione.',
     },
     {
-      // provisional: personal project taken from the public repository README (task 063); copy awaits the maintainer's approval (D-040).
+      // approved by the maintainer 2026-12-18 (R-016 Q1).
       title: 'Manutenzione predittiva con machine learning',
       meta: 'Progetto personale, con codice pubblico su GitHub',
       problemLabel: 'Problema',
@@ -118,7 +118,23 @@ export const casesFull: Cases = {
       status: 'Completato e online, con test del servizio e guida alla pubblicazione.',
       summary:
         'Modello di machine learning che stima la probabilità di guasto di una macchina industriale dai dati dei sensori, esposto come servizio web in un container Docker e messo online.',
-      link: { label: 'Il codice su GitHub', href: 'https://github.com/bergimax/MLzoomcamp2026/tree/main/Capstone%20project%201' },
+      link: { label: 'Il codice su GitHub', href: 'https://github.com/bergimax/ml-zoomcamp-predictive-maintenance' },
+    },
+    {
+      // approved by the maintainer 2026-12-18 (R-016 Q2).
+      title: 'Previsione della volatilità dei future con machine learning',
+      meta: 'Progetto personale, con codice pubblico su GitHub',
+      problemLabel: 'Problema',
+      problem:
+        'La volatilità, cioè quanto si muove un prezzo in una giornata, è il dato di partenza per gestire il rischio: dimensionare le posizioni e fissare gli stop richiede di sapere in anticipo quanto sarà ampia la seduta successiva.',
+      solutionLabel: 'Soluzione',
+      solution:
+        'Ho raccolto i dati giornalieri di quattro future (indice S&P 500, indice Nasdaq 100, petrolio WTI e oro), costruito le variabili e confrontato modelli semplici e di machine learning con una validazione rigorosamente temporale. Il modello scelto è esposto da un servizio web (API REST in Flask) in un container Docker, con i manifest per Kubernetes.',
+      statusLabel: 'Stato',
+      status: 'Completato: servizio provato in locale con Docker e Kubernetes.',
+      summary:
+        'Modello di machine learning che prevede la volatilità della seduta successiva di quattro future, esposto come servizio web in un container Docker.',
+      link: { label: 'Il codice su GitHub', href: 'https://github.com/bergimax/futures-volatility-forecast' },
     },
   ],
 };
@@ -131,6 +147,7 @@ const cases: Cases = {
     { ...casesFull.items[0], summary: "Assistente AI interno con tutti i componenti ospitati in proprio, scelto dopo un'analisi costi-benefici tra on-premise e cloud.", link: { label: 'Il caso per esteso: AI aziendale, on-premise o cloud', href: '/servizi/ai-aziendale-on-premise-o-cloud/#caso' } },
     { ...casesFull.items[1], summary: 'Software gestionale che costruisce la rotazione degli orari del personale partendo da disponibilità e necessità. In produzione.', link: { label: 'Il caso per esteso: sviluppo software su misura', href: '/servizi/sviluppo-software-su-misura/#esempio' } },
     casesFull.items[2],
+    casesFull.items[3],
   ],
 };
 
